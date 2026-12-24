@@ -10,6 +10,7 @@
 
 - Q: Como controlar solicitações pendentes? → A: Expiração configurável pela profissional e antecedência mínima separada para agendar.
 - Q: Como a paciente gerencia a reserva? → A: Por link individual enviado pelo WhatsApp na confirmação, sem login.
+- Q: O que acontece durante uma remarcação? → A: Manter a reserva original confirmada e bloquear temporariamente o novo horário até a decisão da profissional.
 
 ## Objetivo e limites
 
@@ -108,6 +109,9 @@ Como paciente, quero consultar minha reserva confirmada, cancelar ou pedir uma r
 2. Abrir o link nunca altera a agenda. Confirmar o cancelamento libera o intervalo se ainda elegível. Repetir a ação não gera nova alteração.
 3. Um link inválido, vencido ou revogado não revela dados da paciente. O link de uma reserva não permite acessar outra.
 
+4. Com sexta às 14h confirmada, ao pedir sábado às 10h, ambos ficam indisponíveis para terceiros. A paciente vê sexta como confirmada e sábado como pendente. Uma segunda solicitação simultânea é rejeitada.
+5. Ao aprovar, a profissional confirma sábado e libera sexta na mesma operação. Recusa, expiração ou desistência da troca liberam somente sábado. Uma aprovação posterior não reativa um pedido encerrado.
+
 ### Edge Cases
 
 - Sem expediente publicado, explicar que a agenda ainda não abriu. Distinguir ausência de oferta, lotação e falha de consulta. Nenhuma falha deve gerar urgência falsa.
@@ -140,6 +144,8 @@ Como paciente, quero consultar minha reserva confirmada, cancelar ou pedir uma r
 | FR-017 | Configurar separadamente a antecedência mínima de pedidos públicos e a expiração de pendências (6h, 12h, 24h, 48h ou sem expiração antecipada). Contar horas corridas desde o pedido e encerrar qualquer pendência até o início do atendimento. Exibir o prazo antes e depois do envio e o tempo restante no painel. |
 | FR-018 | Incluir na mensagem de confirmação um link individual imprevisível e revogável, válido somente para a reserva confirmada até seu início. Não incluir dados pessoais na URL nem registrar credenciais de acesso em logs. Permitir consulta, contato, cancelamento com confirmação explícita e solicitação de remarcação. |
 | FR-019 | A profissional configura a antecedência mínima de cancelamento e remarcação. Verificar o prazo em relação ao início original no momento da ação. Aceitar o instante exato do limite. Depois dele, manter consulta e contato pelo WhatsApp até o início. |
+| FR-020 | Permitir uma única remarcação pendente por reserva confirmada. Destacar no painel o horário atual e o solicitado. Bloquear o novo intervalo em todos os canais sem alterar a confirmação original. |
+| FR-021 | Registrar a decisão e trocar os horários atomicamente na aprovação. Se a troca falhar, preservar a reserva original. Recusa, desistência da troca ou expiração encerram apenas o pedido de mudança. Cancelar a reserva original encerra também a troca e libera ambos os intervalos, respeitando a disponibilidade. |
 
 ### Ciclo da reserva
 
