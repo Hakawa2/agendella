@@ -7,8 +7,8 @@ Todas as histórias são P0. A numeração US segue o PRD. A ordem abaixo segue 
 ## Fase 1 — Preparação
 
 - [x] T001 Inicializar Vite, React 19 e TypeScript estrito com Node 22.12+ da linha 22 em `package.json`, `tsconfig.json`, `vite.config.ts` e `package-lock.json`. Instalar as dependências do plano e configurar dev, lint, typecheck, build e preview.
-- [ ] T002 [P] Configurar ESLint e regras de hooks em eslint.`config.js`. Confirmar lint e tipos no projeto vazio.
-- [ ] T003 [P] Inicializar Tailwind 4 e shadcn em `components.json` e `src/styles/globals.css` com tokens semânticos, foco visível e contraste de fallback.
+- [x] T002 [P] Configurar ESLint e regras de hooks em `eslint.config.js`. Confirmar lint e tipos no projeto vazio.
+- [x] T003 [P] Inicializar Tailwind 4 e shadcn em `components.json` e `src/styles/globals.css` com tokens semânticos, foco visível e contraste de fallback.
 - [ ] T004 [P] Inicializar Supabase CLI local em `supabase/config.toml` e `.env.example`. Separar credenciais do servidor, ignorar segredos em `.gitignore` e conferir inicialização local.
 
 ## Fase 2 — Fundação compartilhada
