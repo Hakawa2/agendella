@@ -4,6 +4,13 @@
 
 **Input** Uma esteticista monta a agenda no Canva, risca horários conforme recebe mensagens e precisa republicar a arte. Ela quer gerenciar tudo pelo celular. A paciente quer ver resultados reais e pedir um horário sem criar conta.
 
+## Clarifications
+
+### Session 2026-12-24
+
+- Q: Como controlar solicitações pendentes? → A: Expiração configurável pela profissional e antecedência mínima separada para agendar.
+- Q: Como a paciente gerencia a reserva? → A: Por link individual enviado pelo WhatsApp na confirmação, sem login.
+
 ## Objetivo e limites
 
 Uma única agenda alimenta o painel, a página pública e a arte para redes sociais. A profissional cadastra a semana uma vez e só precisa registrar mudanças. O piloto deve funcionar sem mensalidade de infraestrutura e sem depender de um desenvolvedor na rotina diária.
@@ -91,6 +98,16 @@ Como contratante, quero controlar minha presença digital e continuar atendendo 
 2. Com os acessos do implantador revogados, a titular recupera a própria conta, altera um serviço, recebe um pedido e gera uma arte sem intervenção técnica.
 3. Ao atingir um limite gratuito que exija upgrade, informar a restrição e o custo à titular antes da contratação. Não ativar cobrança automaticamente.
 
+### US7 — Gerenciar uma reserva pelo celular (P0)
+
+Como paciente, quero consultar minha reserva confirmada, cancelar ou pedir uma remarcação pelo link recebido no WhatsApp.
+
+**Aceite independente** Abrir o link sem login e verificar os limites com dois horários fictícios.
+
+1. Com limite de 12h e atendimento amanhã às 10h, às 22h de hoje ainda posso confirmar o cancelamento ou solicitar remarcação. Às 22h01, vejo o contato da profissional e não posso alterar a reserva pelo link.
+2. Abrir o link nunca altera a agenda. Confirmar o cancelamento libera o intervalo se ainda elegível. Repetir a ação não gera nova alteração.
+3. Um link inválido, vencido ou revogado não revela dados da paciente. O link de uma reserva não permite acessar outra.
+
 ### Edge Cases
 
 - Sem expediente publicado, explicar que a agenda ainda não abriu. Distinguir ausência de oferta, lotação e falha de consulta. Nenhuma falha deve gerar urgência falsa.
@@ -116,10 +133,13 @@ Como contratante, quero controlar minha presença digital e continuar atendendo 
 | FR-010 | Registrar confirmação separadamente da abertura do WhatsApp. O envio é manual. Disponibilizar mensagem de confirmação, recusa, mudança ou cancelamento e opção de copiar. Nunca afirmar que uma mensagem foi entregue. |
 | FR-011 | Permitir enviar, ordenar, destacar, ocultar e excluir fotos de portfólio e pares de antes e depois. Exigir registro de autorização de publicação para imagens de pacientes. Manter originais privados e permitir revogação. |
 | FR-012 | Gerar prévia e exportar PNG vertical de 1080 × 1920 por serviço e período, com marca, datas, horários, momento da geração e chamada para consultar o link atualizado. Reconsultar antes de exportar. Artes já postadas permanecem estáticas. |
-| FR-013 | A 360 px de largura, executar os cinco fluxos sem rolagem horizontal da página ou ações encobertas pelo teclado. Exibir carregamento, ausência de dados, falha e recuperação. Oferecer rótulos, foco visível e estados identificáveis sem depender de cor. |
+| FR-013 | A 360 px de largura, executar os fluxos essenciais sem rolagem horizontal da página ou ações encobertas pelo teclado. Exibir carregamento, ausência de dados, falha e recuperação. Oferecer rótulos, foco visível e estados identificáveis sem depender de cor. |
 | FR-014 | Reutilizar a mesma versão em instalações independentes. Separar configuração, credenciais, dados e arquivos. Não exigir alteração de código para trocar marca, contato ou catálogo. |
 | FR-015 | Permitir conferir título, descrição, cidade atendida e contato da marca na página pública. Manter painel e dados de reservas fora da indexação pública. |
 | FR-016 | Permitir à titular operar e recuperar os acessos sem depender da conta do implantador. Nenhuma função entregue pode depender de assinatura ou manutenção ativa. |
+| FR-017 | Configurar separadamente a antecedência mínima de pedidos públicos e a expiração de pendências (6h, 12h, 24h, 48h ou sem expiração antecipada). Contar horas corridas desde o pedido e encerrar qualquer pendência até o início do atendimento. Exibir o prazo antes e depois do envio e o tempo restante no painel. |
+| FR-018 | Incluir na mensagem de confirmação um link individual imprevisível e revogável, válido somente para a reserva confirmada até seu início. Não incluir dados pessoais na URL nem registrar credenciais de acesso em logs. Permitir consulta, contato, cancelamento com confirmação explícita e solicitação de remarcação. |
+| FR-019 | A profissional configura a antecedência mínima de cancelamento e remarcação. Verificar o prazo em relação ao início original no momento da ação. Aceitar o instante exato do limite. Depois dele, manter consulta e contato pelo WhatsApp até o início. |
 
 ### Ciclo da reserva
 
@@ -160,7 +180,7 @@ Metas propostas para o piloto de 14 dias. Registrar a linha de base com a profis
 Decisões propostas para validar com a profissional antes do planejamento técnico.
 
 - Uma profissional por marca no piloto, cadastro inicial assistido, idioma pt-BR, valores em reais e fuso de São Paulo.
-- Inícios a cada 15 minutos. Pedidos pendentes vencem em 12 horas ou no início do atendimento, o que ocorrer primeiro. Exibir o vencimento antes e depois do pedido. Validar especialmente pedidos noturnos, pois a P0 exige consulta manual do painel.
+- Padrões propostos para o piloto: grade de 15 minutos, antecedência de 12h para pedidos públicos, expiração em 24h e antecedência de 12h para cancelamentos e remarcações. Com expediente a partir das 08h, um pedido às 20h pode selecionar 08h do dia seguinte se houver disponibilidade.
 - Quando restarem de uma a três datas com encaixe no mês, mostrar a quantidade exata de dias, sem anunciar um número de vagas. Exemplo com duas datas disponíveis — “Restam 2 dias com horários em janeiro”. Sem encaixe, indicar o próximo mês somente se já houver oferta.
 - Um modelo de Story para até sete dias por geração. O link compartilhado abre a agenda da marca com o serviço pré-selecionado.
 
