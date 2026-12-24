@@ -1,4 +1,4 @@
-# Agendella | PRD da agenda e divulgação (P0)
+# Agendella | PRD da implantação personalizada (P0)
 
 **Feature Branch** `001-agenda-p0` · **Created** 2026-12-23 · **Status** Draft
 
@@ -9,6 +9,25 @@
 Uma única agenda alimenta o painel, a página pública e a arte para redes sociais. A profissional cadastra a semana uma vez e só precisa registrar mudanças. O piloto deve funcionar sem mensalidade de infraestrutura e sem depender de um desenvolvedor na rotina diária.
 
 Todas as histórias abaixo fazem parte da P0. A ordem indica a sequência sugerida para validação. Os exemplos servem para aceite manual com dados fictícios.
+
+## Oferta e responsabilidade pela operação
+
+A P0 valida uma venda por implantação para uma profissional autônoma. A cliente recebe o site publicado com sua marca, agenda, painel, galeria, confirmação manual por WhatsApp, gerador de Stories e orientação para operar pelo celular. O Agendella mantém uma base privada reutilizável. A oferta inclui licença de uso da instalação entregue. Cessão do código-fonte, exclusividade e revenda exigem negociação separada.
+
+| Condição comercial proposta | O que inclui |
+|---|---|
+| Implantação Profissional por R$ 1.497, pagamento único | Configuração inicial com materiais da cliente, SEO local básico, publicação, treinamento e 30 dias de suporte de uso a partir do aceite. |
+| Manutenção opcional por R$ 79,90/mês | Suporte continuado, monitoramento e pequenas alterações dentro do limite acordado na proposta. Recusar ou encerrar a manutenção preserva o acesso e as funções entregues. |
+| Serviços de terceiros | A cliente controla suas contas de hospedagem e Supabase. Domínio próprio e eventuais excedentes ou planos pagos ficam a cargo dela, mediante aprovação prévia. |
+
+Os preços são hipóteses para validação comercial. Registrar na proposta o volume de cadastro inicial, as revisões e os limites de suporte. O piloto com a primeira profissional valida a operação. Somente uma venda paga a outra cliente valida a disposição de pagar.
+
+### Como repetir a entrega
+
+1. Receber nome, contato, cidade, expediente, serviços com duração e preços, identidade visual, fotos autorizadas e acesso delegado às contas. Registrar pendências antes de iniciar a configuração.
+2. Publicar a mesma versão do produto em uma instalação por cliente, com projeto Supabase e hospedagem separados. Aplicar tokens, conteúdo e configurações sem criar uma variante do código por marca.
+3. Revisar a prévia com a profissional. Simular pedido e confirmação, gerar uma arte e remover dados de demonstração antes de abrir a agenda.
+4. Entregar endereços público e administrativo, guia de operação, relação de contas e custos, versão instalada e canal de suporte. Registrar aceite e fim do suporte inicial. Revogar acessos temporários sem manutenção contratada.
 
 ## User Scenarios & Testing
 
@@ -62,6 +81,16 @@ Como profissional, quero atualizar as fotos e a marca pelo celular sem alterar o
 1. Alterar cores, foto e destaque em A muda a página e a próxima arte de A. B mantém seu conteúdo e sua aparência.
 2. Ao retirar a autorização, a comparação sai da galeria e do destaque, e a mídia deixa de ser servida na origem pública. Sem par disponível, o topo mantém foto, texto e botão de agenda.
 
+### US6 — Receber uma instalação independente (P0)
+
+Como contratante, quero controlar minha presença digital e continuar atendendo após o suporte inicial.
+
+**Aceite independente** Partir de uma versão pronta e dois conjuntos fictícios de materiais e contas.
+
+1. Ao implantar B, a instalação A conserva sua agenda, seus arquivos e sua aparência. A segunda publicação começa sem registros de A.
+2. Com os acessos do implantador revogados, a titular recupera a própria conta, altera um serviço, recebe um pedido e gera uma arte sem intervenção técnica.
+3. Ao atingir um limite gratuito que exija upgrade, informar a restrição e o custo à titular antes da contratação. Não ativar cobrança automaticamente.
+
 ### Edge Cases
 
 - Sem expediente publicado, explicar que a agenda ainda não abriu. Distinguir ausência de oferta, lotação e falha de consulta. Nenhuma falha deve gerar urgência falsa.
@@ -88,6 +117,9 @@ Como profissional, quero atualizar as fotos e a marca pelo celular sem alterar o
 | FR-011 | Permitir enviar, ordenar, destacar, ocultar e excluir fotos de portfólio e pares de antes e depois. Exigir registro de autorização de publicação para imagens de pacientes. Manter originais privados e permitir revogação. |
 | FR-012 | Gerar prévia e exportar PNG vertical de 1080 × 1920 por serviço e período, com marca, datas, horários, momento da geração e chamada para consultar o link atualizado. Reconsultar antes de exportar. Artes já postadas permanecem estáticas. |
 | FR-013 | A 360 px de largura, executar os cinco fluxos sem rolagem horizontal da página ou ações encobertas pelo teclado. Exibir carregamento, ausência de dados, falha e recuperação. Oferecer rótulos, foco visível e estados identificáveis sem depender de cor. |
+| FR-014 | Reutilizar a mesma versão em instalações independentes. Separar configuração, credenciais, dados e arquivos. Não exigir alteração de código para trocar marca, contato ou catálogo. |
+| FR-015 | Permitir conferir título, descrição, cidade atendida e contato da marca na página pública. Manter painel e dados de reservas fora da indexação pública. |
+| FR-016 | Permitir à titular operar e recuperar os acessos sem depender da conta do implantador. Nenhuma função entregue pode depender de assinatura ou manutenção ativa. |
 
 ### Ciclo da reserva
 
@@ -120,6 +152,8 @@ Metas propostas para o piloto de 14 dias. Registrar a linha de base com a profis
 | SC-003 | Nenhuma sobreposição ou exposição cruzada | Repetir dez disputas em dois celulares e verificar acessos entre duas marcas fictícias. Qualquer falha impede o piloto com dados reais. |
 | SC-004 | A profissional conclui os fluxos administrativos sem suporte | Observar abertura da semana, reserva manual, confirmação, publicação de fotos e exportação. Registrar em qual etapa pediu ajuda. |
 | SC-005 | Nenhuma cobrança obrigatória de infraestrutura no piloto | Conferir consumo e cobranças ao final das duas semanas, excluindo domínio próprio opcional. |
+| SC-006 | Implantar a segunda marca em até 4 horas de trabalho ativo | Cronometrar configuração, cadastro, revisão, publicação e orientação com materiais completos e produto pronto. Registrar volume, retrabalho e esperas externas separadamente. |
+| SC-007 | Validar uma venda em até 30 dias após disponibilizar a demonstração | Registrar propostas, valor efetivamente pago e horas gastas até a primeira implantação comercial fora do piloto. Descontos validam somente o valor praticado. |
 
 ## Assumptions
 
@@ -132,4 +166,4 @@ Decisões propostas para validar com a profissional antes do planejamento técni
 
 ## Fora da P0
 
-Three.js, instalação como aplicativo, e-mail automático, disparos automáticos no WhatsApp, pagamento, lista de espera, prontuário, gestão financeira, equipes, domínio próprio e cobrança de assinaturas. A P0 inclui a primeira dobra com fotos reais e comparação interativa.
+Cadastro autônomo de empresas, banco compartilhado entre clientes, painel de superadmin, gestão de planos, cobrança recorrente integrada, criação de layouts exclusivos, Three.js, instalação como aplicativo, e-mail automático, disparos automáticos no WhatsApp, pagamento, lista de espera, prontuário, gestão financeira, equipes, domínio próprio e cobrança de assinaturas. A P0 inclui a primeira dobra com fotos reais e comparação interativa.

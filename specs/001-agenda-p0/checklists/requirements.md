@@ -5,7 +5,7 @@
 ## Conteúdo
 
 - [x] Define a dor, o público e o resultado esperado.
-- [x] Descreve o comportamento sem prescrever a implementação.
+- [x] Descreve o comportamento e separa as condições comerciais das regras funcionais.
 - [x] Contém cenários, requisitos, entidades, métricas e premissas.
 - [x] Delimita a P0 e as entregas posteriores.
 
@@ -23,5 +23,14 @@
 - [ ] Validar com a profissional o prazo de 12 horas, a grade de 15 minutos e o aviso de poucas datas.
 - [ ] Medir o tempo atual de criação da arte.
 - [ ] Executar os cenários de aceite e verificar SC-003 com dados fictícios.
+
+## Aceite de cada implantação
+
+- [ ] Confirmar escopo, valor, materiais autorizados, limites de suporte e custos de terceiros.
+- [ ] Conferir titularidade, isolamento, configuração da marca e SEO local.
+- [ ] Executar US6 e demonstrar os fluxos no celular da cliente.
+- [ ] Remover dados de demonstração e acessos temporários dispensáveis.
+- [ ] Entregar guia e endereços, registrar aceite e prazo de suporte.
+- [ ] Medir esforço e resultado comercial conforme SC-006 e SC-007.
 
 A revisão acima é documental. Os itens do piloto dependem de validação com a profissional e da implementação.
