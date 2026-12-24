@@ -12,6 +12,7 @@
 - Q: Como a paciente gerencia a reserva? → A: Por link individual enviado pelo WhatsApp na confirmação, sem login.
 - Q: O que acontece durante uma remarcação? → A: Manter a reserva original confirmada e bloquear temporariamente o novo horário até a decisão da profissional.
 - Q: Quais medidas contra reservas falsas entram no MVP? → A: Adiar os mecanismos específicos de combate a reservas falsas. Manter as validações do fluxo normal.
+- Q: Como avisar a profissional? → A: Registrar a pendência no painel e oferecer à paciente o botão opcional “Avisar pelo WhatsApp”.
 
 ## Objetivo e limites
 
@@ -60,6 +61,7 @@ Como paciente, quero escolher um procedimento e saber exatamente o que acontecer
 2. Ao escolher data e hora, abre uma janela com serviço, duração, data, hora, preço quando público, nome e WhatsApp. Dados inválidos mantêm o formulário aberto com orientação no campo.
 3. Após gravar o pedido, exibir resumo e “Solicitação recebida. Aguarde a confirmação da profissional pelo WhatsApp.” O horário deixa de estar disponível em novas consultas.
 4. Se duas pessoas tentarem intervalos sobrepostos ao mesmo tempo, apenas uma obtém a reserva. A outra recebe alternativas atualizadas sem redigitar os dados pessoais.
+5. Após o sucesso, tocar em “Avisar pelo WhatsApp” abre uma mensagem editável para a profissional. Fechar a conversa sem enviar, repetir o toque ou ignorar o botão mantém um único pedido pendente no painel. Se o aplicativo não abrir, a paciente pode copiar o texto e consultar o número de contato.
 
 ### US3 — Organizar o dia e confirmar pelo WhatsApp (P0)
 
@@ -147,6 +149,7 @@ Como paciente, quero consultar minha reserva confirmada, cancelar ou pedir uma r
 | FR-019 | A profissional configura a antecedência mínima de cancelamento e remarcação. Verificar o prazo em relação ao início original no momento da ação. Aceitar o instante exato do limite. Depois dele, manter consulta e contato pelo WhatsApp até o início. |
 | FR-020 | Permitir uma única remarcação pendente por reserva confirmada. Destacar no painel o horário atual e o solicitado. Bloquear o novo intervalo em todos os canais sem alterar a confirmação original. |
 | FR-021 | Registrar a decisão e trocar os horários atomicamente na aprovação. Se a troca falhar, preservar a reserva original. Recusa, desistência da troca ou expiração encerram apenas o pedido de mudança. Cancelar a reserva original encerra também a troca e libera ambos os intervalos, respeitando a disponibilidade. |
+| FR-022 | Exibir o pedido no painel independentemente de aviso externo. Só após gravá-lo, oferecer à paciente a conversa com o número configurado da profissional e texto com procedimento, data e horário local. O envio depende da paciente. Não incluir link de gestão nesse aviso, marcar como entregue, confirmar o atendimento ou criar outra reserva ao abrir a conversa. |
 
 ### Ciclo da reserva
 
@@ -195,4 +198,4 @@ Decisões propostas para validar com a profissional antes do planejamento técni
 
 CAPTCHA, cotas por IP ou telefone, verificação de titularidade e lista de bloqueio ficam adiados. O piloto aceita o risco de pedidos falsos em horários distintos. A profissional pode recusá-los pelo painel. Esses mecanismos adicionais não fazem parte do aceite da P0.
 
-Cadastro autônomo de empresas, banco compartilhado entre clientes, painel de superadmin, gestão de planos, cobrança recorrente integrada, criação de layouts exclusivos, Three.js, instalação como aplicativo, e-mail automático, disparos automáticos no WhatsApp, pagamento, lista de espera, prontuário, gestão financeira, equipes, domínio próprio e cobrança de assinaturas. A P0 inclui a primeira dobra com fotos reais e comparação interativa.
+Cadastro autônomo de empresas, banco compartilhado entre clientes, painel de superadmin, gestão de planos, cobrança recorrente integrada, criação de layouts exclusivos, Three.js, instalação como aplicativo, e-mail automático, disparos automáticos no WhatsApp, alertas via Telegram, pagamento, lista de espera, prontuário, gestão financeira, equipes, domínio próprio e cobrança de assinaturas. A P0 inclui a primeira dobra com fotos reais e comparação interativa.
