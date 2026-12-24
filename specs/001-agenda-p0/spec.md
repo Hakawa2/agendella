@@ -11,6 +11,7 @@
 - Q: Como controlar solicitações pendentes? → A: Expiração configurável pela profissional e antecedência mínima separada para agendar.
 - Q: Como a paciente gerencia a reserva? → A: Por link individual enviado pelo WhatsApp na confirmação, sem login.
 - Q: O que acontece durante uma remarcação? → A: Manter a reserva original confirmada e bloquear temporariamente o novo horário até a decisão da profissional.
+- Q: Quais medidas contra reservas falsas entram no MVP? → A: Adiar os mecanismos específicos de combate a reservas falsas. Manter as validações do fluxo normal.
 
 ## Objetivo e limites
 
@@ -132,7 +133,7 @@ Como paciente, quero consultar minha reserva confirmada, cancelar ou pedir uma r
 | FR-005 | Oferecer somente inícios futuros cujo atendimento e intervalo posterior caibam integralmente em um turno livre. Um início exatamente no fim do intervalo ocupado é permitido. Aplicar a mesma regra a pedidos públicos, registros manuais, remarcações e artes. |
 | FR-006 | A página apresenta, em ordem, chamada com retrato e comparação real quando disponível, serviços, galeria e agenda. O comparador funciona por toque e teclado. Dar acesso direto à agenda e ocultar blocos sem conteúdo. |
 | FR-007 | Exibir aviso mensal somente com oferta publicada e disponibilidade verificada. Contar datas futuras distintas com encaixe para pelo menos um serviço ativo. Com serviço selecionado, indicar o filtro no aviso. Atualizar após mudanças e ao reabrir a página. |
-| FR-008 | Permitir pedido sem conta, com nome, WhatsApp válido e serviço ativo. Informar a finalidade dos dados antes do envio. Limitar tentativas abusivas e impedir duplicidade e sobreposição mesmo com solicitações concorrentes. A consulta pública retorna apenas disponibilidade. |
+| FR-008 | Permitir pedido sem conta, com nome, WhatsApp em formato válido e serviço ativo. Informar a finalidade dos dados antes do envio. Validar os dados na operação restrita de reserva, rejeitar horários inelegíveis e impedir duplicidade e sobreposição mesmo com solicitações concorrentes. A consulta pública retorna apenas disponibilidade. |
 | FR-009 | Mostrar no início do painel pendências ordenadas por chegada, atendimentos do dia e próximo confirmado. Permitir navegar por data, criar, confirmar, recusar, remarcar, cancelar e marcar conclusão ou ausência. Atualizar os indicadores após cada operação. |
 | FR-010 | Registrar confirmação separadamente da abertura do WhatsApp. O envio é manual. Disponibilizar mensagem de confirmação, recusa, mudança ou cancelamento e opção de copiar. Nunca afirmar que uma mensagem foi entregue. |
 | FR-011 | Permitir enviar, ordenar, destacar, ocultar e excluir fotos de portfólio e pares de antes e depois. Exigir registro de autorização de publicação para imagens de pacientes. Manter originais privados e permitir revogação. |
@@ -191,5 +192,7 @@ Decisões propostas para validar com a profissional antes do planejamento técni
 - Um modelo de Story para até sete dias por geração. O link compartilhado abre a agenda da marca com o serviço pré-selecionado.
 
 ## Fora da P0
+
+CAPTCHA, cotas por IP ou telefone, verificação de titularidade e lista de bloqueio ficam adiados. O piloto aceita o risco de pedidos falsos em horários distintos. A profissional pode recusá-los pelo painel. Esses mecanismos adicionais não fazem parte do aceite da P0.
 
 Cadastro autônomo de empresas, banco compartilhado entre clientes, painel de superadmin, gestão de planos, cobrança recorrente integrada, criação de layouts exclusivos, Three.js, instalação como aplicativo, e-mail automático, disparos automáticos no WhatsApp, pagamento, lista de espera, prontuário, gestão financeira, equipes, domínio próprio e cobrança de assinaturas. A P0 inclui a primeira dobra com fotos reais e comparação interativa.
