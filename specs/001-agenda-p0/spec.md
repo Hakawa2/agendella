@@ -4,6 +4,16 @@
 
 **Input** Uma esteticista monta a agenda no Canva, risca horários conforme recebe mensagens e precisa republicar a arte. Ela quer gerenciar tudo pelo celular. A paciente quer ver resultados reais e pedir um horário sem criar conta.
 
+## Clarifications
+
+### Session 2026-12-24
+
+- Q: Como controlar solicitações pendentes? → A: Expiração configurável pela profissional e antecedência mínima separada para agendar.
+- Q: Como a paciente gerencia a reserva? → A: Por link individual enviado pelo WhatsApp na confirmação, sem login.
+- Q: O que acontece durante uma remarcação? → A: Manter a reserva original confirmada e bloquear temporariamente o novo horário até a decisão da profissional.
+- Q: Quais medidas contra reservas falsas entram no MVP? → A: Adiar os mecanismos específicos de combate a reservas falsas. Manter as validações do fluxo normal.
+- Q: Como avisar a profissional? → A: Registrar a pendência no painel e oferecer à paciente o botão opcional “Avisar pelo WhatsApp”.
+
 ## Objetivo e limites
 
 Uma única agenda alimenta o painel, a página pública e a arte para redes sociais. A profissional cadastra a semana uma vez e só precisa registrar mudanças. O piloto deve funcionar sem mensalidade de infraestrutura e sem depender de um desenvolvedor na rotina diária.
@@ -51,6 +61,7 @@ Como paciente, quero escolher um procedimento e saber exatamente o que acontecer
 2. Ao escolher data e hora, abre uma janela com serviço, duração, data, hora, preço quando público, nome e WhatsApp. Dados inválidos mantêm o formulário aberto com orientação no campo.
 3. Após gravar o pedido, exibir resumo e “Solicitação recebida. Aguarde a confirmação da profissional pelo WhatsApp.” O horário deixa de estar disponível em novas consultas.
 4. Se duas pessoas tentarem intervalos sobrepostos ao mesmo tempo, apenas uma obtém a reserva. A outra recebe alternativas atualizadas sem redigitar os dados pessoais.
+5. Após o sucesso, tocar em “Avisar pelo WhatsApp” abre uma mensagem editável para a profissional. Fechar a conversa sem enviar, repetir o toque ou ignorar o botão mantém um único pedido pendente no painel. Se o aplicativo não abrir, a paciente pode copiar o texto e consultar o número de contato.
 
 ### US3 — Organizar o dia e confirmar pelo WhatsApp (P0)
 
@@ -91,6 +102,19 @@ Como contratante, quero controlar minha presença digital e continuar atendendo 
 2. Com os acessos do implantador revogados, a titular recupera a própria conta, altera um serviço, recebe um pedido e gera uma arte sem intervenção técnica.
 3. Ao atingir um limite gratuito que exija upgrade, informar a restrição e o custo à titular antes da contratação. Não ativar cobrança automaticamente.
 
+### US7 — Gerenciar uma reserva pelo celular (P0)
+
+Como paciente, quero consultar minha reserva confirmada, cancelar ou pedir uma remarcação pelo link recebido no WhatsApp.
+
+**Aceite independente** Abrir o link sem login e verificar os limites com dois horários fictícios.
+
+1. Com limite de 12h e atendimento amanhã às 10h, às 22h de hoje ainda posso confirmar o cancelamento ou solicitar remarcação. Às 22h01, vejo o contato da profissional e não posso alterar a reserva pelo link.
+2. Abrir o link nunca altera a agenda. Confirmar o cancelamento libera o intervalo se ainda elegível. Repetir a ação não gera nova alteração.
+3. Um link inválido, vencido ou revogado não revela dados da paciente. O link de uma reserva não permite acessar outra.
+
+4. Com sexta às 14h confirmada, ao pedir sábado às 10h, ambos ficam indisponíveis para terceiros. A paciente vê sexta como confirmada e sábado como pendente. Uma segunda solicitação simultânea é rejeitada.
+5. Ao aprovar, a profissional confirma sábado e libera sexta na mesma operação. Recusa, expiração ou desistência da troca liberam somente sábado. Uma aprovação posterior não reativa um pedido encerrado.
+
 ### Edge Cases
 
 - Sem expediente publicado, explicar que a agenda ainda não abriu. Distinguir ausência de oferta, lotação e falha de consulta. Nenhuma falha deve gerar urgência falsa.
@@ -111,15 +135,21 @@ Como contratante, quero controlar minha presença digital e continuar atendendo 
 | FR-005 | Oferecer somente inícios futuros cujo atendimento e intervalo posterior caibam integralmente em um turno livre. Um início exatamente no fim do intervalo ocupado é permitido. Aplicar a mesma regra a pedidos públicos, registros manuais, remarcações e artes. |
 | FR-006 | A página apresenta, em ordem, chamada com retrato e comparação real quando disponível, serviços, galeria e agenda. O comparador funciona por toque e teclado. Dar acesso direto à agenda e ocultar blocos sem conteúdo. |
 | FR-007 | Exibir aviso mensal somente com oferta publicada e disponibilidade verificada. Contar datas futuras distintas com encaixe para pelo menos um serviço ativo. Com serviço selecionado, indicar o filtro no aviso. Atualizar após mudanças e ao reabrir a página. |
-| FR-008 | Permitir pedido sem conta, com nome, WhatsApp válido e serviço ativo. Informar a finalidade dos dados antes do envio. Limitar tentativas abusivas e impedir duplicidade e sobreposição mesmo com solicitações concorrentes. A consulta pública retorna apenas disponibilidade. |
+| FR-008 | Permitir pedido sem conta, com nome, WhatsApp em formato válido e serviço ativo. Informar a finalidade dos dados antes do envio. Validar os dados na operação restrita de reserva, rejeitar horários inelegíveis e impedir duplicidade e sobreposição mesmo com solicitações concorrentes. A consulta pública retorna apenas disponibilidade. |
 | FR-009 | Mostrar no início do painel pendências ordenadas por chegada, atendimentos do dia e próximo confirmado. Permitir navegar por data, criar, confirmar, recusar, remarcar, cancelar e marcar conclusão ou ausência. Atualizar os indicadores após cada operação. |
 | FR-010 | Registrar confirmação separadamente da abertura do WhatsApp. O envio é manual. Disponibilizar mensagem de confirmação, recusa, mudança ou cancelamento e opção de copiar. Nunca afirmar que uma mensagem foi entregue. |
 | FR-011 | Permitir enviar, ordenar, destacar, ocultar e excluir fotos de portfólio e pares de antes e depois. Exigir registro de autorização de publicação para imagens de pacientes. Manter originais privados e permitir revogação. |
 | FR-012 | Gerar prévia e exportar PNG vertical de 1080 × 1920 por serviço e período, com marca, datas, horários, momento da geração e chamada para consultar o link atualizado. Reconsultar antes de exportar. Artes já postadas permanecem estáticas. |
-| FR-013 | A 360 px de largura, executar os cinco fluxos sem rolagem horizontal da página ou ações encobertas pelo teclado. Exibir carregamento, ausência de dados, falha e recuperação. Oferecer rótulos, foco visível e estados identificáveis sem depender de cor. |
+| FR-013 | A 360 px de largura, executar os fluxos essenciais sem rolagem horizontal da página ou ações encobertas pelo teclado. Exibir carregamento, ausência de dados, falha e recuperação. Oferecer rótulos, foco visível e estados identificáveis sem depender de cor. |
 | FR-014 | Reutilizar a mesma versão em instalações independentes. Separar configuração, credenciais, dados e arquivos. Não exigir alteração de código para trocar marca, contato ou catálogo. |
 | FR-015 | Permitir conferir título, descrição, cidade atendida e contato da marca na página pública. Manter painel e dados de reservas fora da indexação pública. |
 | FR-016 | Permitir à titular operar e recuperar os acessos sem depender da conta do implantador. Nenhuma função entregue pode depender de assinatura ou manutenção ativa. |
+| FR-017 | Configurar separadamente a antecedência mínima de pedidos públicos e a expiração de pendências (6h, 12h, 24h, 48h ou sem expiração antecipada). Contar horas corridas desde o pedido e encerrar qualquer pendência até o início do atendimento. Exibir o prazo antes e depois do envio e o tempo restante no painel. |
+| FR-018 | Incluir na mensagem de confirmação um link individual imprevisível e revogável, válido somente para a reserva confirmada até seu início. Não incluir dados pessoais na URL nem registrar credenciais de acesso em logs. Permitir consulta, contato, cancelamento com confirmação explícita e solicitação de remarcação. |
+| FR-019 | A profissional configura a antecedência mínima de cancelamento e remarcação. Verificar o prazo em relação ao início original no momento da ação. Aceitar o instante exato do limite. Depois dele, manter consulta e contato pelo WhatsApp até o início. |
+| FR-020 | Permitir uma única remarcação pendente por reserva confirmada. Destacar no painel o horário atual e o solicitado. Bloquear o novo intervalo em todos os canais sem alterar a confirmação original. |
+| FR-021 | Registrar a decisão e trocar os horários atomicamente na aprovação. Se a troca falhar, preservar a reserva original. Recusa, desistência da troca ou expiração encerram apenas o pedido de mudança. Cancelar a reserva original encerra também a troca e libera ambos os intervalos, respeitando a disponibilidade. |
+| FR-022 | Exibir o pedido no painel independentemente de aviso externo. Só após gravá-lo, oferecer à paciente a conversa com o número configurado da profissional e texto com procedimento, data e horário local. O envio depende da paciente. Não incluir link de gestão nesse aviso, marcar como entregue, confirmar o atendimento ou criar outra reserva ao abrir a conversa. |
 
 ### Ciclo da reserva
 
@@ -160,10 +190,12 @@ Metas propostas para o piloto de 14 dias. Registrar a linha de base com a profis
 Decisões propostas para validar com a profissional antes do planejamento técnico.
 
 - Uma profissional por marca no piloto, cadastro inicial assistido, idioma pt-BR, valores em reais e fuso de São Paulo.
-- Inícios a cada 15 minutos. Pedidos pendentes vencem em 12 horas ou no início do atendimento, o que ocorrer primeiro. Exibir o vencimento antes e depois do pedido. Validar especialmente pedidos noturnos, pois a P0 exige consulta manual do painel.
+- Padrões propostos para o piloto: grade de 15 minutos, antecedência de 12h para pedidos públicos, expiração em 24h e antecedência de 12h para cancelamentos e remarcações. Com expediente a partir das 08h, um pedido às 20h pode selecionar 08h do dia seguinte se houver disponibilidade.
 - Quando restarem de uma a três datas com encaixe no mês, mostrar a quantidade exata de dias, sem anunciar um número de vagas. Exemplo com duas datas disponíveis — “Restam 2 dias com horários em janeiro”. Sem encaixe, indicar o próximo mês somente se já houver oferta.
 - Um modelo de Story para até sete dias por geração. O link compartilhado abre a agenda da marca com o serviço pré-selecionado.
 
 ## Fora da P0
 
-Cadastro autônomo de empresas, banco compartilhado entre clientes, painel de superadmin, gestão de planos, cobrança recorrente integrada, criação de layouts exclusivos, Three.js, instalação como aplicativo, e-mail automático, disparos automáticos no WhatsApp, pagamento, lista de espera, prontuário, gestão financeira, equipes, domínio próprio e cobrança de assinaturas. A P0 inclui a primeira dobra com fotos reais e comparação interativa.
+CAPTCHA, cotas por IP ou telefone, verificação de titularidade e lista de bloqueio ficam adiados. O piloto aceita o risco de pedidos falsos em horários distintos. A profissional pode recusá-los pelo painel. Esses mecanismos adicionais não fazem parte do aceite da P0.
+
+Cadastro autônomo de empresas, banco compartilhado entre clientes, painel de superadmin, gestão de planos, cobrança recorrente integrada, criação de layouts exclusivos, Three.js, instalação como aplicativo, e-mail automático, disparos automáticos no WhatsApp, alertas via Telegram, pagamento, lista de espera, prontuário, gestão financeira, equipes, domínio próprio e cobrança de assinaturas. A P0 inclui a primeira dobra com fotos reais e comparação interativa.

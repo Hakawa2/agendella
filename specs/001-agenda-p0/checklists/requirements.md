@@ -17,10 +17,13 @@
 - [x] Identifica dependências de autorização, isolamento entre marcas e envio manual.
 - [x] Metas têm critérios mensuráveis e método de observação.
 - [x] As premissas estão identificadas e não há marcadores de texto pendentes.
+- [ ] Verificar US7 no limite do prazo, após o limite e com link revogado.
+- [ ] Verificar US7 com aprovação, recusa, desistência, expiração e tentativa de segunda troca. Conferir painel, agenda pública e nova arte após cada decisão.
 
 ## Antes do piloto
 
-- [ ] Validar com a profissional o prazo de 12 horas, a grade de 15 minutos e o aviso de poucas datas.
+- [ ] Verificar US2 e FR-022 com envio, desistência, toque repetido e WhatsApp indisponível. Confirmar uma única pendência no painel em todos os casos.
+- [ ] Validar com a profissional as antecedências de 12h e a expiração de 24h, a grade de 15 minutos e o aviso de poucas datas.
 - [ ] Medir o tempo atual de criação da arte.
 - [ ] Executar os cenários de aceite e verificar SC-003 com dados fictícios.
 
