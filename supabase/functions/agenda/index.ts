@@ -1,7 +1,11 @@
+import { book } from "./book.ts";
 import { failure } from "./errors.ts";
 
 const origins = new Set(
-  (Deno.env.get("ALLOWED_ORIGINS") ?? "").split(",").map((s) => s.trim())
+  (Deno.env.get("ALLOWED_ORIGINS") ??
+    "http://localhost:5173,http://localhost:4173").split(",").map((s) =>
+      s.trim()
+    )
     .filter(Boolean),
 );
 const publicActions = new Set([
@@ -90,6 +94,9 @@ export async function handle(req: Request) {
     )
   ) {
     return failure("INVALID_INPUT", headers);
+  }
+  if (body.action === "book") {
+    return book(body.payload, req.headers.get("Idempotency-Key")!, headers);
   }
   // Domain handlers arrive with the booking and management RPCs.
   return failure("UNAVAILABLE", headers);

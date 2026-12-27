@@ -85,9 +85,11 @@ A profissional precisa concluir a rotina sem depender de suporte técnico.
   comprimir fotos, carregar sob demanda a mídia fora da primeira dobra e registrar
   consumo de armazenamento e transferência no piloto.
 - O [PRD da P0](../../specs/001-agenda-p0/spec.md) define escopo, premissas e metas.
-  Manter prazos, grade e limiar do banner configuráveis. Three.js, equipes, gestão
+  Manter prazos, grade e limiar do banner configuráveis. Equipes, gestão
   de assinaturas, banco compartilhado entre clientes e automação de mensagens
-  ficam fora desta entrega. Mudanças de escopo exigem revisão prévia do PRD.
+  ficam fora desta entrega. Three.js pode enriquecer a capa sob demanda, sem
+  bloquear a leitura ou a reserva, com alternativa estática e respeito à preferência
+  de movimento reduzido. Mudanças de escopo exigem revisão prévia do PRD.
 
 ## Fluxo de trabalho e aceite
 
@@ -126,4 +128,4 @@ Preservar a data de ratificação original e atualizar a data de emenda.
 Usar versionamento semântico com MAJOR para remoções ou mudanças incompatíveis,
 MINOR para novos princípios ou ampliações e PATCH para esclarecimentos editoriais.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-23 | **Last Amended**: 2026-12-23
+**Version**: 1.1.0 | **Ratified**: 2026-12-23 | **Last Amended**: 2026-12-27

@@ -22,7 +22,7 @@ export const router = createBrowserRouter([{
   ErrorBoundary: Failure,
   HydrateFallback: () => <p role="status">Carregando…</p>,
   children: [
-    { index: true, lazy: () => import('@/public/Home') },
+    { index: true, Component: () => <a href="/">Agendella</a> },
     { path: 'login', lazy: () => import('@/features/auth/Session') },
     { path: 'admin/*', lazy: () => import('@/admin/Shell') },
   ],

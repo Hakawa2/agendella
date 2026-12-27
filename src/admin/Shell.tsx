@@ -15,9 +15,9 @@ export function Component() {
         aria-label="Painel"
         className="flex flex-wrap items-center justify-between gap-3"
       >
-        <Link to="/" className="py-3 underline">
+        <a href="/" className="py-3 underline">
           Ver página pública
-        </Link>
+        </a>
         <AccountButton />
       </nav>
       <header className="my-6 flex flex-wrap items-end justify-between gap-2">

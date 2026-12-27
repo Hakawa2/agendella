@@ -1,0 +1,461 @@
+@import '@fontsource/cormorant-garamond/latin-500.css';
+@import '@fontsource/cormorant-garamond/latin-500-italic.css';
+@font-face {
+  font-family: Manrope;
+  src: url('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2')
+    format('woff2');
+  font-display: swap;
+  font-weight: 200 800;
+}
+.studio {
+  --paper: #faf7f0;
+  --ink: #38271e;
+  --bronze: #945938;
+  --rule: #ddcdbb;
+  --display: 'Cormorant Garamond', Georgia, serif;
+  background:
+    radial-gradient(ellipse at 87% 22%, #efe1cf, transparent 45%), var(--paper);
+  color: var(--ink);
+  font:
+    500 16px/1.6 Manrope,
+    Arial,
+    sans-serif;
+  overflow: clip;
+  min-height: 100vh;
+  & .wrap {
+    width: min(87%, 1300px);
+    margin: auto;
+  }
+  & .top,
+  & nav,
+  & .brand,
+  & footer,
+  & .service,
+  & .month {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  & .top {
+    position: relative;
+    z-index: 3;
+    min-height: 96px;
+    border-bottom: 1px solid var(--rule);
+  }
+  & .brand {
+    justify-content: start;
+    gap: 9px;
+    font: 500 36px/1 var(--display);
+    letter-spacing: -1.6px;
+    overflow-wrap: anywhere;
+  }
+  & nav {
+    gap: clamp(1rem, 3vw, 3rem);
+    font-size: 14px;
+  }
+  & nav a:hover,
+  & .explore:hover,
+  & footer a:hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+  & button,
+  & select {
+    cursor: pointer;
+  }
+  & button:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  & .outlineBtn,
+  & .cta,
+  & .explore {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    min-height: 46px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  & .outlineBtn,
+  & .cta {
+    border-radius: 60px;
+    padding: 10px 24px;
+    border: 1px solid var(--bronze);
+    color: var(--ink);
+  }
+  & .cta {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: white;
+    padding: 17px 25px;
+    font-size: 15px;
+  }
+  & .cta svg:last-child {
+    margin-left: 16px;
+  }
+  & .cta:hover,
+  & .outlineBtn:hover {
+    color: white;
+    background: var(--bronze);
+  }
+  & .menu {
+    display: none;
+  }
+  & .notice {
+    position: relative;
+    z-index: 2;
+    min-height: 42px;
+    margin-bottom: -42px;
+    overflow-wrap: anywhere;
+    text-align: center;
+    background: var(--ink);
+    color: white;
+    padding: 9px;
+    font-size: 14px;
+  }
+  & .notice button {
+    margin-left: 12px;
+    text-decoration: underline;
+  }
+  & .hero {
+    display: grid;
+    grid-template-columns: 52% 48%;
+    align-items: center;
+    padding-block: clamp(60px, 5.2vw, 90px) clamp(72px, 7vw, 115px);
+  }
+  & .copy {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    z-index: 1;
+  }
+  & .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 11px;
+    letter-spacing: 0.21em;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--bronze);
+  }
+  & .eyebrow:before {
+    content: '';
+    width: 38px;
+    height: 1px;
+    background: currentColor;
+  }
+  & h1,
+  & h2,
+  & h3 {
+    font: 500 clamp(48px, 6.85vw, 105px)/0.98 var(--display);
+    letter-spacing: -0.052em;
+  }
+  & h1 {
+    margin: 30px 0 24px;
+  }
+  & em {
+    color: var(--bronze);
+  }
+  & .intro {
+    max-width: min(90%, 425px);
+    font-size: clamp(15px, 1.2vw, 18px);
+    line-height: 1.8;
+    color: #66564a;
+    margin-bottom: 32px;
+  }
+  & .explore {
+    font-size: 13px;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  & .portrait {
+    position: relative;
+    aspect-ratio: 0.94;
+    isolation: isolate;
+    margin-left: 3%;
+  }
+  & .portrait > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50% 50% 5px 5px;
+    position: absolute;
+  }
+  & .portrait canvas {
+    position: absolute;
+    inset: -9%;
+    width: 118%;
+    height: 118%;
+    pointer-events: none;
+  }
+  & .orbit {
+    position: absolute;
+    inset: -2% -2.5% 2% 2.5%;
+    border: 1px solid #b99160;
+    border-bottom: 0;
+    border-radius: 50% 50% 0 0;
+    z-index: -1;
+  }
+  & .orbit span {
+    position: absolute;
+    top: 9%;
+    right: 13%;
+    font-size: 39px;
+    line-height: 1;
+    color: #a67340;
+  }
+  & .seal {
+    width: 23%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    position: absolute;
+    bottom: 7%;
+    left: -11.5%;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    background: var(--paper);
+    color: var(--bronze);
+    outline: 1px solid #c9ad87;
+    outline-offset: -5px;
+  }
+  & .seal svg {
+    position: absolute;
+    width: 100%;
+    font-size: 9px;
+    letter-spacing: 1px;
+    fill: currentColor;
+  }
+  & .seal img {
+    width: 42%;
+  }
+  & .section {
+    padding-block: clamp(50px, 6vw, 90px);
+    border-top: 1px solid var(--rule);
+    scroll-margin: 8px;
+  }
+  & h2 {
+    font-size: clamp(40px, 5vw, 78px);
+    margin: 16px 0 32px;
+  }
+  & h3 {
+    font-size: clamp(28px, 3vw, 48px);
+    letter-spacing: -0.025em;
+  }
+  & .service {
+    padding: 24px 0;
+    border-top: 1px solid var(--rule);
+    overflow-wrap: anywhere;
+  }
+  & .service p {
+    font-size: 14px;
+    margin-top: 8px;
+    max-width: 65ch;
+  }
+  & .service span {
+    margin-left: auto;
+    white-space: nowrap;
+    font-size: 14px;
+  }
+  & .service svg {
+    flex-shrink: 0;
+  }
+  & .service:hover {
+    color: var(--bronze);
+  }
+  & #agenda {
+    background: #f0e6da;
+  }
+  & footer {
+    min-height: 100px;
+    font-size: 14px;
+    flex-wrap: wrap;
+  }
+  & label {
+    display: grid;
+    font-size: 14px;
+    gap: 6px;
+    font-weight: 650;
+  }
+  & input,
+  & select,
+  & .slot {
+    min-height: 48px;
+    max-width: 100%;
+    min-width: 0;
+    padding: 10px 14px;
+    background: var(--paper);
+    border-radius: 10px;
+    border: 1px solid #ac917e;
+    font-size: 16px;
+  }
+  & .month {
+    margin-block: 24px 12px;
+    text-transform: capitalize;
+  }
+  & .month button {
+    padding: 12px;
+  }
+  & .days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    text-align: center;
+    max-width: 600px;
+  }
+  & .days button {
+    min-height: 44px;
+    border-radius: 8px;
+    background: var(--paper);
+  }
+  & .days button:disabled {
+    background: none;
+  }
+  & .days button[aria-pressed='true'],
+  & .slot:hover {
+    background: var(--ink);
+    color: white;
+  }
+  & .times {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-block: 20px;
+  }
+  & dialog {
+    margin: auto;
+    border-radius: 22px;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 26px;
+    width: min(450px, 96vw);
+    max-height: 90dvh;
+  }
+  & dialog::backdrop {
+    background: #23170fc2;
+  }
+  & dialog form,
+  & .receipt {
+    display: grid;
+    gap: 16px;
+  }
+  & dialog[open] {
+    overscroll-behavior: contain;
+  }
+  & [role='alert'] {
+    color: #8b2222;
+  }
+  & :focus-visible {
+    outline: 3px solid #a75b32;
+    outline-offset: 4px;
+  }
+}
+@media (max-width: 860px) {
+  .studio {
+    & .top {
+      min-height: 78px;
+      gap: 8px;
+    }
+    & .brand {
+      font-size: 28px;
+      gap: 5px;
+    }
+    & .brand img {
+      width: 32px;
+    }
+    & .menu {
+      display: grid;
+      place-items: center;
+      min-height: 44px;
+      width: 36px;
+    }
+    & .top .outlineBtn {
+      margin-left: auto;
+      font-size: 12px;
+      padding: 7px 13px;
+      gap: 5px;
+      min-height: 40px;
+    }
+    & nav {
+      display: none;
+    }
+    & nav.expanded {
+      display: grid;
+      background: var(--paper);
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      padding: 22px;
+      box-shadow: 0 8px 20px #4b291519;
+      border-radius: 12px;
+    }
+    & .hero {
+      grid-template-columns: 1fr;
+      gap: 42px;
+      padding-block: 56px 56px;
+    }
+    & .copy {
+      align-items: center;
+      text-align: center;
+    }
+    & .eyebrow {
+      font-size: 10px;
+      gap: 8px;
+    }
+    & .eyebrow:before {
+      width: 22px;
+    }
+    & .copy .eyebrow:after {
+      content: '';
+      width: 22px;
+      height: 1px;
+      background: currentColor;
+    }
+    & h1 {
+      font-size: clamp(48px, 13vw, 80px);
+      margin: 19px 0;
+    }
+    & .intro {
+      max-width: 440px;
+      line-height: 1.6;
+      font-size: 15px;
+      margin-bottom: 24px;
+    }
+    & .cta {
+      padding: 14px 18px;
+    }
+    & .copy .explore {
+      display: none;
+    }
+    & .portrait {
+      width: min(95%, 470px);
+      margin: auto;
+    }
+    & .seal {
+      left: -5%;
+      width: 27%;
+    }
+    & .orbit span {
+      font-size: 28px;
+    }
+    & .service {
+      display: grid;
+      grid-template-columns: 1fr auto;
+    }
+    & .service span {
+      margin: 0;
+    }
+    & .service svg {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    & .days {
+      gap: 2px;
+    }
+  }
+}

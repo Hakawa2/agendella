@@ -24,11 +24,22 @@ export type Database = {
         Args: { from: string; service_id: string; to: string }
         Returns: Json
       }
+      book: {
+        Args: {
+          patient: string
+          phone: string
+          request_id: string
+          service_id: string
+          starts_at: string
+        }
+        Returns: Json
+      }
       is_owner: { Args: Record<PropertyKey, never>; Returns: boolean }
       month_summary: {
         Args: { month: string; service_id?: string }
         Returns: Json
       }
+      public_site: { Args: Record<PropertyKey, never>; Returns: Json }
       save_schedule: {
         Args: { payload: Json; request_id: string }
         Returns: Json
@@ -170,3 +181,4 @@ export const Constants = {
     Enums: {},
   },
 } as const
+
