@@ -13,6 +13,8 @@ export function Component() {
       <Link to="/" className="py-3 underline">Ver página pública</Link>
       <AccountButton />
     </nav>
+    <p className="mt-6 text-sm text-primary">Super admin</p>
+    <Link className="block py-3 underline" to="/login?reset=1">Alterar senha</Link>
     <h1 className="mt-6 font-display text-3xl">Painel profissional</h1>
   </main>
 }

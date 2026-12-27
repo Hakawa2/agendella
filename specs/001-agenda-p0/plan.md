@@ -27,7 +27,7 @@ Revisão da [Constituição v1.0.0](../../.specify/memory/constitution.md). A av
 | Princípio | Antes da pesquisa | Após o desenho |
 |---|---|---|
 | I | Exigir versão única e isolamento | Atendido por configuração externa, projetos distintos e validação A/B. |
-| II | Preservar acesso ao encerrar suporte | Atendido por contas da titular, OAuth e aceite sem implantador. |
+| II | Preservar acesso ao encerrar suporte | Atendido por contas da titular, recuperação por e-mail e aceite sem implantador. |
 | III | Impedir conflito independentemente do canal | Atendido por oferta central, exclusão de intervalos, idempotência e troca atômica. |
 | IV | Restringir acessos e divulgação | Atendido por autorização no servidor, RLS, links revogáveis e mídia privada. Controle básico limitado à validação de operações. Risco residual de pedidos falsos registrado no PRD. |
 | V | Priorizar celular e identidade configurável | Atendido por tokens, acessibilidade, carregamento separado e alternativas para mídia e compartilhamento. |

@@ -128,7 +128,7 @@ Como paciente, quero consultar minha reserva confirmada, cancelar ou pedir uma r
 
 | ID | Regra verificável |
 |---|---|
-| FR-001 | Restringir o painel a profissionais autenticadas, com entrada, saída e recuperação de acesso. Cada marca possui endereço público único. Impedir leitura e alteração cruzadas de dados privados e arquivos, inclusive por acesso direto a identificadores. |
+| FR-001 | Restringir o painel ao super admin da instalação autenticado por e-mail e senha e autorizado pelo UID, com acesso a todas as operações do negócio, com entrada, saída e recuperação de acesso. Cada marca possui endereço público único. Impedir leitura e alteração cruzadas de dados privados e arquivos, inclusive por acesso direto a identificadores. |
 | FR-002 | Permitir editar nome, apresentação, contato, logo, retrato, cores, tipografia e destaque pelo celular. Aplicar configurações sem republicação técnica. Preservar legibilidade do texto e dos botões. |
 | FR-003 | Criar, editar, ordenar e desativar serviços com nome, descrição, imagem opcional, duração positiva, intervalo posterior não negativo e preço opcional com controle de visibilidade. Preservar os dados acordados em reservas anteriores. |
 | FR-004 | Configurar turnos recorrentes, pausas, exceções por data, bloqueios e período publicado. Exceção substitui a rotina daquele dia. Bloqueios e reservas prevalecem. Usar o horário local da profissional em todas as superfícies. |
@@ -198,4 +198,4 @@ Decisões propostas para validar com a profissional antes do planejamento técni
 
 CAPTCHA, cotas por IP ou telefone, verificação de titularidade e lista de bloqueio ficam adiados. O piloto aceita o risco de pedidos falsos em horários distintos. A profissional pode recusá-los pelo painel. Esses mecanismos adicionais não fazem parte do aceite da P0.
 
-Cadastro autônomo de empresas, banco compartilhado entre clientes, painel de superadmin, gestão de planos, cobrança recorrente integrada, criação de layouts exclusivos, Three.js, instalação como aplicativo, e-mail automático, disparos automáticos no WhatsApp, alertas via Telegram, pagamento, lista de espera, prontuário, gestão financeira, equipes, domínio próprio e cobrança de assinaturas. A P0 inclui a primeira dobra com fotos reais e comparação interativa.
+Cadastro autônomo de empresas, banco compartilhado entre clientes, painel global entre instalações, gestão de planos, cobrança recorrente integrada, criação de layouts exclusivos, Three.js, instalação como aplicativo, e-mail automático, disparos automáticos no WhatsApp, alertas via Telegram, pagamento, lista de espera, prontuário, gestão financeira, equipes, domínio próprio e cobrança de assinaturas. A P0 inclui a primeira dobra com fotos reais e comparação interativa.

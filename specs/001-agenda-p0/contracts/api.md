@@ -10,7 +10,7 @@ Contrato proposto para o cliente React. [Modelo e transações](../data-model.md
 | /agendar?servico=UUID | availability(service_id, from, to) exige serviço e período de até 31 dias. Retorna timezone, generated_at, dias e inícios livres. Trocar serviço limpa a seleção incompatível. |
 | Cabeçalho e prévia | month_summary(month, service_id opcional) retorna published, available_days e next_available_month opcional. Aplicar o limiar configurado, distinguir sem oferta de lotação. |
 | /reserva#token=… | Ler o fragmento, limpar a barra de endereço, manter segredo em memória e consultar a operação manage. Impedir indexação, cache, scripts de terceiros e registro do segredo. Reabrir o link original após recarregar a página. |
-| /login e /admin/* | Entrada Google, retorno de autenticação permitido por instalação, guarda de titular, encerramento da sessão e limpeza do cache privado. |
+| /login e /admin/* | Entrada por e-mail e senha, retorno de autenticação permitido por instalação, guarda de titular, encerramento da sessão e limpeza do cache privado. |
 
 ## Edge Function agenda
 
