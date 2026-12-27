@@ -12,7 +12,7 @@ Entregar uma agenda que a profissional opera pelo celular e que alimenta a pági
 |---|---|
 | Linguagem e ambiente | TypeScript 5 em modo estrito, Node 22.12+ da linha 22 para ferramentas, npm com lockfile. Função em TypeScript no runtime do Supabase. |
 | Interface | React 19, Vite, Tailwind CSS 4, shadcn/ui, React Router, TanStack Query, React Hook Form e Zod. Fixar versões compatíveis no bootstrap. Estado local para formulários e filtros. |
-| Persistência | Supabase PostgreSQL, Auth, Storage privado e uma Edge Function. Consultas de agenda e mutações críticas no banco. |
+| Persistência | Supabase hospedado para desenvolvimento, validação e produção em projetos separados por finalidade. PostgreSQL, Auth, Storage privado e uma Edge Function. Consultas de agenda e mutações críticas no banco. |
 | Distribuição | SPA estática em Cloudflare Pages por titular, com fallback de rotas, configuração pública por instalação e Supabase separado. |
 | Plataforma | Safari no iOS, Chrome no Android e navegadores desktop atuais. Base de 360 px, teclado, toque, pt-BR e BRL. |
 | Escala | Uma titular e uma agenda por instalação. Leituras por mês e exportações de até sete dias. Sem dependência de worker permanente. |
@@ -52,7 +52,7 @@ Revisão da [Constituição v1.0.0](../../.specify/memory/constitution.md). A av
 | src/components/ui/ e src/styles/ | Componentes shadcn e tokens semânticos. Aceitar valores de marca validados e fontes permitidas, sem HTML ou CSS arbitrários. |
 | src/lib/ | Cliente Supabase, datas, imagens e adaptadores de compartilhamento. Cache privado separado por sessão e instalação. |
 | supabase/migrations/ e supabase/functions/agenda/ | Esquema, políticas, procedimentos transacionais e fronteira HTTP pública. |
-| supabase/seed.sql | Dados sintéticos exclusivamente locais. |
+| supabase/seed.sql | Dados sintéticos somente em homologação remota. |
 
 ### Sequência de implementação e rastreabilidade
 

@@ -1,12 +1,9 @@
-# Supabase local
+# Supabase remoto
 
-Na raiz, use Node 22.12+ da linha 22, Docker em execução e `npm ci`. O projeto fixa a CLI 2.122.1 para usar `config.toml`. A configuração já existe, portanto não repita `supabase init`.
+O desenvolvimento e a validação usam um projeto hospedado exclusivo para dados sintéticos. Apenas o frontend roda na máquina do desenvolvedor.
 
-1. Execute `npx supabase start` e aguarde os serviços ficarem saudáveis.
-2. Confira `npx supabase status`. A API local deve responder em http://127.0.0.1:54321. Não publique a saída completa, que contém chaves.
-3. Copie .env.example da raiz para .env.local e preencha apenas a URL e a chave publicável do ambiente local.
-4. Para segredos adicionais das funções, copie supabase/functions/.env.example para supabase/functions/.env. Nunca coloque credenciais administrativas em variáveis VITE_.
-5. Execute `npm run dev` e acesse http://localhost:5173. A conexão da interface ao projeto será feita na T005.
-6. Finalize com `npx supabase stop`.
-
-Para concluir a T004, registre no PR a versão da CLI e o resultado da inicialização local sem expor chaves. Não é necessário vincular um projeto remoto.
+- Execute `npm ci` com Node 22.12+ da linha 22. Copie .env.example para .env.local e informe a URL do projeto e a chave sb_publishable_ do painel. Execute `npm run dev`.
+- Em produção e preview, preencha supabaseUrl e publishableKey em dist/installation.json após o build, por instalação. O modelo versionado permanece vazio. Não use service_role, banco ou segredo OAuth no navegador.
+- Confira o projeto de destino por referência no MCP. Consulte list_migrations antes de aplicar cada SQL pendente com apply_migration em ordem. Concilie versões por nome e conteúdo. Não reaplique uma migração existente nem execute reset remoto.
+- Valide os privilégios com execute_sql. Use transações com rollback para dados sintéticos e gere tipos por generate_typescript_types quando o catálogo estiver disponível.
+- Siga [acesso da titular](../docs/owner.md). Configure ALLOWED_ORIGINS nos segredos da função conforme functions/.env.example. O roteador da T012 permanece sem publicação até existirem operações reais. As ações válidas ainda retornam 503.

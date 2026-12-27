@@ -9,30 +9,30 @@ Todas as histórias são P0. A numeração US segue o PRD. A ordem abaixo segue 
 - [x] T001 Inicializar Vite, React 19 e TypeScript estrito com Node 22.12+ da linha 22 em `package.json`, `tsconfig.json`, `vite.config.ts` e `package-lock.json`. Instalar as dependências do plano e configurar dev, lint, typecheck, build e preview.
 - [x] T002 [P] Configurar ESLint e regras de hooks em `eslint.config.js`. Confirmar lint e tipos no projeto vazio.
 - [x] T003 [P] Inicializar Tailwind 4 e shadcn em `components.json` e `src/styles/globals.css` com tokens semânticos, foco visível e contraste de fallback.
-- [ ] T004 [P] Inicializar Supabase CLI local em `supabase/config.toml` e `.env.example`. Separar credenciais do servidor, ignorar segredos em `.gitignore` e conferir inicialização local.
+- [x] T004 [P] Usar Supabase remoto via MCP conforme `supabase/README.md`, separar credenciais em `.env.example` e validar o projeto autorizado.
 
 ## Fase 2 — Fundação compartilhada
 
-- [ ] T005 Carregar e validar configuração pública por instalação em `src/app/config.ts` e `public/installation.json`. Interromper com mensagem útil se faltar URL ou chave publicável. FR-014.
-- [ ] T006 Criar cliente e cache segregado por instalação e sessão em `src/lib/supabase.ts` e `src/app/providers.tsx`. Limpar dados privados ao sair.
-- [ ] T007 [P] Definir schema privado, owner, calendar, brand, grants mínimos e políticas RLS em `supabase/migrations/20261224000100_base.sql`. Proteger vínculo único da titular e negar acesso padrão. FR-001.
-- [ ] T008 [P] Criar layouts e rotas lazy em `src/app/router.tsx` e `src/admin/Shell.tsx` com estados de carregamento, falha recuperável e navegação a 360 px. FR-013.
+- [x] T005 Carregar e validar configuração pública por instalação em `src/app/config.ts` e `public/installation.json`. Interromper com mensagem útil se faltar URL ou chave publicável. FR-014.
+- [x] T006 Criar cliente e cache segregado por instalação e sessão em `src/lib/supabase.ts` e `src/app/providers.tsx`. Limpar dados privados ao sair.
+- [x] T007 [P] Definir schema privado, owner, calendar, brand, grants mínimos e políticas RLS em `supabase/migrations/20261227110643_base.sql`. Proteger vínculo único da titular e negar acesso padrão. FR-001.
+- [x] T008 [P] Criar layouts e rotas lazy em `src/app/router.tsx` e `src/admin/Shell.tsx` com estados de carregamento, falha recuperável e navegação a 360 px. FR-013.
 - [ ] T009 Integrar entrada Google, retorno autorizado, guarda por UID e logout em `src/features/auth/Session.tsx`. Documentar provisionamento verificado e recuperação em `docs/owner.md`. Confirmar que outra conta autenticada não acessa o painel. FR-001, FR-016.
-- [ ] T010 Modelar appointments, changes, blocks, occupancy, requests e events em `supabase/migrations/20261224000200_occupancy.sql`. Garantir origem exclusiva, intervalo semiaberto finito, exclusão GiST e uma troca pendente por reserva. Adicionar FK do serviço na próxima migração de catálogo.
-- [ ] T011 Implementar trava por calendário, hora após lock, expiração efetiva, chave idempotente, versões e eventos em `supabase/migrations/20261224000300_transactions.sql`. Revogar execução pública e fixar search_path.
-- [ ] T012 [P] Criar roteador da função e tratamento HTTP em `supabase/functions/agenda/index.ts` e `supabase/functions/agenda/errors.ts`. Separar ações públicas de ações com JWT verificado, limitar origens e payloads, omitir segredos dos logs e definir no-store.
-- [ ] T013 [P] Centralizar datas locais, offsets e moeda em `src/lib/format.ts`. Conferir passagem de meia-noite e ausência de preço.
+- [x] T010 Modelar appointments, changes, blocks, occupancy, requests e events em `supabase/migrations/20261227110646_occupancy.sql`. Garantir origem exclusiva, intervalo semiaberto finito, exclusão GiST e uma troca pendente por reserva. Adicionar FK do serviço na próxima migração de catálogo.
+- [x] T011 Implementar trava por calendário, hora após lock, expiração efetiva, chave idempotente, versões e eventos em `supabase/migrations/20261227110653_transactions.sql`. Revogar execução pública e fixar search_path.
+- [x] T012 [P] Criar roteador da função e tratamento HTTP em `supabase/functions/agenda/index.ts` e `supabase/functions/agenda/errors.ts`. Separar ações públicas de ações com JWT verificado, limitar origens e payloads, omitir segredos dos logs e definir no-store.
+- [x] T013 [P] Centralizar datas locais, offsets e moeda em `src/lib/format.ts`. Conferir passagem de meia-noite e ausência de preço.
 
-**Saída** A titular entra e sai, a segunda conta é recusada e as migrações locais são reproduzíveis.
+**Saída** A titular entra e sai, a segunda conta é recusada e as migrações estão registradas no projeto remoto.
 
 ## Fase 3 — US1 · Abrir a semana pelo celular
 
 **Aceite independente** Com uma titular sem agenda, publicar um turno, bloquear uma hora e comparar a prévia de dois serviços.
 
-- [ ] T014 [US1] Criar serviços, publicação, turnos, exceções e FK de serviço em `supabase/migrations/20261224000400_catalog.sql`. Validar duração, preço, pausa, ordem e desativação sem perda do histórico. FR-003.
-- [ ] T015 [US1] Implementar save_service e save_schedule em `supabase/migrations/20261224000500_schedule.sql`. Substituir rotina por exceção diária, rejeitar conflitos com reservas e validar grade, fuso, antecedências, limiar e TTL opcional. FR-004, FR-017, FR-019.
-- [ ] T016 [US1] Implementar availability e month_summary em `supabase/migrations/20261224000600_availability.sql`. Calcular oferta por turno, duração e pausa, ignorar vencidos, limitar consulta a 31 dias e agregar datas distintas. Retornar apenas oferta pública. FR-005, FR-007.
-- [ ] T017 [US1] Criar fixtures locais A/B sem dados pessoais em `supabase/seed.sql` e gerar src/lib/database.`types.ts` com a CLI. Regenerar após novas migrações.
+- [ ] T014 [US1] Criar serviços, publicação, turnos, exceções e FK de serviço em `supabase/migrations/20261228000400_catalog.sql`. Validar duração, preço, pausa, ordem e desativação sem perda do histórico. FR-003.
+- [ ] T015 [US1] Implementar save_service e save_schedule em `supabase/migrations/20261228000500_schedule.sql`. Substituir rotina por exceção diária, rejeitar conflitos com reservas e validar grade, fuso, antecedências, limiar e TTL opcional. FR-004, FR-017, FR-019.
+- [ ] T016 [US1] Implementar availability e month_summary em `supabase/migrations/20261228000600_availability.sql`. Calcular oferta por turno, duração e pausa, ignorar vencidos, limitar consulta a 31 dias e agregar datas distintas. Retornar apenas oferta pública. FR-005, FR-007.
+- [ ] T017 [US1] Criar fixtures de homologação remota A/B sem dados pessoais em `supabase/seed.sql` e gerar `src/lib/database.types.ts` via MCP. Regenerar após novas migrações.
 - [ ] T018 [P] [US1] Construir formulário de catálogo em `src/features/services/Editor.tsx` com RHF e Zod, visibilidade do preço, ordem e imagem opcional por referência. FR-003.
 - [ ] T019 [P] [US1] Implementar turnos, pausas, exceções, bloqueios e publicação em `src/features/availability/Editor.tsx`. Exibir conflitos antes de descartar alterações. FR-004.
 - [ ] T020 [P] [US1] Implementar configurações de prazos em `src/features/availability/Rules.tsx` com opções 6, 12, 24, 48 horas ou até o início, separadas das antecedências. FR-017, FR-019.
@@ -42,8 +42,8 @@ Todas as histórias são P0. A numeração US segue o PRD. A ordem abaixo segue 
 
 **Aceite independente** Com oferta publicada, concluir um pedido em janela anônima. O segundo aparelho em conflito mantém os dados e recebe alternativas.
 
-- [ ] T022 [US2] Implementar public_site e projeções permitidas em `supabase/migrations/20261224000700_site.sql`. Expor apenas serviços ativos, preços autorizados e dados comerciais. FR-006, FR-015.
-- [ ] T023 [US2] Criar operação book em `supabase/migrations/20261224000800_booking.sql`. Revalidar oferta sob trava, congelar serviço, preço e prazos, persistir ocupação, evento e recibo únicos. FR-008, FR-017.
+- [ ] T022 [US2] Implementar public_site e projeções permitidas em `supabase/migrations/20261228000700_site.sql`. Expor apenas serviços ativos, preços autorizados e dados comerciais. FR-006, FR-015.
+- [ ] T023 [US2] Criar operação book em `supabase/migrations/20261228000800_booking.sql`. Revalidar oferta sob trava, congelar serviço, preço e prazos, persistir ocupação, evento e recibo únicos. FR-008, FR-017.
 - [ ] T024 [US2] Expor book em `supabase/functions/agenda/book.ts` e conectar ao roteador. Validar payload, normalizar WhatsApp, reaplicar chave em timeout e distinguir conflito, prazo e indisponibilidade. FR-008.
 - [ ] T025 [P] [US2] Montar `src/public/Landing.tsx` com CTA, retrato, serviços, espaço condicional da galeria e agenda. Aplicar título, descrição, cidade, contato e noindex em rotas privadas em `src/app/Metadata.tsx`. FR-006, FR-015.
 - [ ] T026 [P] [US2] Implementar `src/public/AvailabilityBanner.tsx` com filtro, limiar, próximo mês e distinção entre lotação, falha e agenda fechada. Atualizar no foco e após mudanças. FR-007.
@@ -55,8 +55,8 @@ Todas as histórias são P0. A numeração US segue o PRD. A ordem abaixo segue 
 
 **Aceite independente** Partir de pedido pendente e vaga livre. Confirmar, fechar a conversa e registrar um encaixe sem perder a confirmação.
 
-- [ ] T030 [US3] Implementar dashboard em `supabase/migrations/20261224000900_dashboard.sql` com guarda de titular, ordem de chegada, estados efetivos, dia e próximo confirmado. FR-009.
-- [ ] T031 [US3] Implementar appointment_action em `supabase/migrations/20261224001000_actions.sql` com criação manual, confirmação, recusa, cancelamento, alteração atômica, conclusão e ausência. Rejeitar transição inválida ou vencida. FR-009.
+- [ ] T030 [US3] Implementar dashboard em `supabase/migrations/20261228000900_dashboard.sql` com guarda de titular, ordem de chegada, estados efetivos, dia e próximo confirmado. FR-009.
+- [ ] T031 [US3] Implementar appointment_action em `supabase/migrations/20261228001000_actions.sql` com criação manual, confirmação, recusa, cancelamento, alteração atômica, conclusão e ausência. Rejeitar transição inválida ou vencida. FR-009.
 - [ ] T032 [P] [US3] Criar `src/admin/Dashboard.tsx` com navegação diária, pendências, contadores, consulta no foco e a cada 60 s visível. FR-009.
 - [ ] T033 [US3] Integrar ações, conflitos e invalidação de consultas em `src/features/appointments/Actions.tsx`. Manter reserva anterior se a mudança falhar. FR-009.
 - [ ] T034 [US3] Disponibilizar textos editáveis de confirmação, recusa, mudança e cancelamento em `src/features/appointments/Messages.tsx`. Salvar antes de abrir conversa e permitir nova tentativa sem registrar entrega. Integrar link somente após US7. FR-010.
@@ -68,10 +68,10 @@ Todas as histórias são P0. A numeração US segue o PRD. A ordem abaixo segue 
 
 **Aceite independente** Usar uma confirmação fictícia. Antes do limite solicitar troca, depois verificar o bloqueio de ações e a opção de contato.
 
-- [ ] T036 [US7] Criar capabilities e RPCs privadas em `supabase/migrations/20261224001100_links.sql` com resumo do segredo, validade, escopo por reserva e revogação. FR-018.
+- [ ] T036 [US7] Criar capabilities e RPCs privadas em `supabase/migrations/20261228001100_links.sql` com resumo do segredo, validade, escopo por reserva e revogação. FR-018.
 - [ ] T037 [US7] Implementar issue_link e manage em `supabase/functions/agenda/links.ts`. Validar titular na emissão, gerar 32 bytes aleatórios, invalidar link anterior e uniformizar falhas. FR-018.
-- [ ] T038 [US7] Implementar cancel, request_change e withdraw_change em `supabase/migrations/20261224001200_changes.sql`. Conferir prazo inclusivo, versão e proposta única, preservar original e limitar vencimento pelos dois inícios. FR-019, FR-020.
-- [ ] T039 [US7] Implementar approve_change e reject_change em `supabase/migrations/20261224001300_decisions.sql`. Trocar ocupações e validade do link atomicamente, tratar concorrência, expiração, desistência e cancelamento da original. FR-021.
+- [ ] T038 [US7] Implementar cancel, request_change e withdraw_change em `supabase/migrations/20261228001200_changes.sql`. Conferir prazo inclusivo, versão e proposta única, preservar original e limitar vencimento pelos dois inícios. FR-019, FR-020.
+- [ ] T039 [US7] Implementar approve_change e reject_change em `supabase/migrations/20261228001300_decisions.sql`. Trocar ocupações e validade do link atomicamente, tratar concorrência, expiração, desistência e cancelamento da original. FR-021.
 - [ ] T040 [US7] Conectar ações e respostas de gestão em `supabase/functions/agenda/index.ts` e `supabase/functions/agenda/changes.ts` com autorização por token, versão e idempotência. FR-018, FR-019.
 - [ ] T041 [P] [US7] Criar `src/public/Manage.tsx` com fragmento removido da URL, segredo apenas em memória, resumo mínimo, confirmação explícita, troca, desistência e contato após limite. Excluir analytics dessa rota. FR-018, FR-019.
 - [ ] T042 [P] [US7] Atualizar `src/admin/Dashboard.tsx` e `src/features/appointments/Messages.tsx` com comparação dos horários, decisão de troca e link individual apenas na confirmação da titular. FR-010, FR-020.
@@ -81,8 +81,8 @@ Todas as histórias são P0. A numeração US segue o PRD. A ordem abaixo segue 
 
 **Aceite independente** Em A e B com temas diferentes, publicar um par em A e retirar autorização. A URL antiga deixa de servir a imagem e B permanece igual.
 
-- [ ] T044 [US5] Criar assets, gallery, consents, buckets privados e políticas em `supabase/migrations/20261224001400_media.sql`. Restringir originais e mutações à titular. FR-011.
-- [ ] T045 [US5] Implementar save_brand, gallery_action e atualizar public_site em `supabase/migrations/20261224001500_publish.sql`. Validar tokens, pares e consentimento, revogar na origem e remover destaque antes da limpeza. FR-002, FR-011.
+- [ ] T044 [US5] Criar assets, gallery, consents, buckets privados e políticas em `supabase/migrations/20261228001400_media.sql`. Restringir originais e mutações à titular. FR-011.
+- [ ] T045 [US5] Implementar save_brand, gallery_action e atualizar public_site em `supabase/migrations/20261228001500_publish.sql`. Validar tokens, pares e consentimento, revogar na origem e remover destaque antes da limpeza. FR-002, FR-011.
 - [ ] T046 [P] [US5] Criar entrega de derivados em `supabase/functions/agenda/media.ts` e registrar GET no roteador. Validar autorização a cada acesso, retornar 404 uniforme e impedir cache persistente. FR-011.
 - [ ] T047 [P] [US5] Criar `src/features/branding/Theme.tsx` com edição de dados, cores, fontes permitidas e prévia com contraste legível. Aplicar tema à LP e expor configuração para Stories. FR-002.
 - [ ] T048 [P] [US5] Implementar compressão, redimensionamento e upload privado em `src/features/gallery/upload.ts`. Preservar mídia anterior em interrupção e limpar órfãos. FR-011.
@@ -109,7 +109,7 @@ Todas as histórias são P0. A numeração US segue o PRD. A ordem abaixo segue 
 
 ## Fase 10 — Qualidade e piloto
 
-- [ ] T059 Regenerar src/lib/database.`types.ts`, verificar migrações locais do zero e executar lint, typecheck, build e preview conforme `specs/001-agenda-p0/quickstart.md`. Registrar versão e resultados em `docs/qa/release.md`.
+- [ ] T059 Regenerar `src/lib/database.types.ts`, verificar migrações em projeto remoto vazio de homologação e executar lint, typecheck, build e preview conforme `specs/001-agenda-p0/quickstart.md`. Registrar versão e resultados em `docs/qa/release.md`.
 - [ ] T060 [P] Conferir em `docs/qa/mobile.md` os sete fluxos a 360 px, teclado, foco, leitor de tela, contraste, erros e download em Safari iOS e Chrome Android. Medir três cargas frias e comparar LCP e CLS às metas do plano. FR-013.
 - [ ] T061 [P] Executar dez disputas em dois aparelhos, incluindo sobreposição parcial, e conferir acesso cruzado direto a registros e arquivos em `docs/qa/isolation.md`. Bloquear uso real e repetir após qualquer falha. SC-003.
 - [ ] T062 Definir retenção com a titular, registrar procedimento de descarte em `docs/privacy.md` e verificar remoção de contatos sem afetar totais anônimos. Remover dados de demonstração antes da abertura.
