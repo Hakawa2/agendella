@@ -1,15 +1,11 @@
 # Guia de validação da P0
 
-Este roteiro será executável com o boilerplate, as migrações e as funções implementadas. A fase atual entrega documentação. Não executar reset em projeto remoto.
+## Desenvolvimento com Supabase remoto
 
-## Preparação local
-
-Pré-requisitos propostos: Node 22.12+ da linha 22, npm, Docker, Supabase CLI instalada pelo lockfile, navegador móvel e dois perfis isolados. O bootstrap deverá fornecer .env.example, configuração local, migrações e seed sintético.
-
-1. Na raiz, executar `npm ci`, `npx supabase start`, `npx supabase db reset --local` e `npx supabase status`.
-2. Copiar .env.example para .env.local. Configurar VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY locais. Manter credenciais OAuth e chaves de servidor fora do frontend, controle de versão e capturas.
-3. Configurar retorno Google local e de produção separadamente. Ativar o provedor e conferir redirecionamentos. A titular entra e o operador verifica a identidade antes de provisionar o UID na instalação correta. Uma conta recém-autenticada começa sem privilégios.
-4. Rodar `npx supabase functions serve agenda` e `npm run dev` em terminais distintos. Para dois celulares usar instalações HTTPS de homologação com dados fictícios. Não expor o ambiente de administração local.
+1. Seguir o [guia remoto](../../supabase/README.md). Usar apenas homologação para dados sintéticos e testes de escrita. Não executar reset remoto.
+2. Conferir o projeto e as migrações pelo MCP. Validar a separação de chaves e a configuração da instalação.
+3. Cadastrar a [titular](../../docs/owner.md) e conferir o retorno Google da instalação.
+4. Rodar `npm run dev`. Para dois celulares usar instalações HTTPS de homologação. Publicar funções pelo MCP quando os respectivos handlers estiverem implementados.
 5. Executar `npm run lint`, `npm run typecheck`, `npm run build` e `npm run preview`. Conferir acesso direto a /agendar, /reserva e /admin com fallback da SPA. Registrar versão e resultado.
 
 ## Roteiro manual
