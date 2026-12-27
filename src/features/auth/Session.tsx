@@ -103,7 +103,7 @@ export function Component() {
   const mode = params.has('recuperar') || reset ? 'request' : 'login'
   if (session && !owner.isError && owner.data && !reset) return <Navigate replace to="/admin" />
   return <main className="mx-auto grid min-h-dvh max-w-md content-center gap-5 p-page">
-    <Link to="/" className="font-display text-2xl text-primary">Agendella</Link>
+    <a href="/" className="font-display text-2xl text-primary">Agendella</a>
     <h1 className="text-2xl font-semibold">{reset && session ? 'Defina sua senha' : mode === 'request' ? 'Acesso por e-mail' : 'Área profissional'}</h1>
     {session ? <>
       {owner.isPending ? <p role="status">Verificando acesso…</p>

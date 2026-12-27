@@ -42,14 +42,14 @@ Todas as histórias são P0. A numeração US segue o PRD. A ordem abaixo segue 
 
 **Aceite independente** Com oferta publicada, concluir um pedido em janela anônima. O segundo aparelho em conflito mantém os dados e recebe alternativas.
 
-- [ ] T022 [US2] Implementar public_site e projeções permitidas em `supabase/migrations/20261228000700_site.sql`. Expor apenas serviços ativos, preços autorizados e dados comerciais. FR-006, FR-015.
-- [ ] T023 [US2] Criar operação book em `supabase/migrations/20261228000800_booking.sql`. Revalidar oferta sob trava, congelar serviço, preço e prazos, persistir ocupação, evento e recibo únicos. FR-008, FR-017.
-- [ ] T024 [US2] Expor book em `supabase/functions/agenda/book.ts` e conectar ao roteador. Validar payload, normalizar WhatsApp, reaplicar chave em timeout e distinguir conflito, prazo e indisponibilidade. FR-008.
-- [ ] T025 [P] [US2] Montar `src/public/Landing.tsx` com CTA, retrato, serviços, espaço condicional da galeria e agenda. Aplicar título, descrição, cidade, contato e noindex em rotas privadas em `src/app/Metadata.tsx`. FR-006, FR-015.
-- [ ] T026 [P] [US2] Implementar `src/public/AvailabilityBanner.tsx` com filtro, limiar, próximo mês e distinção entre lotação, falha e agenda fechada. Atualizar no foco e após mudanças. FR-007.
-- [ ] T027 [P] [US2] Implementar `src/features/booking/Picker.tsx` com link direto por serviço, seleção de data e hora, limpeza de seleção inválida e alternativas após conflito. FR-005, FR-006.
-- [ ] T028 [US2] Integrar formulário acessível, finalidade dos dados, validade e resumo em `src/features/booking/Request.tsx`. Preservar preenchimento em falha e chave por intenção. FR-008, FR-017.
-- [ ] T029 [US2] Separar abertura do WhatsApp e persistência em `src/lib/whatsapp.ts` e `src/features/booking/Receipt.tsx`. Oferecer aviso opcional e cópia sem link privado. Verificar em `docs/qa/us2.md` toque repetido, desistência e disputa sem duplicidade. FR-022.
+- [x] T022 [US2] Implementar public_site e projeções permitidas em `supabase/migrations/20261227123703_site.sql`. Expor apenas serviços ativos, preços autorizados e dados comerciais. FR-006, FR-015.
+- [x] T023 [US2] Criar operação book em `supabase/migrations/20261227123709_booking.sql`. Revalidar oferta sob trava, congelar serviço, preço e prazos, persistir ocupação, evento e recibo únicos. FR-008, FR-017.
+- [x] T024 [US2] Expor book em `supabase/functions/agenda/book.ts` e conectar ao roteador. Validar payload, normalizar WhatsApp, reaplicar chave em timeout e distinguir conflito, prazo e indisponibilidade. FR-008.
+- [x] T025 [P] [US2] Montar `src/public/Landing.tsx` com CTA, retrato, serviços, espaço condicional da galeria e agenda. Aplicar título, descrição, cidade, contato e noindex em rotas privadas em `src/app/Metadata.tsx`. FR-006, FR-015.
+- [x] T026 [P] [US2] Implementar `src/public/AvailabilityBanner.tsx` com filtro, limiar, próximo mês e distinção entre lotação, falha e agenda fechada. Atualizar no foco e após mudanças. FR-007.
+- [x] T027 [P] [US2] Implementar `src/features/booking/Picker.tsx` com link direto por serviço, seleção de data e hora, limpeza de seleção inválida e alternativas após conflito. FR-005, FR-006.
+- [x] T028 [US2] Integrar formulário acessível, finalidade dos dados, validade e resumo em `src/features/booking/Request.tsx`. Preservar preenchimento em falha e chave por intenção. FR-008, FR-017.
+- [x] T029 [US2] Separar abertura do WhatsApp e persistência em `src/lib/whatsapp.ts` e `src/features/booking/Receipt.tsx`. Oferecer aviso opcional e cópia sem link privado. Verificar em `docs/qa/us2.md` toque repetido, desistência e disputa sem duplicidade. FR-022.
 
 ## Fase 5 — US3 · Operar o dia e confirmar
 
