@@ -29,14 +29,14 @@ Todas as histórias são P0. A numeração US segue o PRD. A ordem abaixo segue 
 
 **Aceite independente** Com uma titular sem agenda, publicar um turno, bloquear uma hora e comparar a prévia de dois serviços.
 
-- [ ] T014 [US1] Criar serviços, publicação, turnos, exceções e FK de serviço em `supabase/migrations/20261228000400_catalog.sql`. Validar duração, preço, pausa, ordem e desativação sem perda do histórico. FR-003.
-- [ ] T015 [US1] Implementar save_service e save_schedule em `supabase/migrations/20261228000500_schedule.sql`. Substituir rotina por exceção diária, rejeitar conflitos com reservas e validar grade, fuso, antecedências, limiar e TTL opcional. FR-004, FR-017, FR-019.
-- [ ] T016 [US1] Implementar availability e month_summary em `supabase/migrations/20261228000600_availability.sql`. Calcular oferta por turno, duração e pausa, ignorar vencidos, limitar consulta a 31 dias e agregar datas distintas. Retornar apenas oferta pública. FR-005, FR-007.
-- [ ] T017 [US1] Criar fixtures de homologação remota A/B sem dados pessoais em `supabase/seed.sql` e gerar `src/lib/database.types.ts` via MCP. Regenerar após novas migrações.
-- [ ] T018 [P] [US1] Construir formulário de catálogo em `src/features/services/Editor.tsx` com RHF e Zod, visibilidade do preço, ordem e imagem opcional por referência. FR-003.
-- [ ] T019 [P] [US1] Implementar turnos, pausas, exceções, bloqueios e publicação em `src/features/availability/Editor.tsx`. Exibir conflitos antes de descartar alterações. FR-004.
-- [ ] T020 [P] [US1] Implementar configurações de prazos em `src/features/availability/Rules.tsx` com opções 6, 12, 24, 48 horas ou até o início, separadas das antecedências. FR-017, FR-019.
-- [ ] T021 [US1] Integrar editores e prévia por serviço em `src/admin/Schedule.tsx`. Registrar em `docs/qa/us1.md` o cenário 09h–12h com serviços de 30 e 90 min, pausa e bloqueio isolado. FR-005.
+- [x] T014 [US1] Criar serviços, publicação, turnos, exceções e FK de serviço em `supabase/migrations/20261227115145_catalog.sql`. Validar duração, preço, pausa, ordem e desativação sem perda do histórico. FR-003.
+- [x] T015 [US1] Implementar save_service e save_schedule em `supabase/migrations/20261227115248_schedule.sql`. Substituir rotina por exceção diária, rejeitar conflitos com reservas e validar grade, fuso, antecedências, limiar e TTL opcional. FR-004, FR-017, FR-019.
+- [x] T016 [US1] Implementar availability e month_summary em `supabase/migrations/20261227115254_availability.sql`. Calcular oferta por turno, duração e pausa, ignorar vencidos, limitar consulta a 31 dias e agregar datas distintas. Retornar apenas oferta pública. FR-005, FR-007.
+- [x] T017 [US1] Criar fixtures de homologação remota A/B sem dados pessoais em `supabase/seed.sql` e gerar `src/lib/database.types.ts` via MCP. Regenerar após novas migrações.
+- [x] T018 [P] [US1] Construir formulário de catálogo em `src/features/services/Editor.tsx` com RHF e Zod, visibilidade do preço, ordem e imagem opcional por referência. FR-003.
+- [x] T019 [P] [US1] Implementar turnos, pausas, exceções, bloqueios e publicação em `src/features/availability/Editor.tsx`. Exibir conflitos antes de descartar alterações. FR-004.
+- [x] T020 [P] [US1] Implementar configurações de prazos em `src/features/availability/Rules.tsx` com opções 6, 12, 24, 48 horas ou até o início, separadas das antecedências. FR-017, FR-019.
+- [x] T021 [US1] Integrar editores e prévia por serviço em `src/admin/Schedule.tsx`. Registrar em `docs/qa/us1.md` o cenário 09h–12h com serviços de 30 e 90 min, pausa e bloqueio isolado. FR-005.
 
 ## Fase 4 — US2 · Conhecer a profissional e solicitar horário
 

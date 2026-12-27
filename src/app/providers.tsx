@@ -1,8 +1,9 @@
+import type { Database } from '@/lib/database.types'
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import type { Session, SupabaseClient } from '@supabase/supabase-js'
 
-const Context = createContext<{ db: SupabaseClient; session: Session | null } | null>(null)
+const Context = createContext<{ db: SupabaseClient<Database>; session: Session | null } | null>(null)
 
 export function useApp() {
   const value = useContext(Context)
@@ -16,7 +17,7 @@ function Cache({ children }: { children: ReactNode }) {
   return <QueryClientProvider client={client}>{children}</QueryClientProvider>
 }
 
-export function Providers({ db, children }: { db: SupabaseClient; children: ReactNode }) {
+export function Providers({ db, children }: { db: SupabaseClient<Database>; children: ReactNode }) {
   const [auth, setAuth] = useState<{ session: Session | null; epoch: number }>()
   useEffect(() => {
     const { data } = db.auth.onAuthStateChange((event, session) => {

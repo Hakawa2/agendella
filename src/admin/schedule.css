@@ -1,0 +1,60 @@
+@reference "../styles/globals.css";
+
+@layer components {
+  .schedule {
+    .panel {
+      @apply grid min-w-0 gap-4 rounded-xl border bg-card p-4 sm:p-6;
+    }
+    form {
+      @apply grid min-w-0 gap-4;
+    }
+    h2 {
+      @apply font-display text-2xl;
+    }
+    h3 {
+      @apply font-semibold;
+    }
+    label {
+      @apply block min-w-0 text-sm font-medium;
+    }
+    input:not([type='checkbox']),
+    textarea,
+    select {
+      @apply mt-1 block min-h-12 w-full min-w-0 rounded-lg border border-input bg-card px-2 text-base;
+    }
+    input[type='checkbox'] {
+      @apply size-5 align-middle accent-primary;
+    }
+    label:has(input[type='checkbox']) {
+      @apply flex min-h-11 items-center gap-3;
+    }
+    button {
+      @apply inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-1 rounded-lg px-1 text-sm font-medium text-primary disabled:opacity-60;
+    }
+    button[aria-pressed='true'],
+    button.primary {
+      @apply bg-primary text-primary-foreground;
+    }
+    button.row {
+      @apply justify-between gap-3 border-t text-left;
+    }
+    svg {
+      @apply size-4;
+    }
+    .pair {
+      @apply grid min-w-0 grid-cols-2 gap-2;
+    }
+    details {
+      @apply min-w-0 border-t;
+    }
+    summary {
+      @apply cursor-pointer py-3 font-medium;
+    }
+    small {
+      @apply text-sm text-muted-foreground;
+    }
+    [role='alert'] {
+      @apply text-destructive;
+    }
+  }
+}
