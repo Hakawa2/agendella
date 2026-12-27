@@ -17,7 +17,7 @@ Todas as histórias são P0. A numeração US segue o PRD. A ordem abaixo segue 
 - [x] T006 Criar cliente e cache segregado por instalação e sessão em `src/lib/supabase.ts` e `src/app/providers.tsx`. Limpar dados privados ao sair.
 - [x] T007 [P] Definir schema privado, owner, calendar, brand, grants mínimos e políticas RLS em `supabase/migrations/20261227110643_base.sql`. Proteger vínculo único da titular e negar acesso padrão. FR-001.
 - [x] T008 [P] Criar layouts e rotas lazy em `src/app/router.tsx` e `src/admin/Shell.tsx` com estados de carregamento, falha recuperável e navegação a 360 px. FR-013.
-- [ ] T009 Integrar entrada Google, retorno autorizado, guarda por UID e logout em `src/features/auth/Session.tsx`. Documentar provisionamento verificado e recuperação em `docs/owner.md`. Confirmar que outra conta autenticada não acessa o painel. FR-001, FR-016.
+- [ ] T009 Integrar entrada por e-mail e senha, retorno autorizado, guarda por UID e logout em `src/features/auth/Session.tsx`. Documentar provisionamento verificado e recuperação em `docs/owner.md`. Confirmar que outra conta autenticada não acessa o painel. FR-001, FR-016.
 - [x] T010 Modelar appointments, changes, blocks, occupancy, requests e events em `supabase/migrations/20261227110646_occupancy.sql`. Garantir origem exclusiva, intervalo semiaberto finito, exclusão GiST e uma troca pendente por reserva. Adicionar FK do serviço na próxima migração de catálogo.
 - [x] T011 Implementar trava por calendário, hora após lock, expiração efetiva, chave idempotente, versões e eventos em `supabase/migrations/20261227110653_transactions.sql`. Revogar execução pública e fixar search_path.
 - [x] T012 [P] Criar roteador da função e tratamento HTTP em `supabase/functions/agenda/index.ts` e `supabase/functions/agenda/errors.ts`. Separar ações públicas de ações com JWT verificado, limitar origens e payloads, omitir segredos dos logs e definir no-store.
@@ -102,7 +102,7 @@ Todas as histórias são P0. A numeração US segue o PRD. A ordem abaixo segue 
 
 **Aceite independente** Instalar a mesma versão em B, remover acesso temporário e validar recuperação e operação pela titular sem modificar A.
 
-- [ ] T055 [US6] Documentar em `docs/deploy.md` contas da titular, destino, OAuth, limites gratuitos, custos aprovados, versão, backups separados, restauração isolada e retorno seguro. FR-014, FR-016.
+- [ ] T055 [US6] Documentar em `docs/deploy.md` contas da titular, destino, recuperação por e-mail, limites gratuitos, custos aprovados, versão, backups separados, restauração isolada e retorno seguro. FR-014, FR-016.
 - [ ] T056 [P] [US6] Preparar `public/_redirects` e `scripts/package-installation.mjs` para fallback SPA e empacotamento da configuração pública validada sem seed, segredos ou dependência de assinatura. FR-014.
 - [ ] T057 [US6] Ensaiar duas publicações HTTPS independentes em `docs/qa/installations.md`. Comparar versão, rotas diretas, contas, dados e mídia. Cronometrar a segunda instalação com materiais prontos e separar esperas. FR-014, SC-006.
 - [ ] T058 [US6] Entregar instruções em `docs/handoff.md` com URLs, treinamento, recuperação em outro aparelho, suporte, titularidade e remoção de acessos temporários. Validar a rotina sem o implantador em homologação. FR-016, SC-004.
