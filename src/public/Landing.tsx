@@ -14,26 +14,32 @@ function Jewel({ portrait }: { portrait?: string }) {
   const holder = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const node = holder.current
-    if (
-      !node ||
-      !matchMedia(
-        '(min-width: 960px) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
-      ).matches
+    if (!node) return
+    const preference = matchMedia(
+      '(min-width: 960px) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
     )
-      return
     let disposed = false,
       stop: (() => void) | undefined
     const start = () => {
       if (!disposed)
         import('./jewel')
           .then((m) => {
-            if (!disposed) stop = m.mount(node)
+            if (!disposed && preference.matches && !stop) stop = m.mount(node)
           })
           .catch(() => {})
     }
-    node.addEventListener('pointerenter', start, { once: true })
+    const update = () => {
+      node.removeEventListener('pointerenter', start)
+      stop?.()
+      stop = undefined
+      if (preference.matches)
+        node.addEventListener('pointerenter', start, { once: true })
+    }
+    preference.addEventListener('change', update)
+    update()
     return () => {
       disposed = true
+      preference.removeEventListener('change', update)
       node.removeEventListener('pointerenter', start)
       stop?.()
     }
@@ -56,6 +62,26 @@ function Jewel({ portrait }: { portrait?: string }) {
           portrait ? 'Retrato profissional' : 'Retrato editorial em luz natural'
         }
       />
+      <div className="glaze" aria-hidden="true" />
+      <svg className="halo" viewBox="0 0 600 600" aria-hidden="true">
+        <g fill="none" stroke="currentColor" strokeWidth=".7">
+          <ellipse
+            cx="300"
+            cy="300"
+            rx="316"
+            ry="317"
+            strokeDasharray="2 4"
+            opacity=".7"
+          />
+          <g transform="rotate(-21 300 300)">
+            <path
+              d="M -40 300 A 340 118 0 0 0 640 300 M -40 300 A 340 118 0 0 1 96 205 M 504 205 A 340 118 0 0 1 640 300"
+              opacity=".75"
+            />
+            <circle cx="535" cy="385" r="6" fill="white" />
+          </g>
+        </g>
+      </svg>
       <div className="orbit" aria-hidden="true">
         <span>✦</span>
       </div>
@@ -166,22 +192,24 @@ export function Landing() {
             </h1>
             <p className="intro">
               {site?.presentation ||
-                'Um espaço para cuidar de você, com tratamentos que respeitam a sua pele e realçam sua beleza natural.'}
+                'Tratamentos personalizados para realçar sua beleza natural. Escolha seu cuidado e encontre um horário.'}
             </p>
             <a className="cta" href="#agenda">
               <CalendarDays size={19} /> Agendar meu horário{' '}
               <ArrowUpRight size={19} />
             </a>
-            {services.length > 0 && (
-              <a className="explore" href="#servicos">
-                <ArrowDown size={16} /> Conheça os procedimentos
-              </a>
-            )}
+            <a
+              className="explore"
+              style={{ visibility: services.length ? 'visible' : 'hidden' }}
+              href="#servicos"
+            >
+              <ArrowDown size={16} /> Conheça os procedimentos
+            </a>
           </div>
           <Jewel key={site?.portrait} portrait={site?.portrait} />
         </section>
         {feature && (
-          <div className="wrap max-w-md">
+          <div className="wrap focus-result">
             <Results key={feature.src} item={feature} />
           </div>
         )}
@@ -189,7 +217,7 @@ export function Landing() {
           <section className="wrap section" id="servicos">
             <p className="eyebrow">Cuidados</p>
             <h2>Procedimentos</h2>
-            {services.map((s) => (
+            {services.map((s, i) => (
               <a
                 key={s.id}
                 className="service"
@@ -206,6 +234,9 @@ export function Landing() {
                       alt=""
                     />
                   )}
+                  <small className="eyebrow">
+                    {String(i + 1).padStart(2, '0')}
+                  </small>
                   <h3>{s.name}</h3>
                   <p>{s.description}</p>
                 </div>
@@ -228,32 +259,37 @@ export function Landing() {
             </div>
           </section>
         )}
+        {q.isPending && <div className="h-48" aria-hidden="true" />}
         <section id="agenda">
           <div className="wrap section">
-            <p className="eyebrow">Agenda</p>
-            <h2>Escolha seu horário</h2>
-            {q.isError ? (
-              <button className="outlineBtn" onClick={() => q.refetch()}>
-                Falha ao carregar. Tentar novamente
-              </button>
-            ) : !site ? (
-              <p role="status">Consultando a agenda…</p>
-            ) : !services.length ? (
-              <p>A agenda ainda não está aberta para reservas online.</p>
-            ) : (
-              <Picker
-                site={site}
-                service={service}
-                choose={choose}
-                month={month}
-                setMonth={setMonth}
-              />
-            )}
-            {contact && (
-              <a href={contact} className="explore">
-                Falar pelo WhatsApp <ArrowUpRight size={16} />
-              </a>
-            )}
+            <div className="booking-title">
+              <p className="eyebrow">Agenda</p>
+              <h2>Escolha seu horário</h2>
+              {contact && (
+                <a href={contact} className="explore">
+                  Falar pelo WhatsApp <ArrowUpRight size={16} />
+                </a>
+              )}
+            </div>
+            <div className="booking-panel">
+              {q.isError ? (
+                <button className="outlineBtn" onClick={() => q.refetch()}>
+                  Falha ao carregar. Tentar novamente
+                </button>
+              ) : !site ? (
+                <p role="status">Consultando a agenda…</p>
+              ) : !services.length ? (
+                <p>A agenda ainda não está aberta para reservas online.</p>
+              ) : (
+                <Picker
+                  site={site}
+                  service={service}
+                  choose={choose}
+                  month={month}
+                  setMonth={setMonth}
+                />
+              )}
+            </div>
           </div>
         </section>
       </main>

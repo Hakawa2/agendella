@@ -82,11 +82,11 @@ Todas as histórias são P0. A numeração US segue o PRD. A ordem abaixo segue 
 **Aceite independente** Em A e B com temas diferentes, publicar um par em A e retirar autorização. A URL antiga deixa de servir a imagem e B permanece igual.
 
 - [x] T044 [US5] Criar assets, gallery, consents, buckets privados e políticas em `supabase/migrations/20261228031424_media.sql`. Restringir originais e mutações à titular. FR-011.
-- [ ] T045 [US5] Implementar save_brand, gallery_action e atualizar public_site em `supabase/migrations/20261228031500_publish.sql`. Validar tokens, pares e consentimento, revogar na origem e remover destaque antes da limpeza. FR-002, FR-011.
-- [ ] T046 [P] [US5] Criar entrega de derivados em `supabase/functions/agenda/media.ts` e registrar GET no roteador. Validar autorização a cada acesso, retornar 404 uniforme e impedir cache persistente. FR-011.
-- [ ] T047 [P] [US5] Criar `src/features/branding/Theme.tsx` com edição de dados, cores, fontes permitidas e prévia com contraste legível. Aplicar tema à LP e expor configuração para Stories. FR-002.
-- [ ] T048 [P] [US5] Implementar compressão, redimensionamento e upload privado em `src/features/gallery/upload.ts`. Preservar mídia anterior em interrupção e limpar órfãos. FR-011.
-- [ ] T049 [US5] Integrar upload de retrato, logo, serviços, portfólio e pares em `src/admin/Gallery.tsx` e `src/features/services/Editor.tsx`. Permitir ordenar, destacar, registrar autorização, ocultar e excluir. FR-002, FR-011.
+- [x] T045 [US5] Implementar save_brand, gallery_action e atualizar public_site em `supabase/migrations/20261228031500_publish.sql`. Validar tokens, pares e consentimento, revogar na origem e remover destaque antes da limpeza. FR-002, FR-011.
+- [x] T046 [P] [US5] Criar entrega de derivados em `supabase/functions/agenda/media.ts` e registrar GET no roteador. Validar autorização a cada acesso, retornar 404 uniforme e impedir cache persistente. FR-011.
+- [x] T047 [P] [US5] Criar `src/features/branding/Theme.tsx` com edição de dados, cores, fontes permitidas e prévia com contraste legível. Aplicar tema à LP e expor configuração para Stories. FR-002.
+- [x] T048 [P] [US5] Implementar compressão, redimensionamento e upload privado em `src/features/gallery/upload.ts`. Preservar mídia anterior em interrupção e limpar órfãos. FR-011.
+- [x] T049 [US5] Integrar upload de retrato, logo, serviços, portfólio e pares em `src/admin/Gallery.tsx` e `src/features/services/Editor.tsx`. Permitir ordenar, destacar, registrar autorização, ocultar e excluir. FR-002, FR-011.
 - [ ] T050 [US5] Integrar comparador por toque e teclado em `src/public/Results.tsx` e `src/public/Landing.tsx`. Validar fallback sem foto, retirada imediata e isolamento A/B em `docs/qa/us5.md`. FR-006, FR-011.
 
 ## Fase 8 — US4 · Stories
@@ -115,6 +115,11 @@ Todas as histórias são P0. A numeração US segue o PRD. A ordem abaixo segue 
 - [ ] T062 Definir retenção com a titular, registrar procedimento de descarte em `docs/privacy.md` e verificar remoção de contatos sem afetar totais anônimos. Remover dados de demonstração antes da abertura.
 - [ ] T063 Conferir `specs/001-agenda-p0/checklists/requirements.md` com evidências das histórias. Registrar em `docs/qa/pilot.md` prazo e grade validados, quatro de cinco pedidos em até dois minutos sem ajuda, autonomia da profissional e aceite. SC-002, SC-004.
 - [ ] T064 Acompanhar em `docs/qa/pilot.md` consumo e cobranças durante 14 dias e registrar separadamente a primeira venda externa em até 30 dias da demonstração, valor efetivo, esforço e descontos. Não antecipar resultados. SC-005, SC-007.
+
+## Fase 11 — Experiência pública
+
+- [x] T065 [US2] Estudar referências, comparar duas propostas e especificar movimento, acessibilidade e desempenho em [referências](../../docs/design/referencias-lp.md). #13.
+- [x] T066 [US2] Aplicar a proposta à LP com efeito móvel, Three.js sob demanda e movimento reduzido. Registrar [comparativos e fluxo](../../docs/qa/mobile.md). #14.
 
 ## Dependências e execução paralela
 

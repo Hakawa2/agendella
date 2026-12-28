@@ -17,7 +17,7 @@
 - [x] Identifica dependências de autorização, isolamento entre marcas e envio manual.
 - [x] Metas têm critérios mensuráveis e método de observação.
 - [x] As premissas estão identificadas e não há marcadores de texto pendentes.
-- [ ] Verificar US7 no limite do prazo, após o limite e com link revogado.
+- [x] Verificar US7 no limite do prazo, após o limite e com link revogado. [Ensaio](../../../docs/qa/us7.md)
 - [ ] Verificar US7 com aprovação, recusa, desistência, expiração e tentativa de segunda troca. Conferir painel, agenda pública e nova arte após cada decisão.
 
 ## Antes do piloto

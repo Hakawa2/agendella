@@ -16,7 +16,7 @@ export function mount(host: HTMLElement) {
   const camera = new OrthographicCamera(-1, 1, 1, -1, 0.1, 10)
   camera.position.z = 4
   const mesh = new Mesh(
-    new TorusGeometry(0.89, 0.005, 10, 160),
+    new TorusGeometry(0.86, 0.003, 10, 160),
     new MeshStandardMaterial({
       color: 0xffdb95,
       metalness: 0.6,
@@ -29,10 +29,11 @@ export function mount(host: HTMLElement) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5))
   renderer.domElement.setAttribute('aria-hidden', 'true')
   host.append(renderer.domElement)
+  let visible = false
   let frame = 0
   function draw() {
     frame = 0
-    renderer.render(scene, camera)
+    if (visible) renderer.render(scene, camera)
   }
   function move(e: PointerEvent) {
     const rect = host.getBoundingClientRect()
@@ -43,6 +44,11 @@ export function mount(host: HTMLElement) {
     )
     if (!frame) frame = requestAnimationFrame(draw)
   }
+  const visibility = new IntersectionObserver(([entry]) => {
+    visible = !!entry?.isIntersecting
+    if (visible) draw()
+  })
+  visibility.observe(host)
   const resize = new ResizeObserver(() => {
     renderer.setSize(host.clientWidth, host.clientHeight, false)
     draw()
@@ -50,6 +56,7 @@ export function mount(host: HTMLElement) {
   resize.observe(host)
   host.addEventListener('pointermove', move)
   return () => {
+    visibility.disconnect()
     resize.disconnect()
     host.removeEventListener('pointermove', move)
     cancelAnimationFrame(frame)
