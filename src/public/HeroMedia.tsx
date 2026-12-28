@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { Pause, Play } from 'lucide-react'
 import type { Site } from './api'
 import './hero-media.css'
 
-function useMedia(query: string) {
+export function useMedia(query: string) {
   const [media] = useState(() => window.matchMedia(query))
   return useSyncExternalStore(
     (notify) => {
@@ -16,12 +15,16 @@ function useMedia(query: string) {
 
 type Props = Pick<Site, 'portrait' | 'hero'> & {
   paused: boolean
-  onPausedChange: (paused: boolean) => void
+  onPlayingChange: (paused: boolean) => void
 }
 
-export function HeroMedia({ portrait, hero, paused, onPausedChange }: Props) {
+export function HeroMedia({ portrait, hero, paused, onPlayingChange }: Props) {
   const mobile = useMedia('(max-width: 740px)')
-  const reduced = useMedia('(prefers-reduced-motion: reduce)')
+  const reduced =
+    useMedia('(prefers-reduced-motion: reduce)') ||
+    navigator.hardwareConcurrency <= 2 ||
+    (navigator as Navigator & { connection?: { saveData: boolean } }).connection
+      ?.saveData
   const desktop = hero?.desktop
   const frame = mobile ? hero?.mobile : desktop
   const [x, y] =
@@ -42,7 +45,7 @@ export function HeroMedia({ portrait, hero, paused, onPausedChange }: Props) {
           key={clip}
           src={clip}
           paused={paused}
-          onPausedChange={onPausedChange}
+          onPlayingChange={onPlayingChange}
         />
       )}
     </div>
@@ -67,8 +70,8 @@ function Poster({ poster, portrait }: { poster?: string; portrait?: string }) {
 function Film({
   src,
   paused,
-  onPausedChange,
-}: Pick<Props, 'paused' | 'onPausedChange'> & { src: string }) {
+  onPlayingChange,
+}: Pick<Props, 'paused' | 'onPlayingChange'> & { src: string }) {
   const video = useRef<HTMLVideoElement>(null)
   const [visible, setVisible] = useState(false)
   const [started, setStarted] = useState(false)
@@ -102,6 +105,10 @@ function Film({
       el.pause()
     }
   }, [paused, visible, failed])
+  useEffect(() => {
+    onPlayingChange(started && !failed)
+    return () => onPlayingChange(false)
+  }, [failed, started, onPlayingChange])
   if (failed) return null
   return (
     <>
@@ -117,15 +124,6 @@ function Film({
         onError={() => setFailed(true)}
         style={{ opacity: started ? 1 : 0 }}
       />
-      {(started || paused) && (
-        <button
-          type="button"
-          aria-label={paused ? 'Retomar vídeo' : 'Pausar vídeo'}
-          onClick={() => onPausedChange(!paused)}
-        >
-          {paused ? <Play /> : <Pause />}
-        </button>
-      )}
     </>
   )
 }

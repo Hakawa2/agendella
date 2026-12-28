@@ -18,6 +18,7 @@ const highlight = z.object({
     .catch('neutral'),
 })
 const hero = z.object({
+  cuts: z.array(z.number().positive()).optional().catch(undefined),
   highlights: z.array(highlight).optional().catch(undefined),
   desktop: frame.optional().catch(undefined),
   mobile: frame.optional().catch(undefined),

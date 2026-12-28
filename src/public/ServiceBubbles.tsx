@@ -76,6 +76,18 @@ export function ServiceBubbles({ items, onBook }: Props) {
     >
       {items.length > 0 && (
         <>
+          <div className="glassLayer" aria-hidden="true">
+            <svg className="thread" width="100%" height="100%">
+              <defs>
+                <linearGradient id="filament">
+                  <stop stopColor="#fff1c1" />
+                  <stop offset=".5" stopColor="#c18836" />
+                  <stop offset="1" stopColor="#ffecad" />
+                </linearGradient>
+              </defs>
+              <path fill="none" stroke="url(#filament)" strokeWidth="1.5" />
+            </svg>
+          </div>
           <div
             className="capsules"
             ref={group}
@@ -109,6 +121,8 @@ export function ServiceBubbles({ items, onBook }: Props) {
                   key={service.id}
                   type="button"
                   className="capsule"
+                  data-icon={icon}
+                  data-highlight={service.id}
                   aria-haspopup="dialog"
                   onClick={() => show(service.id)}
                 >
