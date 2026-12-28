@@ -55,12 +55,12 @@ Todas as histórias são P0. A numeração US segue o PRD. A ordem abaixo segue 
 
 **Aceite independente** Partir de pedido pendente e vaga livre. Confirmar, fechar a conversa e registrar um encaixe sem perder a confirmação.
 
-- [ ] T030 [US3] Implementar dashboard em `supabase/migrations/20261228000900_dashboard.sql` com guarda de titular, ordem de chegada, estados efetivos, dia e próximo confirmado. FR-009.
-- [ ] T031 [US3] Implementar appointment_action em `supabase/migrations/20261228001000_actions.sql` com criação manual, confirmação, recusa, cancelamento, alteração atômica, conclusão e ausência. Rejeitar transição inválida ou vencida. FR-009.
-- [ ] T032 [P] [US3] Criar `src/admin/Dashboard.tsx` com navegação diária, pendências, contadores, consulta no foco e a cada 60 s visível. FR-009.
-- [ ] T033 [US3] Integrar ações, conflitos e invalidação de consultas em `src/features/appointments/Actions.tsx`. Manter reserva anterior se a mudança falhar. FR-009.
-- [ ] T034 [US3] Disponibilizar textos editáveis de confirmação, recusa, mudança e cancelamento em `src/features/appointments/Messages.tsx`. Salvar antes de abrir conversa e permitir nova tentativa sem registrar entrega. Integrar link somente após US7. FR-010.
-- [ ] T035 [US3] Registrar em `docs/qa/us3.md` confirmação sem envio, recusa, encaixe, expiração com painel fechado e remarcação em conflito. Verificar a agenda pública após cada ação.
+- [x] T030 [US3] Implementar dashboard em `supabase/migrations/20261227161048_dashboard.sql` com guarda de titular, ordem de chegada, estados efetivos, dia e próximo confirmado. FR-009.
+- [x] T031 [US3] Implementar appointment_action em `supabase/migrations/20261227161058_actions.sql` com criação manual, confirmação, recusa, cancelamento, alteração atômica, conclusão e ausência. Rejeitar transição inválida ou vencida. FR-009.
+- [x] T032 [P] [US3] Criar `src/admin/Dashboard.tsx` com navegação diária, pendências, contadores, consulta no foco e a cada 60 s visível. FR-009.
+- [x] T033 [US3] Integrar ações, conflitos e invalidação de consultas em `src/features/appointments/Actions.tsx`. Manter reserva anterior se a mudança falhar. FR-009.
+- [x] T034 [US3] Disponibilizar textos editáveis de confirmação, recusa, mudança e cancelamento em `src/features/appointments/Messages.tsx`. Salvar antes de abrir conversa e permitir nova tentativa sem registrar entrega. Integrar link somente após US7. FR-010.
+- [x] T035 [US3] Registrar em `docs/qa/us3.md` confirmação sem envio, recusa, encaixe, expiração com painel fechado e remarcação em conflito. Verificar a agenda pública após cada ação.
 
 **Primeira demonstração** US1 → US2 → US3 com dados sintéticos. A confirmação com link privado fica completa na próxima fase.
 
@@ -68,11 +68,11 @@ Todas as histórias são P0. A numeração US segue o PRD. A ordem abaixo segue 
 
 **Aceite independente** Usar uma confirmação fictícia. Antes do limite solicitar troca, depois verificar o bloqueio de ações e a opção de contato.
 
-- [ ] T036 [US7] Criar capabilities e RPCs privadas em `supabase/migrations/20261228001100_links.sql` com resumo do segredo, validade, escopo por reserva e revogação. FR-018.
-- [ ] T037 [US7] Implementar issue_link e manage em `supabase/functions/agenda/links.ts`. Validar titular na emissão, gerar 32 bytes aleatórios, invalidar link anterior e uniformizar falhas. FR-018.
-- [ ] T038 [US7] Implementar cancel, request_change e withdraw_change em `supabase/migrations/20261228001200_changes.sql`. Conferir prazo inclusivo, versão e proposta única, preservar original e limitar vencimento pelos dois inícios. FR-019, FR-020.
-- [ ] T039 [US7] Implementar approve_change e reject_change em `supabase/migrations/20261228001300_decisions.sql`. Trocar ocupações e validade do link atomicamente, tratar concorrência, expiração, desistência e cancelamento da original. FR-021.
-- [ ] T040 [US7] Conectar ações e respostas de gestão em `supabase/functions/agenda/index.ts` e `supabase/functions/agenda/changes.ts` com autorização por token, versão e idempotência. FR-018, FR-019.
+- [x] T036 [US7] Criar capabilities e RPCs privadas em `supabase/migrations/20261227161153_links.sql` com resumo do segredo, validade, escopo por reserva e revogação. FR-018.
+- [x] T037 [US7] Implementar issue_link e manage em `supabase/functions/agenda/links.ts`. Validar titular na emissão, gerar 32 bytes aleatórios, invalidar link anterior e uniformizar falhas. FR-018.
+- [x] T038 [US7] Implementar cancel, request_change e withdraw_change em `supabase/migrations/20261228030749_changes.sql`. Conferir prazo inclusivo, versão e proposta única, preservar original e limitar vencimento pelos dois inícios. FR-019, FR-020.
+- [x] T039 [US7] Implementar approve_change e reject_change em `supabase/migrations/20261228030753_decisions.sql`. Trocar ocupações e validade do link atomicamente, tratar concorrência, expiração, desistência e cancelamento da original. FR-021.
+- [x] T040 [US7] Conectar ações e respostas de gestão em `supabase/functions/agenda/index.ts` e `supabase/functions/agenda/changes.ts` com autorização por token, versão e idempotência. FR-018, FR-019.
 - [ ] T041 [P] [US7] Criar `src/public/Manage.tsx` com fragmento removido da URL, segredo apenas em memória, resumo mínimo, confirmação explícita, troca, desistência e contato após limite. Excluir analytics dessa rota. FR-018, FR-019.
 - [ ] T042 [P] [US7] Atualizar `src/admin/Dashboard.tsx` e `src/features/appointments/Messages.tsx` com comparação dos horários, decisão de troca e link individual apenas na confirmação da titular. FR-010, FR-020.
 - [ ] T043 [US7] Registrar em `docs/qa/us7.md` limite exato e minuto seguinte, token revogado, segunda proposta, aprovação tardia e todos os desfechos da troca. Conferir ocupações e histórico. FR-021.

@@ -33,10 +33,16 @@ export function Component() {
         </Link>
       </header>
       <div className="schedule mb-4 grid grid-cols-2 gap-2 rounded-xl bg-secondary p-1">
-        <button aria-pressed={!settings} onClick={() => toggle(false)}>Atendimentos</button>
-        <button aria-pressed={settings} onClick={() => toggle(true)}>Configurar agenda</button>
+        <button aria-pressed={!settings} onClick={() => toggle(false)}>
+          Atendimentos
+        </button>
+        <button aria-pressed={settings} onClick={() => toggle(true)}>
+          Configurar agenda
+        </button>
       </div>
-      <div hidden={settings}><Dashboard /></div>
+      <div hidden={settings}>
+        <Dashboard />
+      </div>
       {settings && <Schedule />}
     </main>
   )
