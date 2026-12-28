@@ -122,7 +122,6 @@ export function ServiceBubbles({ items, onBook }: Props) {
                   type="button"
                   className="capsule"
                   data-icon={icon}
-                  data-highlight={service.id}
                   aria-haspopup="dialog"
                   onClick={() => show(service.id)}
                 >

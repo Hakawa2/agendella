@@ -1,4 +1,3 @@
-import { transfer } from './transfer'
 import type { Pose } from './jewel'
 
 const periods = [8, 12, 7, 10, 14]
@@ -21,7 +20,6 @@ export function motion(
   if (!strip || !wire || !layer) return
   const buttons = Array.from(strip.querySelectorAll('button'))
   if (!buttons.length) return
-  const cleanup = transfer(cover, buttons)
   const controller = new AbortController()
   const options = { signal: controller.signal }
   let view: ReturnType<typeof import('./jewel').mount> | undefined
@@ -39,6 +37,8 @@ export function motion(
     focus = -1,
     dirty = true,
     ended = false
+  let measuredWidth = 0,
+    measuredHeight = 0
   let base: Pose[] = []
   const n = buttons.length
   const accents = buttons.map(() => 0)
@@ -47,6 +47,8 @@ export function motion(
   function measure() {
     buttons.forEach((b) => b.style.removeProperty('transform'))
     const origin = host.getBoundingClientRect()
+    measuredWidth = host.clientWidth
+    measuredHeight = host.clientHeight
     base = buttons.map((b) => {
       const r = b.getBoundingClientRect(),
         icon = b.querySelector('svg')!.getBoundingClientRect()
@@ -72,7 +74,12 @@ export function motion(
     }
     const dt = last ? Math.min((now - last) / 1000, 0.1) : 0
     last = now
-    if (dirty) measure()
+    if (
+      dirty ||
+      measuredWidth !== host.clientWidth ||
+      measuredHeight !== host.clientHeight
+    )
+      measure()
     const paused = cover.dataset.paused === 'true'
     if (paused && step) {
       if (step > 0.5) shift = (shift + 1) % n
@@ -306,7 +313,6 @@ export function motion(
     if (ended) return
     ended = true
     cancelAnimationFrame(frame)
-    cleanup()
     controller.abort()
     observer.disconnect()
     changes.disconnect()

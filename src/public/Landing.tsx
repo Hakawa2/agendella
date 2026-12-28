@@ -113,7 +113,6 @@ export function Landing() {
               <a
                 key={s.id}
                 className="service"
-                data-treatment={s.id}
                 href="#agenda"
                 onClick={() => choose(s.id)}
               >
