@@ -1,0 +1,43 @@
+.heroMedia {
+  position: relative;
+  isolation: isolate;
+  background: var(--paper, #faf7f0);
+  width: 100%;
+  aspect-ratio: 16 / 9;
+
+  & > img,
+  & > video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: inherit;
+    pointer-events: none;
+  }
+
+  & > button {
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: var(--paper, #faf7f0);
+    background: var(--ink, #38271e);
+    cursor: pointer;
+  }
+
+  & > button:focus-visible {
+    outline: 3px solid white;
+    box-shadow: 0 0 0 6px black;
+  }
+}
+
+@media (max-width: 740px) {
+  .heroMedia {
+    aspect-ratio: 4 / 5;
+  }
+}

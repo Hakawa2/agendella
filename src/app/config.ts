@@ -1,18 +1,52 @@
 import { z } from 'zod'
 
-const schema = z.object({
-  supabaseUrl: z.string().regex(/^https:\/\/[a-z0-9-]+\.supabase\.co$/),
-  publishableKey: z.string().regex(/^sb_publishable_[a-zA-Z0-9_-]+$/),
-}).strict()
+// Only allow public media packaged with this installation.
+const asset = z
+  .string()
+  .regex(/^\/[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)*\.[a-zA-Z0-9]+$/)
+const frame = z.object({
+  poster: asset.optional(),
+  video: asset.optional(),
+  focus: z
+    .tuple([z.number().min(0).max(100), z.number().min(0).max(100)])
+    .optional(),
+})
+const highlight = z.object({
+  id: z.string().min(1),
+  icon: z
+    .enum(['waves', 'ribbon', 'drop', 'sphere', 'branch', 'neutral'])
+    .catch('neutral'),
+})
+const hero = z.object({
+  highlights: z.array(highlight).optional().catch(undefined),
+  desktop: frame.optional().catch(undefined),
+  mobile: frame.optional().catch(undefined),
+})
+
+const schema = z
+  .object({
+    hero: hero.optional().catch(undefined),
+    supabaseUrl: z.string().regex(/^https:\/\/[a-z0-9-]+\.supabase\.co$/),
+    publishableKey: z.string().regex(/^sb_publishable_[a-zA-Z0-9_-]+$/),
+  })
+  .strict()
 
 export type Installation = z.infer<typeof schema>
 
 export async function loadConfig(): Promise<Installation> {
-  const response = await fetch('/installation.json', { cache: 'no-store', signal: AbortSignal.timeout(10000) })
+  const response = await fetch('/installation.json', {
+    cache: 'no-store',
+    signal: AbortSignal.timeout(10000),
+  })
   if (!response.ok) throw new Error('Configuração indisponível')
   const raw = await response.json()
-  if (import.meta.env.DEV && raw?.supabaseUrl === '' && raw?.publishableKey === '') {
+  if (
+    import.meta.env.DEV &&
+    raw?.supabaseUrl === '' &&
+    raw?.publishableKey === ''
+  ) {
     return schema.parse({
+      hero: raw.hero,
       supabaseUrl: import.meta.env.VITE_SUPABASE_URL,
       publishableKey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
     })

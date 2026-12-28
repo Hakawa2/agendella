@@ -9,6 +9,7 @@ export type Service = {
   price: number | null
 }
 export type Site = {
+  hero?: Installation['hero']
   logo?: string
   portrait?: string
   tokens?: Partial<import('@/lib/theme').Tokens>
@@ -72,6 +73,7 @@ export async function call<T>(
   if (rpc === 'public_site' && data) {
     const media = (id: string) =>
       id ? config.supabaseUrl + '/functions/v1/agenda/media/' + id : undefined
+    data.hero = config.hero
     data.portrait = media(data.portrait)
     data.logo = media(data.logo)
     for (const s of data.services) s.image = media(s.image)
