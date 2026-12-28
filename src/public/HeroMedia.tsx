@@ -24,7 +24,10 @@ export function HeroMedia({ portrait, hero, paused, onPausedChange }: Props) {
   const reduced = useMedia('(prefers-reduced-motion: reduce)')
   const desktop = hero?.desktop
   const frame = mobile ? hero?.mobile : desktop
-  const [x, y] = frame?.focus ?? desktop?.focus ?? [50, 50]
+  const [x, y] =
+    frame?.focus ??
+    desktop?.focus ??
+    (portrait || frame?.poster || desktop?.poster ? [50, 50] : [36, 18])
   const poster = frame?.poster ?? desktop?.poster
   const clip = frame?.video ?? desktop?.video
   return (
@@ -48,7 +51,7 @@ export function HeroMedia({ portrait, hero, paused, onPausedChange }: Props) {
 
 function Poster({ poster, portrait }: { poster?: string; portrait?: string }) {
   const [index, setIndex] = useState(0)
-  const sources = [...new Set([poster, portrait].filter(Boolean))]
+  const sources = [...new Set([poster, portrait, '/capa.webp'].filter(Boolean))]
   const src = sources[index]
   if (!src) return null
   return (
