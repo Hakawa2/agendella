@@ -139,16 +139,16 @@ Todas as histórias são P0. A numeração US segue o PRD. A ordem abaixo segue 
 
 ### Coreografia desktop · FR-006
 
-- [ ] T073 [P] [US2] Substituir o anel de `src/public/jewel.ts` por uma cena Three.js carregada sob demanda. Criar cápsulas de vidro com reflexos, símbolos dourados e fio fino contínuo. Projetar cada centro para seu botão HTML. Canvas decorativo sem capturar eventos. Conservar os botões em caso de falha.
-- [ ] T074 [US2] Em `src/public/heroMotion.ts`, implementar flutuação independente com ciclos de 8, 12, 7, 10 e 14 segundos na ordem da bio. Alternar posições em curvas suaves a cada troca de cena do vídeo. Animar profundidade e fio juntos. Verificar as caixas ao longo de todo o percurso e cancelar trocas sem espaço seguro. Recalcular após resize e carregamento de fontes.
-- [ ] T075 [US2] Em `ServiceBubbles.tsx` e `heroMotion.ts`, estabilizar o alvo na aproximação do ponteiro ou foco, destacar seu ícone e suspender trocas durante a interação. Retomar sem saltos. Pausa global interrompe vídeo e cena. Movimento reduzido abre em estado estático, sem deslocamento automático.
-- [ ] T076 [US2] Em `Landing.tsx` e `motion.css`, conduzir os balões aos cards correspondentes por ID durante o scroll. Preservar leitura e uso do comparador intermediário com transição por opacidade quando necessário. Reverter ao subir sem duplicar controles, sequestrar scroll ou mover foco.
-- [ ] T077 [US2] Em `jewel.ts` e `HeroMedia.tsx`, limitar densidade de pixels, suspender renderização fora da tela ou em aba oculta e liberar recursos ao desmontar. Tratar perda de contexto. Em dispositivos limitados usar composição estática com controles funcionais.
+- [x] T073 [P] [US2] Substituir o anel de `src/public/jewel.ts` por uma cena Three.js carregada sob demanda. Criar cápsulas de vidro com reflexos, símbolos dourados e fio fino contínuo. Projetar cada centro para seu botão HTML. Canvas decorativo sem capturar eventos. Conservar os botões em caso de falha.
+- [x] T074 [US2] Em `src/public/heroMotion.ts`, implementar flutuação independente com ciclos de 8, 12, 7, 10 e 14 segundos na ordem da bio. Alternar posições em curvas suaves a cada troca de cena do vídeo. Animar profundidade e fio juntos. Verificar as caixas ao longo de todo o percurso e cancelar trocas sem espaço seguro. Recalcular após resize e carregamento de fontes.
+- [x] T075 [US2] Em `ServiceBubbles.tsx` e `heroMotion.ts`, estabilizar o alvo na aproximação do ponteiro ou foco, destacar seu ícone e suspender trocas durante a interação. Retomar sem saltos. Pausa global interrompe vídeo e cena. Movimento reduzido abre em estado estático, sem deslocamento automático.
+- [x] T076 [US2] Em `Landing.tsx` e `motion.css`, conduzir os balões aos cards correspondentes por ID durante o scroll. Preservar leitura e uso do comparador intermediário com transição por opacidade quando necessário. Reverter ao subir sem duplicar controles, sequestrar scroll ou mover foco.
+- [x] T077 [US2] Em `jewel.ts` e `HeroMedia.tsx`, limitar densidade de pixels, suspender renderização fora da tela ou em aba oculta e liberar recursos ao desmontar. Tratar perda de contexto. Em dispositivos limitados usar composição estática com controles funcionais.
 
 ### Aceite manual · FR-003, FR-006 a FR-008
 
-- [ ] T078 [US2] Registrar em `docs/qa/mobile.md` capturas a 360, 390, 768, 1024 e 1440 px e gravação de duas trocas completas. Conferir colisões, pausa, teclado, toque, retorno do scroll, zoom 200%, redução de movimento, ausência de WebGL e vídeo indisponível.
-- [ ] T079 [US2] No mesmo relatório, validar com dados sintéticos 0, 1, 5 e 6 serviços, troca de seleção, serviço desativado, preço oculto e pedido até confirmação de recebimento. Comparar LCP, CLS, fluidez e carga inicial com T066 sob as mesmas condições. Registrar lint, typecheck e build.
+- [x] T078 [US2] Registrar em `docs/qa/mobile.md` capturas a 360, 390, 768, 1024 e 1440 px e gravação de duas trocas completas. Conferir colisões, pausa, teclado, toque, retorno do scroll, zoom 200%, redução de movimento, ausência de WebGL e vídeo indisponível.
+- [x] T079 [US2] No mesmo relatório, validar com dados sintéticos 0, 1, 5 e 6 serviços, troca de seleção, serviço desativado, preço oculto e pedido até confirmação de recebimento. Comparar LCP, CLS, fluidez e carga inicial com T066 sob as mesmas condições. Registrar lint, typecheck e build.
 
 **Ordem de execução** — T067 → T068 e T069 → T070 → T071 → T072 e T073 → T074 → T075 → T076 → T077 → T078 e T079. A capa estática pode ser validada com pôster enquanto o vídeo definitivo é produzido.
 

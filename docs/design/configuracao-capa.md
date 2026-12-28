@@ -34,6 +34,13 @@ Acrescente a propriedade opcional `hero` ao objeto de `installation.json`, mante
 
 Distribua os arquivos públicos junto com a instalação. Use caminhos locais iniciados por barra, sem espaços, com nome e extensão simples. Omita o vídeo enquanto não houver autorização. Exporte o clipe sem trilha sonora. O reprodutor também inicia mudo. O foco é um par de percentuais horizontais e verticais de 0 a 100. Até 740 px cada propriedade móvel ausente herda a correspondente de desktop. O foco padrão é o centro.
 
-`HeroMedia` recebe `hero`, `portrait`, `paused` e `onPausedChange`. A página deve manter a pausa compartilhada com a futura cena 3D. O pôster aparece antes da reprodução. Na falha do pôster, usa-se o retrato aprovado da instalação e, na ausência dele, a imagem editorial gerada para a capa (`/capa.webp`). A modelo é ilustrativa e não representa a profissional nem um resultado de atendimento. Se a imagem também falhar, resta o fundo da marca. O vídeo é decorativo e fica desativado com preferência por movimento reduzido.
+`HeroMedia` recebe `hero`, `portrait`, `paused` e `onPlayingChange`. O controle de pausa da capa atua sobre o vídeo e a cena 3D. O pôster aparece antes da reprodução. Na falha do pôster, usa-se o retrato aprovado da instalação e, na ausência dele, a imagem editorial gerada para a capa (`/capa.webp`). A modelo é ilustrativa e não representa a profissional nem um resultado de atendimento. Se a imagem também falhar, resta o fundo da marca. O vídeo é decorativo e fica desativado com preferência por movimento reduzido.
 
 A capa está integrada em `Landing.tsx`. A partir de 72 em, os destaques aparecem em arco. Abaixo desse limite, há dois itens por página ou um em larguras inferiores a 24 em. Ver [direção visual](referencias-lp.md#fase-12--capa-da-rhay-silva).
+
+
+### Movimento
+
+Em `hero`, use por exemplo `"cuts": [4, 8, 12]` para iniciar as trocas nesses tempos em segundos. O reinício do clipe também sinaliza uma troca. Ajuste os tempos à edição do vídeo e deixe pelo menos 2,4 segundos entre cortes. Com pôster, o intervalo de repouso é de seis segundos. O foco ou a aproximação interrompe o movimento e não acumula trocas atrasadas.
+
+Em telas a partir de 72 em com ponteiro preciso, a cena é importada quando a capa entra na tela. Redução de movimento, economia de dados ou até dois processadores lógicos priorizam a capa estática. A perda de WebGL mantém os botões HTML com símbolos vetoriais. O reflexo de cada destaque acompanha a rolagem até o serviço de mesmo ID sem deslocar o controle interativo.
