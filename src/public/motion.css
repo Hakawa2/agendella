@@ -1,0 +1,318 @@
+.studio {
+  --response: 180ms;
+  --open: 260ms;
+  --glint: 1.4s;
+  --glint-delay: 140ms;
+  --intro: 650ms;
+  --ease: cubic-bezier(0.2, 0.74, 0.16, 1);
+  --glass: color-mix(in srgb, var(--paper) 78%, transparent);
+  --rule: color-mix(in srgb, var(--ink) 20%, var(--paper));
+  --rim: color-mix(in srgb, var(--bronze) 58%, var(--paper));
+  background:
+    radial-gradient(
+      ellipse 56vw 50rem at 77% 22rem,
+      color-mix(in srgb, var(--bronze) 20%, var(--paper)),
+      transparent
+    ),
+    var(--paper);
+  & .brand {
+    max-width: 35%;
+  }
+  & .brand img {
+    object-fit: contain;
+    aspect-ratio: 1;
+  }
+  & .hero {
+    padding-block: clamp(80px, 7vw, 118px) clamp(84px, 8vw, 140px);
+  }
+  & .notice {
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    padding: 10px 6%;
+    line-height: 22px;
+  }
+  & .notice::before {
+    content: '';
+    display: inline-block;
+    vertical-align: middle;
+    margin: 0 13px 2px 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 100%;
+    background: var(--paper);
+    box-shadow: 0 0 0 4px #ffffff21;
+  }
+  & .intro {
+    color: color-mix(in srgb, var(--ink) 86%, var(--paper));
+  }
+  & .copy {
+    padding-right: 5%;
+  }
+  & .copy .cta {
+    padding: 8px 9px 8px 25px;
+    gap: 12px;
+    box-shadow: 0 8px 22px color-mix(in srgb, var(--ink) 12%, transparent);
+  }
+  & .cta svg:last-child {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    padding: 11px;
+    color: var(--ink);
+    background: var(--paper);
+    margin-left: 10px;
+  }
+  & .portrait {
+    width: 93%;
+    margin-inline: auto;
+    aspect-ratio: 0.96;
+  }
+  & .portrait > img,
+  & .glaze {
+    border-radius: 50% 50% 46% 46%;
+    inset: 0;
+  }
+  & .glaze {
+    position: absolute;
+    overflow: hidden;
+    pointer-events: none;
+    box-shadow: inset 0 0 2px 1px #fffc;
+  }
+  & .glaze:after {
+    content: '';
+    position: absolute;
+    inset: -25%;
+    background: linear-gradient(
+      110deg,
+      transparent 40%,
+      #fff3 48%,
+      #fff6 50%,
+      transparent 58%
+    );
+    transform: translateX(105%);
+  }
+  & .halo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    color: var(--bronze);
+  }
+  & .orbit {
+    inset: -2.4%;
+    border-radius: 50%;
+    border: 1px solid var(--rim);
+  }
+  & .orbit span {
+    color: var(--bronze);
+  }
+  & .seal {
+    left: -4%;
+    bottom: 4%;
+    box-shadow: 0 8px 28px #40230f16;
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    outline-color: var(--rim);
+    color: var(--bronze);
+  }
+  & .focus-result {
+    max-width: 620px;
+    padding-bottom: 48px;
+  }
+  & .service .eyebrow {
+    margin-bottom: 8px;
+  }
+  & .service .eyebrow:before {
+    display: none;
+  }
+  & .service svg {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid var(--rim);
+    padding: 12px;
+  }
+  & #agenda {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  & #agenda .section {
+    display: grid;
+    grid-template-columns: 4fr 5fr;
+    gap: 5%;
+    align-items: start;
+    border: none;
+  }
+  & .booking-title .eyebrow,
+  & .booking-title .explore {
+    color: inherit;
+  }
+  & .booking-panel {
+    background: var(--paper);
+    color: var(--ink);
+    padding: clamp(16px, 3vw, 40px);
+    border-radius: 20px;
+    min-width: 0;
+  }
+  & .booking-panel .days button:enabled {
+    border: 1px solid var(--rule);
+  }
+  & .booking-panel .days button:disabled {
+    opacity: 0.55;
+  }
+  & .booking-panel .times {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  }
+  & :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+@media (max-width: 860px) {
+  .studio {
+    & .top {
+      min-height: 74px;
+    }
+    & .brand {
+      max-width: 48%;
+      font-size: 24px;
+    }
+    & .hero {
+      gap: 38px;
+      padding-block: 68px 62px;
+    }
+    & .copy {
+      padding-right: 0;
+    }
+    & .intro {
+      font-size: 14px;
+    }
+    & .copy .cta {
+      font-size: 14px;
+      padding: 6px 7px 6px 18px;
+      gap: 9px;
+    }
+    & .cta svg:last-child {
+      width: 38px;
+      height: 38px;
+      padding: 9px;
+    }
+    & .seal {
+      width: 23%;
+    }
+    & #agenda .section {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      width: 92%;
+    }
+    & .booking-panel {
+      padding: 14px;
+    }
+    & .booking-title h2 {
+      margin-bottom: 12px;
+    }
+  }
+}
+@keyframes glaze {
+  from {
+    transform: translateX(-105%);
+  }
+  to {
+    transform: translateX(105%);
+  }
+}
+@keyframes align-halo {
+  from {
+    transform: rotate(-18deg) scale(0.93);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(14px);
+    opacity: 0.62;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes orbit-turn {
+  from {
+    transform: rotate(-24deg);
+  }
+  to {
+    transform: rotate(42deg);
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(0.9);
+  }
+  to {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .studio {
+    & .glaze:after {
+      animation: glaze var(--glint) var(--ease) var(--glint-delay) both;
+    }
+    & .halo {
+      animation: align-halo var(--glint) var(--ease) both;
+    }
+    & .copy .eyebrow {
+      animation: rise var(--intro) var(--ease);
+    }
+    & .cta,
+    & .cta svg,
+    & .service svg,
+    & .slot,
+    & .outlineBtn,
+    & .service h3 {
+      transition:
+        transform var(--response) var(--ease),
+        color var(--response),
+        background-color var(--response);
+    }
+    & .cta:active,
+    & .slot:active,
+    & .outlineBtn:active {
+      transform: scale(0.96);
+    }
+    & .cta:is(:hover, :focus-visible) svg:last-child,
+    & .service:is(:hover, :focus-visible) svg {
+      transform: rotate(45deg);
+    }
+    & .service:is(:hover, :focus-visible) h3 {
+      transform: translateX(6px);
+    }
+    & .days button[aria-pressed='true'] {
+      animation: settle var(--open) var(--ease);
+    }
+    & dialog[open],
+    & .times,
+    & nav.expanded {
+      animation: rise var(--open) var(--ease);
+    }
+    @supports (animation-timeline: view()) {
+      & .seal svg,
+      & .orbit {
+        animation: orbit-turn linear both;
+        animation-timeline: view();
+        animation-range: entry 0% exit 100%;
+      }
+      & .service,
+      & #resultados figure {
+        animation: rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 90%;
+      }
+    }
+  }
+}

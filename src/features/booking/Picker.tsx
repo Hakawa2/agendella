@@ -105,7 +105,9 @@ export function Picker({
               Falha na consulta. Tentar novamente
             </button>
           ) : q.isPending ? (
-            <p role="status">Consultando horários…</p>
+            <p className="min-h-96" role="status">
+              Consultando horários…
+            </p>
           ) : !selected ? (
             <p>
               Sem horários disponíveis neste mês. Consulte o próximo mês ou
