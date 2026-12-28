@@ -1,0 +1,39 @@
+# Configuração da capa · T068 e T069
+
+Acrescente a propriedade opcional `hero` ao objeto de `installation.json`, mantendo as chaves de conexão existentes. Os identificadores e caminhos abaixo são exemplos. Substitua pelos IDs da lista pública de serviços desta instalação e pelos caminhos de mídia autorizada. Não publique o exemplo como configuração real.
+
+```json
+{
+  "hero": {
+    "highlights": [
+      { "id": "id-drenagem", "icon": "waves" },
+      { "id": "id-modeladora", "icon": "ribbon" },
+      { "id": "id-limpeza", "icon": "drop" },
+      { "id": "id-microagulhamento", "icon": "sphere" },
+      { "id": "id-peim", "icon": "branch" }
+    ],
+    "desktop": {
+      "poster": "/media/capa.webp",
+      "video": "/media/capa.mp4",
+      "focus": [62, 44]
+    },
+    "mobile": {
+      "poster": "/media/capa-vertical.webp",
+      "video": "/media/capa-vertical.mp4",
+      "focus": [50, 38]
+    }
+  }
+}
+```
+
+## Catálogo
+
+`heroHighlights(site)` resolve até cinco IDs distintos na ordem configurada. Serviços ausentes ou inativos são ignorados. Nome, duração e preço vêm do objeto público atual. Símbolos desconhecidos usam `neutral`. Omitir `highlights` seleciona os primeiros cinco do catálogo com símbolo neutro. Use `[]` para desativar os destaques. Com retorno vazio, omita o conjunto de balões. Continue usando `site.services` na lista completa e na agenda.
+
+## Mídia
+
+Distribua os arquivos públicos junto com a instalação. Use caminhos locais iniciados por barra, sem espaços, com nome e extensão simples. Omita o vídeo enquanto não houver autorização. Exporte o clipe sem trilha sonora. O reprodutor também inicia mudo. O foco é um par de percentuais horizontais e verticais de 0 a 100. Até 740 px cada propriedade móvel ausente herda a correspondente de desktop. O foco padrão é o centro.
+
+`HeroMedia` recebe `hero`, `portrait`, `paused` e `onPausedChange`. A página deve manter a pausa compartilhada com a futura cena 3D. O pôster aparece antes da reprodução. Na falha do pôster, usa-se o retrato aprovado da instalação e, na ausência dele, o fundo da marca. O vídeo é decorativo e fica desativado com preferência por movimento reduzido.
+
+A integração em `Landing.tsx` é a T070. Ver [direção visual](referencias-lp.md#fase-12--capa-da-rhay-silva).
