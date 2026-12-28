@@ -20,6 +20,11 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      appointment_action: { Args: { payload: Json; request_id: string }; Returns: Json }
+      dashboard: { Args: { day?: string }; Returns: Json }
+      issue_link: { Args: { target: string; fingerprint: string; request_id: string }; Returns: boolean }
+      manage: { Args: { fingerprint: string }; Returns: Json }
+      patient_action: { Args: { fingerprint: string; payload: Json; request_id: string }; Returns: Json }
       availability: {
         Args: { from: string; service_id: string; to: string }
         Returns: Json

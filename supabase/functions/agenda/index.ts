@@ -1,3 +1,5 @@
+import { links } from "./links.ts";
+import { changes } from "./changes.ts";
 import { book } from "./book.ts";
 import { failure } from "./errors.ts";
 
@@ -98,8 +100,11 @@ export async function handle(req: Request) {
   if (body.action === "book") {
     return book(body.payload, req.headers.get("Idempotency-Key")!, headers);
   }
-  // Domain handlers arrive with the booking and management RPCs.
-  return failure("UNAVAILABLE", headers);
+  const key = req.headers.get("Idempotency-Key");
+  if (body.action === "manage" || body.action === "issue_link") {
+    return links(body.action === "issue_link", body.payload, key, headers);
+  }
+  return changes(body.action, body.payload, key!, headers);
 }
 
 if (import.meta.main) Deno.serve(handle);
