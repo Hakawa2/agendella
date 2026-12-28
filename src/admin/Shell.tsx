@@ -1,3 +1,4 @@
+import { Stories } from './Stories'
 import { Gallery } from './Gallery'
 import { useState } from 'react'
 import { Dashboard } from './Dashboard'
@@ -52,12 +53,19 @@ export function Component() {
         >
           Marca e fotos
         </button>
+        <button
+          aria-pressed={settings === 'stories'}
+          onClick={() => toggle('stories')}
+        >
+          Stories
+        </button>
       </div>
       <div hidden={settings !== 'agenda'}>
         <Dashboard />
       </div>
       {settings === 'settings' && <Schedule />}
       {settings === 'brand' && <Gallery />}
+      {settings === 'stories' && <Stories />}
     </main>
   )
 }
