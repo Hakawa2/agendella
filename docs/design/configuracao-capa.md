@@ -34,6 +34,6 @@ Acrescente a propriedade opcional `hero` ao objeto de `installation.json`, mante
 
 Distribua os arquivos públicos junto com a instalação. Use caminhos locais iniciados por barra, sem espaços, com nome e extensão simples. Omita o vídeo enquanto não houver autorização. Exporte o clipe sem trilha sonora. O reprodutor também inicia mudo. O foco é um par de percentuais horizontais e verticais de 0 a 100. Até 740 px cada propriedade móvel ausente herda a correspondente de desktop. O foco padrão é o centro.
 
-`HeroMedia` recebe `hero`, `portrait`, `paused` e `onPausedChange`. A página deve manter a pausa compartilhada com a futura cena 3D. O pôster aparece antes da reprodução. Na falha do pôster, usa-se o retrato aprovado da instalação e, na ausência dele, o fundo da marca. O vídeo é decorativo e fica desativado com preferência por movimento reduzido.
+`HeroMedia` recebe `hero`, `portrait`, `paused` e `onPausedChange`. A página deve manter a pausa compartilhada com a futura cena 3D. O pôster aparece antes da reprodução. Na falha do pôster, usa-se o retrato aprovado da instalação e, na ausência dele, a imagem editorial gerada para a capa (`/capa.webp`). A modelo é ilustrativa e não representa a profissional nem um resultado de atendimento. Se a imagem também falhar, resta o fundo da marca. O vídeo é decorativo e fica desativado com preferência por movimento reduzido.
 
-A integração em `Landing.tsx` é a T070. Ver [direção visual](referencias-lp.md#fase-12--capa-da-rhay-silva).
+A capa está integrada em `Landing.tsx`. A partir de 72 em, os destaques aparecem em arco. Abaixo desse limite, há dois itens por página ou um em larguras inferiores a 24 em. Ver [direção visual](referencias-lp.md#fase-12--capa-da-rhay-silva).

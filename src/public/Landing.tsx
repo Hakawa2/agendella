@@ -1,113 +1,19 @@
 import { Results } from './Results'
 import { style } from '@/lib/theme'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { ArrowDown, ArrowUpRight, CalendarDays, Menu, X } from 'lucide-react'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { Metadata } from '@/app/Metadata'
 import { formatPrice, localTime } from '@/lib/format'
 import { whatsapp } from '@/lib/whatsapp'
 import { call, type Site } from './api'
 import { AvailabilityBanner } from './AvailabilityBanner'
 import { Picker } from '@/features/booking/Picker'
-
-function Jewel({ portrait }: { portrait?: string }) {
-  const holder = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const node = holder.current
-    if (!node) return
-    const preference = matchMedia(
-      '(min-width: 960px) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
-    )
-    let disposed = false,
-      stop: (() => void) | undefined
-    const start = () => {
-      if (!disposed)
-        import('./jewel')
-          .then((m) => {
-            if (!disposed && preference.matches && !stop) stop = m.mount(node)
-          })
-          .catch(() => {})
-    }
-    const update = () => {
-      node.removeEventListener('pointerenter', start)
-      stop?.()
-      stop = undefined
-      if (preference.matches)
-        node.addEventListener('pointerenter', start, { once: true })
-    }
-    preference.addEventListener('change', update)
-    update()
-    return () => {
-      disposed = true
-      preference.removeEventListener('change', update)
-      node.removeEventListener('pointerenter', start)
-      stop?.()
-    }
-  }, [])
-  return (
-    <div ref={holder} className="portrait">
-      <img
-        fetchPriority="high"
-        width="1100"
-        height="1100"
-        src={portrait || '/pele-1100.webp'}
-        onError={(e) => {
-          if (portrait) e.currentTarget.src = '/pele-1100.webp'
-        }}
-        srcSet={
-          portrait ? undefined : '/pele-640.webp 640w, /pele-1100.webp 1100w'
-        }
-        sizes="(max-width: 740px) 91vw, 46vw"
-        alt={
-          portrait ? 'Retrato profissional' : 'Retrato editorial em luz natural'
-        }
-      />
-      <div className="glaze" aria-hidden="true" />
-      <svg className="halo" viewBox="0 0 600 600" aria-hidden="true">
-        <g fill="none" stroke="currentColor" strokeWidth=".7">
-          <ellipse
-            cx="300"
-            cy="300"
-            rx="316"
-            ry="317"
-            strokeDasharray="2 4"
-            opacity=".7"
-          />
-          <g transform="rotate(-21 300 300)">
-            <path
-              d="M -40 300 A 340 118 0 0 0 640 300 M -40 300 A 340 118 0 0 1 96 205 M 504 205 A 340 118 0 0 1 640 300"
-              opacity=".75"
-            />
-            <circle cx="535" cy="385" r="6" fill="white" />
-          </g>
-        </g>
-      </svg>
-      <div className="orbit" aria-hidden="true">
-        <span>✦</span>
-      </div>
-      <div className="seal" aria-hidden="true">
-        <svg viewBox="0 0 120 120">
-          <defs>
-            <path
-              id="circle"
-              d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"
-            />
-          </defs>
-          <text>
-            <textPath href="#circle" textLength="281">
-              BELEZA NATURAL • CUIDADO INDIVIDUAL •{' '}
-            </textPath>
-          </text>
-        </svg>
-        <img width="42" height="42" src="/flor.svg" alt="" />
-      </div>
-    </div>
-  )
-}
+import { Hero } from './Hero'
 
 export function Landing() {
   const [open, toggle] = useState(false)
-  const [chosen, choose] = useState(
+  const [chosen, setChosen] = useState(
     () => new URLSearchParams(location.search).get('servico') || '',
   )
   const [selectedMonth, setMonth] = useState('')
@@ -119,17 +25,28 @@ export function Landing() {
     services = site?.services ?? [],
     contact = whatsapp(site?.contact)
   const service = services.find((s) => s.id === chosen)
+  const [removed, setRemoved] = useState(false)
+  if (site && chosen && !service) {
+    setChosen('')
+    setRemoved(true)
+  }
+  function choose(id: string) {
+    setRemoved(false)
+    setChosen(id)
+  }
   const month =
     selectedMonth ||
     localTime(new Date(), site?.timezone).date.slice(0, 7) + '-01'
   const feature = site?.gallery.find((i) => i.featured)
   const ready = Boolean(site)
   useEffect(() => {
-    if (
-      ready &&
-      (location.pathname === '/agendar' || location.hash === '#agenda')
-    )
+    if (!ready) return
+    const anchor = location.hash.slice(1)
+    if (['agenda', 'servicos', 'resultados'].includes(anchor)) {
+      document.getElementById(anchor)?.scrollIntoView()
+    } else if (location.pathname === '/agendar') {
       document.getElementById('agenda')?.scrollIntoView()
+    }
   }, [ready])
   return (
     <div className="studio" id="inicio" style={style(site?.tokens)}>
@@ -182,32 +99,7 @@ export function Landing() {
         />
       )}
       <main>
-        <section className="wrap hero">
-          <div className="copy">
-            <p className="eyebrow">Estética personalizada</p>
-            <h1>
-              Sua pele,
-              <br />
-              <em>no seu tempo.</em>
-            </h1>
-            <p className="intro">
-              {site?.presentation ||
-                'Tratamentos personalizados para realçar sua beleza natural. Escolha seu cuidado e encontre um horário.'}
-            </p>
-            <a className="cta" href="#agenda">
-              <CalendarDays size={19} /> Agendar meu horário{' '}
-              <ArrowUpRight size={19} />
-            </a>
-            <a
-              className="explore"
-              style={{ visibility: services.length ? 'visible' : 'hidden' }}
-              href="#servicos"
-            >
-              <ArrowDown size={16} /> Conheça os procedimentos
-            </a>
-          </div>
-          <Jewel key={site?.portrait} portrait={site?.portrait} />
-        </section>
+        <Hero site={site} onBook={choose} />
         {feature && (
           <div className="wrap focus-result">
             <Results key={feature.src} item={feature} />
@@ -260,7 +152,7 @@ export function Landing() {
           </section>
         )}
         {q.isPending && <div className="h-48" aria-hidden="true" />}
-        <section id="agenda">
+        <section id="agenda" tabIndex={-1}>
           <div className="wrap section">
             <div className="booking-title">
               <p className="eyebrow">Agenda</p>
@@ -272,6 +164,11 @@ export function Landing() {
               )}
             </div>
             <div className="booking-panel">
+              {removed && (
+                <p role="alert">
+                  Este procedimento saiu do catálogo. Escolha outro atendimento.
+                </p>
+              )}
               {q.isError ? (
                 <button className="outlineBtn" onClick={() => q.refetch()}>
                   Falha ao carregar. Tentar novamente
@@ -282,6 +179,7 @@ export function Landing() {
                 <p>A agenda ainda não está aberta para reservas online.</p>
               ) : (
                 <Picker
+                  key={service?.id}
                   site={site}
                   service={service}
                   choose={choose}
