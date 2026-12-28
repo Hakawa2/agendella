@@ -121,6 +121,37 @@ Todas as histórias são P0. A numeração US segue o PRD. A ordem abaixo segue 
 - [x] T065 [US2] Estudar referências, comparar duas propostas e especificar movimento, acessibilidade e desempenho em [referências](../../docs/design/referencias-lp.md). #13.
 - [x] T066 [US2] Aplicar a proposta à LP com efeito móvel, Three.js sob demanda e movimento reduzido. Registrar [comparativos e fluxo](../../docs/qa/mobile.md). #14.
 
+## Fase 12 — US2 · Capa interativa e acesso aos tratamentos
+
+**Objetivo** — A visitante reconhece os cuidados oferecidos e chega à agenda com o serviço escolhido, mesmo sem vídeo ou WebGL. Esta fase evolui T066. Preservar a ordem de FR-006, inclusive o comparador entre a capa e os serviços.
+
+### Composição e conteúdo · FR-003, FR-006
+
+- [ ] T067 [US2] Documentar em `docs/design/referencias-lp.md` a composição desktop e móvel. Para Rhay, usar “Sua autoestima em boas mãos.”, Sousas • Campinas, SP, assinatura com lótus, marfim, espresso, vidro e ouro champagne. Definir áreas livres para rosto, texto, controles e CTA. Distinguir a modelo conceitual do retrato real da profissional.
+- [ ] T068 [P] [US2] Mapear em `src/public/Hero.tsx` os destaques aos IDs ativos de `site.services` por configuração. Referências da bio — drenagem linfática (ondas), massagem modeladora (fita), limpeza de pele (gota), microagulhamento (esfera pontilhada) e PEIM (ramo). Usar nomes reais do catálogo, símbolo neutro como alternativa e até cinco destaques. Manter o catálogo completo abaixo. Sem serviços, ocultar os balões.
+- [ ] T069 [P] [US2] Preparar em `src/public/HeroMedia.tsx` pôster responsivo e vídeo opcional com enquadramentos por tela, sem som, reprodução em linha, pausa e retomada. Usar somente material autorizado. Exibir retrato estático na falta de clipe ou falha de reprodução. Não atrasar a capa pelo vídeo.
+- [ ] T070 [US2] Integrar `Hero` a `src/public/Landing.tsx` e `landing.css` com tokens da instalação. Exibir “Agendar meu horário” desde o primeiro quadro, preservar #agenda, /agendar, #servicos, aviso de disponibilidade e resultados. Validar a composição estática antes da camada 3D.
+
+### Interação e agenda · FR-006, FR-007, FR-008
+
+- [ ] T071 [US2] Criar botões HTML em `src/public/ServiceBubbles.tsx` com foco visível e ordem estável. Abrir detalhes reais do serviço por clique, toque ou teclado. Respeitar visibilidade do preço. Escape fecha e devolve foco. A ação de agendar usa a seleção existente de Landing, atualiza aviso e Picker e descarta horário incompatível. Se o serviço sair do catálogo, limpar a seleção e informar a visitante.
+- [ ] T072 [P] [US2] Em `ServiceBubbles.tsx` e `landing.css`, exibir dois itens por vez no celular quando couberem, um em telas estreitas. Permitir arraste horizontal, controles e teclado sem impedir rolagem vertical. Validar último grupo ímpar, nomes longos e toque sem depender de hover.
+
+### Coreografia desktop · FR-006
+
+- [ ] T073 [P] [US2] Substituir o anel de `src/public/jewel.ts` por uma cena Three.js carregada sob demanda. Criar cápsulas de vidro com reflexos, símbolos dourados e fio fino contínuo. Projetar cada centro para seu botão HTML. Canvas decorativo sem capturar eventos. Conservar os botões em caso de falha.
+- [ ] T074 [US2] Em `src/public/heroMotion.ts`, implementar flutuação independente com ciclos de 8, 12, 7, 10 e 14 segundos na ordem da bio. Alternar posições em curvas suaves a cada troca de cena do vídeo. Animar profundidade e fio juntos. Verificar as caixas ao longo de todo o percurso e cancelar trocas sem espaço seguro. Recalcular após resize e carregamento de fontes.
+- [ ] T075 [US2] Em `ServiceBubbles.tsx` e `heroMotion.ts`, estabilizar o alvo na aproximação do ponteiro ou foco, destacar seu ícone e suspender trocas durante a interação. Retomar sem saltos. Pausa global interrompe vídeo e cena. Movimento reduzido abre em estado estático, sem deslocamento automático.
+- [ ] T076 [US2] Em `Landing.tsx` e `motion.css`, conduzir os balões aos cards correspondentes por ID durante o scroll. Preservar leitura e uso do comparador intermediário com transição por opacidade quando necessário. Reverter ao subir sem duplicar controles, sequestrar scroll ou mover foco.
+- [ ] T077 [US2] Em `jewel.ts` e `HeroMedia.tsx`, limitar densidade de pixels, suspender renderização fora da tela ou em aba oculta e liberar recursos ao desmontar. Tratar perda de contexto. Em dispositivos limitados usar composição estática com controles funcionais.
+
+### Aceite manual · FR-003, FR-006 a FR-008
+
+- [ ] T078 [US2] Registrar em `docs/qa/mobile.md` capturas a 360, 390, 768, 1024 e 1440 px e gravação de duas trocas completas. Conferir colisões, pausa, teclado, toque, retorno do scroll, zoom 200%, redução de movimento, ausência de WebGL e vídeo indisponível.
+- [ ] T079 [US2] No mesmo relatório, validar com dados sintéticos 0, 1, 5 e 6 serviços, troca de seleção, serviço desativado, preço oculto e pedido até confirmação de recebimento. Comparar LCP, CLS, fluidez e carga inicial com T066 sob as mesmas condições. Registrar lint, typecheck e build.
+
+**Ordem de execução** — T067 → T068 e T069 → T070 → T071 → T072 e T073 → T074 → T075 → T076 → T077 → T078 e T079. A capa estática pode ser validada com pôster enquanto o vídeo definitivo é produzido.
+
 ## Dependências e execução paralela
 
 A ordem sequencial é segura. Nos grupos abaixo, aguardar o pré-requisito e reunir os resultados antes da integração. Manter migrações em ordem. Cada tarefa usa os contratos da P0 mesmo quando a interface começa com dados fictícios.
