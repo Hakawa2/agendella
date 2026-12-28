@@ -1,9 +1,12 @@
+import { useState } from 'react'
+import { Dashboard } from './Dashboard'
 import { Schedule } from './Schedule'
 import { Link, Navigate } from 'react-router'
 import { useApp } from '@/app/providers'
 import { AccountButton, useOwner } from '@/features/auth/Session'
 
 export function Component() {
+  const [settings, toggle] = useState(false)
   const { session } = useApp()
   const owner = useOwner()
   if (!session) return <Navigate replace to="/login" />
@@ -29,7 +32,12 @@ export function Component() {
           Alterar senha
         </Link>
       </header>
-      <Schedule />
+      <div className="schedule mb-4 grid grid-cols-2 gap-2 rounded-xl bg-secondary p-1">
+        <button aria-pressed={!settings} onClick={() => toggle(false)}>Atendimentos</button>
+        <button aria-pressed={settings} onClick={() => toggle(true)}>Configurar agenda</button>
+      </div>
+      <div hidden={settings}><Dashboard /></div>
+      {settings && <Schedule />}
     </main>
   )
 }
