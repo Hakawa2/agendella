@@ -1,3 +1,4 @@
+import { useApp } from '@/app/providers'
 import { useState } from 'react'
 import { whatsapp } from '@/lib/whatsapp'
 import { when } from '@/features/booking/Receipt'
@@ -65,7 +66,38 @@ export function Messages({
     }
   })
   const [notice, notify] = useState('')
-  const url = whatsapp(item.whatsapp, text)
+  const { db } = useApp()
+  const [secret, setSecret] = useState('')
+  const [busy, setBusy] = useState(false)
+  const confirmed = item.status === 'confirmed'
+  const full = secret
+    ? text +
+      '\n\nGerencie seu horário em ' +
+      location.origin +
+      '/reserva#token=' +
+      secret
+    : text
+  const url = whatsapp(item.whatsapp, full)
+  async function issue() {
+    if (busy) return
+    setBusy(true)
+    setSecret('')
+    try {
+      const { data, error } = await db.functions.invoke('agenda', {
+        headers: { 'Idempotency-Key': crypto.randomUUID() },
+        body: { action: 'issue_link', payload: { appointment_id: item.id } },
+      })
+      if (error || !data?.token) throw Error()
+      setSecret(data.token)
+      notify('Link individual incluído. Compartilhe apenas com a paciente.')
+    } catch {
+      notify(
+        'Não foi possível emitir o link. Verifique a reserva e tente gerar outro.',
+      )
+    } finally {
+      setBusy(false)
+    }
+  }
   return (
     <section className="panel" aria-label="Mensagem manual">
       <h2>Mensagem para a paciente</h2>
@@ -83,7 +115,17 @@ export function Messages({
       <small>
         {item.whatsapp} · A conversa abre em outra aba. O envio é manual.
       </small>
-      {url && text.trim() && (
+      {confirmed && !secret && (
+        <>
+          <small>
+            Gerar um link de gestão invalida o anterior desta reserva.
+          </small>
+          <button disabled={busy} className="primary" onClick={issue}>
+            {busy ? 'Gerando…' : 'Incluir link individual'}
+          </button>
+        </>
+      )}
+      {url && text.trim() && (!confirmed || secret) && (
         <a
           className="rounded-lg bg-primary p-3 text-center text-primary-foreground"
           href={url}
@@ -95,12 +137,13 @@ export function Messages({
       )}
       <div className="pair">
         <button
+          disabled={(confirmed && !secret) || !text.trim()}
           onClick={async () => {
             try {
-              await navigator.clipboard.writeText(text)
+              await navigator.clipboard.writeText(full)
               notify('Mensagem copiada.')
             } catch {
-              notify('Selecione o texto acima para copiar.')
+              notify('Cópia indisponível. Use o botão de WhatsApp.')
             }
           }}
         >

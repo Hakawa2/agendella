@@ -1,3 +1,4 @@
+import { Gallery } from '@/admin/Gallery'
 import { useRequestKey } from '@/features/availability/useRequestKey'
 import { useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
@@ -66,16 +67,24 @@ export function Services({
             <Plus /> Novo serviço
           </button>
           {services.map((s) => (
-            <button key={s.id} className="row" onClick={() => open(s)}>
-              <span className="min-w-0 break-words">
-                <strong>{s.name}</strong>
-                <small className="block">
-                  {s.duration_minutes} min · pausa de {s.buffer_minutes} min{' '}
-                  {formatPrice(s.price_cents)} {!s.active && '· Inativo'}
-                </small>
-              </span>
-              <Pencil className="shrink-0" />
-            </button>
+            <div key={s.id} className="grid">
+              <button className="row" onClick={() => open(s)}>
+                <span className="min-w-0 break-words">
+                  <strong>{s.name}</strong>
+                  <small className="block">
+                    {s.duration_minutes} min · pausa de {s.buffer_minutes} min{' '}
+                    {formatPrice(s.price_cents)} {!s.active && '· Inativo'}
+                  </small>
+                </span>
+                <Pencil className="shrink-0" />
+              </button>
+              {s.id && (
+                <details>
+                  <summary>Imagens de {s.name}</summary>
+                  <Gallery service={s.id} />
+                </details>
+              )}
+            </div>
           ))}
         </>
       ) : (

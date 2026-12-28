@@ -1,3 +1,4 @@
+import { Gallery } from './Gallery'
 import { useState } from 'react'
 import { Dashboard } from './Dashboard'
 import { Schedule } from './Schedule'
@@ -6,7 +7,7 @@ import { useApp } from '@/app/providers'
 import { AccountButton, useOwner } from '@/features/auth/Session'
 
 export function Component() {
-  const [settings, toggle] = useState(false)
+  const [settings, toggle] = useState('agenda')
   const { session } = useApp()
   const owner = useOwner()
   if (!session) return <Navigate replace to="/login" />
@@ -33,17 +34,30 @@ export function Component() {
         </Link>
       </header>
       <div className="schedule mb-4 grid grid-cols-2 gap-2 rounded-xl bg-secondary p-1">
-        <button aria-pressed={!settings} onClick={() => toggle(false)}>
+        <button
+          aria-pressed={settings === 'agenda'}
+          onClick={() => toggle('agenda')}
+        >
           Atendimentos
         </button>
-        <button aria-pressed={settings} onClick={() => toggle(true)}>
+        <button
+          aria-pressed={settings === 'settings'}
+          onClick={() => toggle('settings')}
+        >
           Configurar agenda
         </button>
+        <button
+          aria-pressed={settings === 'brand'}
+          onClick={() => toggle('brand')}
+        >
+          Marca e fotos
+        </button>
       </div>
-      <div hidden={settings}>
+      <div hidden={settings !== 'agenda'}>
         <Dashboard />
       </div>
-      {settings && <Schedule />}
+      {settings === 'settings' && <Schedule />}
+      {settings === 'brand' && <Gallery />}
     </main>
   )
 }

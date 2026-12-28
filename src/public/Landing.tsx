@@ -1,3 +1,5 @@
+import { Results } from './Results'
+import { style } from '@/lib/theme'
 import { useEffect, useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { ArrowDown, ArrowUpRight, CalendarDays, Menu, X } from 'lucide-react'
@@ -8,7 +10,7 @@ import { call, type Site } from './api'
 import { AvailabilityBanner } from './AvailabilityBanner'
 import { Picker } from '@/features/booking/Picker'
 
-function Jewel() {
+function Jewel({ portrait }: { portrait?: string }) {
   const holder = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const node = holder.current
@@ -42,10 +44,17 @@ function Jewel() {
         fetchPriority="high"
         width="1100"
         height="1100"
-        src="/pele-1100.webp"
-        srcSet="/pele-640.webp 640w, /pele-1100.webp 1100w"
+        src={portrait || '/pele-1100.webp'}
+        onError={(e) => {
+          if (portrait) e.currentTarget.src = '/pele-1100.webp'
+        }}
+        srcSet={
+          portrait ? undefined : '/pele-640.webp 640w, /pele-1100.webp 1100w'
+        }
         sizes="(max-width: 740px) 91vw, 46vw"
-        alt="Retrato editorial em luz natural"
+        alt={
+          portrait ? 'Retrato profissional' : 'Retrato editorial em luz natural'
+        }
       />
       <div className="orbit" aria-hidden="true">
         <span>✦</span>
@@ -87,6 +96,7 @@ export function Landing() {
   const month =
     selectedMonth ||
     localTime(new Date(), site?.timezone).date.slice(0, 7) + '-01'
+  const feature = site?.gallery.find((i) => i.featured)
   const ready = Boolean(site)
   useEffect(() => {
     if (
@@ -96,11 +106,19 @@ export function Landing() {
       document.getElementById('agenda')?.scrollIntoView()
   }, [ready])
   return (
-    <div className="studio" id="inicio">
+    <div className="studio" id="inicio" style={style(site?.tokens)}>
       <Metadata site={site} />
       <header className="wrap top">
         <a href="#inicio" className="brand">
-          <img src="/flor.svg" width="44" height="44" alt="" />
+          <img
+            src={site?.logo || '/flor.svg'}
+            onError={(e) => {
+              e.currentTarget.src = '/flor.svg'
+            }}
+            width="44"
+            height="44"
+            alt=""
+          />
           {site?.name || 'Agendella'}
         </a>
         <nav
@@ -160,8 +178,13 @@ export function Landing() {
               </a>
             )}
           </div>
-          <Jewel />
+          <Jewel key={site?.portrait} portrait={site?.portrait} />
         </section>
+        {feature && (
+          <div className="wrap max-w-md">
+            <Results key={feature.src} item={feature} />
+          </div>
+        )}
         {services.length > 0 && (
           <section className="wrap section" id="servicos">
             <p className="eyebrow">Cuidados</p>
@@ -174,6 +197,15 @@ export function Landing() {
                 onClick={() => choose(s.id)}
               >
                 <div>
+                  {s.image && (
+                    <img
+                      className="mb-3 size-20 rounded-lg object-cover"
+                      src={s.image}
+                      onError={(e) => (e.currentTarget.hidden = true)}
+                      loading="lazy"
+                      alt=""
+                    />
+                  )}
                   <h3>{s.name}</h3>
                   <p>{s.description}</p>
                 </div>
@@ -189,14 +221,11 @@ export function Landing() {
         {!!site?.gallery.length && (
           <section className="wrap section" id="resultados">
             <h2>Resultados</h2>
-            {site.gallery.map((item) => (
-              <img
-                key={item.src}
-                src={item.src}
-                alt={item.alt}
-                loading="lazy"
-              />
-            ))}
+            <div className="grid gap-5 sm:grid-cols-2">
+              {site.gallery.map((item) => (
+                <Results key={item.src} item={item} />
+              ))}
+            </div>
           </section>
         )}
         <section id="agenda">

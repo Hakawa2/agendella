@@ -22,6 +22,8 @@ export type Service = { id: string; name: string }
 export type Saved = (item: Appointment, action: string) => void
 
 const labels: Record<string, string> = {
+  approve_change: 'Aprovar troca',
+  reject_change: 'Recusar troca',
   create: 'Salvar atendimento',
   confirm: 'Confirmar',
   refuse: 'Recusar',
@@ -56,7 +58,13 @@ export function Actions({
   async function run(action: string, fields: Record<string, string> = {}) {
     if (lock.current) return
     const payload = item
-      ? { action, appointment_id: item.id, version: item.version, ...fields }
+      ? {
+          action,
+          appointment_id: item.id,
+          version: item.version,
+          ...(action.endsWith('_change') ? { change_id: item.change_id! } : {}),
+          ...fields,
+        }
       : { action, ...fields }
     lock.current = true
     setBusy(true)
@@ -98,7 +106,7 @@ export function Actions({
         ]
       : [
           ...(item.status === 'pending' ? ['confirm', 'refuse'] : []),
-          ...(item.change_id ? [] : ['move']),
+          ...(item.change_id ? ['approve_change', 'reject_change'] : ['move']),
           'cancel',
         ]
   const operation = item ? mode : 'create'
