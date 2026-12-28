@@ -20,6 +20,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      detached_media:{Args:{object_name:string};Returns:boolean}
+      studio_snapshot:{Args:never;Returns:Json}
+      gallery_action:{Args:{payload:Json;request_id:string};Returns:Json}
+      save_brand:{Args:{payload:Json;request_id:string};Returns:Json}
       appointment_action: { Args: { payload: Json; request_id: string }; Returns: Json }
       dashboard: { Args: { day?: string }; Returns: Json }
       issue_link: { Args: { target: string; fingerprint: string; request_id: string }; Returns: boolean }
@@ -186,4 +190,5 @@ export const Constants = {
     Enums: {},
   },
 } as const
+
 

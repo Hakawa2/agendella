@@ -11,5 +11,9 @@ if (
   robots.name = 'robots'
   robots.content = 'noindex,nofollow'
   document.head.append(robots)
-  void import('./app/admin')
+  if (path === '/reserva') {
+    const token = new URLSearchParams(location.hash.slice(1)).get('token')
+    history.replaceState(null, '', '/reserva')
+    void import('./public/Manage').then((m) => m.mount(token))
+  } else void import('./app/admin')
 }

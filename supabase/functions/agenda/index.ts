@@ -1,3 +1,4 @@
+import { media } from "./media.ts";
 import { links } from "./links.ts";
 import { changes } from "./changes.ts";
 import { book } from "./book.ts";
@@ -41,13 +42,19 @@ export async function handle(req: Request) {
   const origin = req.headers.get("Origin");
   if (origin && !origins.has(origin)) return failure("FORBIDDEN", headers);
   if (origin) headers.set("Access-Control-Allow-Origin", origin);
-  headers.set("Access-Control-Allow-Methods", "POST, OPTIONS");
+  headers.set("Access-Control-Allow-Methods", "POST, GET, OPTIONS");
   headers.set(
     "Access-Control-Allow-Headers",
     "authorization, apikey, content-type, idempotency-key, x-client-info",
   );
   if (req.method === "OPTIONS") {
     return new Response(null, { headers, status: 204 });
+  }
+  if (req.method === "GET") {
+    return media(
+      new URL(req.url).pathname.match(/\/media\/([^/]+)$/)?.[1] ?? "",
+      headers,
+    );
   }
   if (req.method !== "POST") return failure("METHOD_NOT_ALLOWED", headers);
   if (

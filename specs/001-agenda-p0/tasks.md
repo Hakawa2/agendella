@@ -73,16 +73,16 @@ Todas as histórias são P0. A numeração US segue o PRD. A ordem abaixo segue 
 - [x] T038 [US7] Implementar cancel, request_change e withdraw_change em `supabase/migrations/20261228030749_changes.sql`. Conferir prazo inclusivo, versão e proposta única, preservar original e limitar vencimento pelos dois inícios. FR-019, FR-020.
 - [x] T039 [US7] Implementar approve_change e reject_change em `supabase/migrations/20261228030753_decisions.sql`. Trocar ocupações e validade do link atomicamente, tratar concorrência, expiração, desistência e cancelamento da original. FR-021.
 - [x] T040 [US7] Conectar ações e respostas de gestão em `supabase/functions/agenda/index.ts` e `supabase/functions/agenda/changes.ts` com autorização por token, versão e idempotência. FR-018, FR-019.
-- [ ] T041 [P] [US7] Criar `src/public/Manage.tsx` com fragmento removido da URL, segredo apenas em memória, resumo mínimo, confirmação explícita, troca, desistência e contato após limite. Excluir analytics dessa rota. FR-018, FR-019.
-- [ ] T042 [P] [US7] Atualizar `src/admin/Dashboard.tsx` e `src/features/appointments/Messages.tsx` com comparação dos horários, decisão de troca e link individual apenas na confirmação da titular. FR-010, FR-020.
-- [ ] T043 [US7] Registrar em `docs/qa/us7.md` limite exato e minuto seguinte, token revogado, segunda proposta, aprovação tardia e todos os desfechos da troca. Conferir ocupações e histórico. FR-021.
+- [x] T041 [P] [US7] Criar `src/public/Manage.tsx` com fragmento removido da URL, segredo apenas em memória, resumo mínimo, confirmação explícita, troca, desistência e contato após limite. Excluir analytics dessa rota. FR-018, FR-019.
+- [x] T042 [P] [US7] Atualizar `src/admin/Dashboard.tsx` e `src/features/appointments/Messages.tsx` com comparação dos horários, decisão de troca e link individual apenas na confirmação da titular. FR-010, FR-020.
+- [x] T043 [US7] Registrar em `docs/qa/us7.md` limite exato e minuto seguinte, token revogado, segunda proposta, aprovação tardia e todos os desfechos da troca. Conferir ocupações e histórico. FR-021.
 
 ## Fase 7 — US5 · Marca e resultados
 
 **Aceite independente** Em A e B com temas diferentes, publicar um par em A e retirar autorização. A URL antiga deixa de servir a imagem e B permanece igual.
 
-- [ ] T044 [US5] Criar assets, gallery, consents, buckets privados e políticas em `supabase/migrations/20261228001400_media.sql`. Restringir originais e mutações à titular. FR-011.
-- [ ] T045 [US5] Implementar save_brand, gallery_action e atualizar public_site em `supabase/migrations/20261228001500_publish.sql`. Validar tokens, pares e consentimento, revogar na origem e remover destaque antes da limpeza. FR-002, FR-011.
+- [x] T044 [US5] Criar assets, gallery, consents, buckets privados e políticas em `supabase/migrations/20261228031424_media.sql`. Restringir originais e mutações à titular. FR-011.
+- [ ] T045 [US5] Implementar save_brand, gallery_action e atualizar public_site em `supabase/migrations/20261228031500_publish.sql`. Validar tokens, pares e consentimento, revogar na origem e remover destaque antes da limpeza. FR-002, FR-011.
 - [ ] T046 [P] [US5] Criar entrega de derivados em `supabase/functions/agenda/media.ts` e registrar GET no roteador. Validar autorização a cada acesso, retornar 404 uniforme e impedir cache persistente. FR-011.
 - [ ] T047 [P] [US5] Criar `src/features/branding/Theme.tsx` com edição de dados, cores, fontes permitidas e prévia com contraste legível. Aplicar tema à LP e expor configuração para Stories. FR-002.
 - [ ] T048 [P] [US5] Implementar compressão, redimensionamento e upload privado em `src/features/gallery/upload.ts`. Preservar mídia anterior em interrupção e limpar órfãos. FR-011.

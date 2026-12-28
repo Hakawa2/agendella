@@ -64,7 +64,7 @@ export function Dashboard() {
     )
   const { day, timezone: zone, now, next, pending, daily, services } = board
   const saved: Saved = (item, action) => {
-    setMoved(action === 'move')
+    setMoved(action === 'move' || action === 'approve_change')
     if (action === 'create') create(false)
     notify(
       action === 'message'
@@ -91,7 +91,7 @@ export function Dashboard() {
         </h3>
         <small>{item.whatsapp}</small>
         {item.new_start && (
-          <p>Troca solicitada para {when(item.new_start, zone)}</p>
+          <p>Horário solicitado · {when(item.new_start, zone)}</p>
         )}
         {expires && (
           <p className="text-primary">
