@@ -1,9 +1,11 @@
+import { sitePath } from '@/app/paths'
 import { z } from 'zod'
 
 // Only allow public media packaged with this installation.
 const asset = z
   .string()
   .regex(/^\/[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)*\.[a-zA-Z0-9]+$/)
+  .transform(sitePath)
 const frame = z.object({
   poster: asset.optional(),
   video: asset.optional(),
@@ -35,7 +37,7 @@ const schema = z
 export type Installation = z.infer<typeof schema>
 
 export async function loadConfig(): Promise<Installation> {
-  const response = await fetch('/installation.json', {
+  const response = await fetch(sitePath('installation.json'), {
     cache: 'no-store',
     signal: AbortSignal.timeout(10000),
   })

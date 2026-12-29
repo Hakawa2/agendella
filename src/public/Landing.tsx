@@ -1,3 +1,4 @@
+import { currentPath, routePath, sitePath } from '@/app/paths'
 import { Results } from './Results'
 import { style } from '@/lib/theme'
 import { useEffect, useState } from 'react'
@@ -44,7 +45,7 @@ export function Landing() {
     const anchor = location.hash.slice(1)
     if (['agenda', 'servicos', 'resultados'].includes(anchor)) {
       document.getElementById(anchor)?.scrollIntoView()
-    } else if (location.pathname === '/agendar') {
+    } else if (currentPath() === '/agendar') {
       document.getElementById('agenda')?.scrollIntoView()
     }
   }, [ready])
@@ -54,9 +55,9 @@ export function Landing() {
       <header className="wrap top">
         <a href="#inicio" className="brand">
           <img
-            src={site?.logo || '/flor.svg'}
+            src={site?.logo || sitePath('flor.svg')}
             onError={(e) => {
-              e.currentTarget.src = '/flor.svg'
+              e.currentTarget.src = sitePath('flor.svg')
             }}
             width="44"
             height="44"
@@ -193,7 +194,7 @@ export function Landing() {
       </main>
       <footer className="wrap">
         {site?.name || 'Agendella'} {site?.city && ' · ' + site.city}
-        <a href="/login">Área profissional</a>
+        <a href={routePath('login')}>Área profissional</a>
       </footer>
     </div>
   )

@@ -1,3 +1,4 @@
+import { routePath, sitePath } from '@/app/paths'
 import { useState, type FormEvent } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Navigate, Link, useSearchParams } from 'react-router'
@@ -58,10 +59,10 @@ function Credentials({ mode }: { mode: Mode }) {
         }
         const result = await db.auth.updateUser({ password })
         if (result.error) throw result.error
-        location.replace('/admin')
+        location.replace(routePath('admin'))
       } else if (request) {
         const result = await db.auth.resetPasswordForEmail(email, {
-          redirectTo: location.origin + '/login?reset=1',
+          redirectTo: location.origin + routePath('login') + '?reset=1',
         })
         if (result.error) throw result.error
         setSent(true)
@@ -103,7 +104,7 @@ export function Component() {
   const mode = params.has('recuperar') || reset ? 'request' : 'login'
   if (session && !owner.isError && owner.data && !reset) return <Navigate replace to="/admin" />
   return <main className="mx-auto grid min-h-dvh max-w-md content-center gap-5 p-page">
-    <a href="/" className="font-display text-2xl text-primary">Agendella</a>
+    <a href={sitePath()} className="font-display text-2xl text-primary">Agendella</a>
     <h1 className="text-2xl font-semibold">{reset && session ? 'Defina sua senha' : mode === 'request' ? 'Acesso por e-mail' : 'Área profissional'}</h1>
     {session ? <>
       {owner.isPending ? <p role="status">Verificando acesso…</p>

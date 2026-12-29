@@ -1,17 +1,18 @@
-import { createBrowserRouter, Link, Outlet } from 'react-router'
+import { currentPath, routePath, sitePath } from '@/app/paths'
+import { createBrowserRouter, Outlet } from 'react-router'
 
 function Failure() {
   return <main className="p-page">
     <p role="alert">Não foi possível abrir esta página.</p>
     <button className="min-h-12 underline" onClick={() => location.reload()}>Tentar novamente</button>
-    <Link className="block underline" to="/">Voltar ao início</Link>
+    <a className="block underline" href={sitePath()}>Voltar ao início</a>
   </main>
 }
 
 // Auth pode devolver o código PKCE à raiz configurada como Site URL.
 const callback = new URL(location.href)
-if (callback.pathname === '/' && callback.searchParams.has('code')) {
-  callback.pathname = '/login'
+if (currentPath() === '/' && callback.searchParams.has('code')) {
+  callback.pathname = routePath('login')
   callback.searchParams.set('reset', '1')
   history.replaceState(null, '', callback)
 }
@@ -22,8 +23,8 @@ export const router = createBrowserRouter([{
   ErrorBoundary: Failure,
   HydrateFallback: () => <p role="status">Carregando…</p>,
   children: [
-    { index: true, Component: () => <a href="/">Agendella</a> },
+    { index: true, Component: () => <a href={sitePath()}>Agendella</a> },
     { path: 'login', lazy: () => import('@/features/auth/Session') },
     { path: 'admin/*', lazy: () => import('@/admin/Shell') },
   ],
-}])
+}], { basename: import.meta.env.BASE_URL })

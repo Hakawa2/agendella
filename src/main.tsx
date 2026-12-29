@@ -1,6 +1,7 @@
+import { currentPath, routePath } from '@/app/paths'
 import '@/styles/globals.css'
 
-const path = location.pathname
+const path = currentPath()
 if (
   (path === '/' && !new URLSearchParams(location.search).has('code')) ||
   path === '/agendar'
@@ -13,7 +14,7 @@ if (
   document.head.append(robots)
   if (path === '/reserva') {
     const token = new URLSearchParams(location.hash.slice(1)).get('token')
-    history.replaceState(null, '', '/reserva')
+    history.replaceState(null, '', routePath('reserva'))
     void import('./public/Manage').then((m) => m.mount(token))
   } else void import('./app/admin')
 }
