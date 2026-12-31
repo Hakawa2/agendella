@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, Minus, Pause, Play, Plus } from 'lucide-react'
+import { ArrowUpRight, Minus, Pause, Play, Plus, RotateCcw } from 'lucide-react'
 import massage from './massagem.webp'
 import type { Service } from './api'
 import { useMedia } from './HeroMedia'
@@ -96,6 +96,11 @@ export function TouchStudy({ services, onBook }: Props) {
 
 function Tissue({ zoom, lymph, stopped }: { zoom: number; lymph: boolean; stopped: boolean }) {
   const host = useRef<HTMLDivElement>(null)
+  const [hover, setHover] = useState(-1)
+  const [pinned, pin] = useState(-1)
+  const selected = hover >= 0 ? hover : pinned
+  const drag = useRef<{ id: number; x: number; y: number; moved: boolean } | null>(null)
+  const deep = zoom >= 50
   const [ready, setReady] = useState(false)
   const scene = useRef<ReturnType<typeof import('./tissue').createTissue> | null>(null)
   useEffect(() => {
@@ -114,27 +119,99 @@ function Tissue({ zoom, lymph, stopped }: { zoom: number; lymph: boolean; stoppe
     }
   }, [])
   useEffect(() => {
+    if (!deep) drag.current = null
     if (ready) scene.current?.update(zoom, lymph, stopped)
-  }, [zoom, lymph, stopped, ready])
+  }, [zoom, lymph, stopped, ready, deep])
+  useEffect(() => {
+    if (ready) scene.current?.highlight(selected)
+  }, [ready, selected])
+  function toggle(index: number) {
+    pin(old => old === index ? -1 : index)
+  }
   return (
     <div className="touchModel" style={{ opacity: Math.min(1, Math.max(0, (zoom - 18) / 36)) }}
-      aria-hidden={zoom < 50}>
+      aria-hidden={!deep} inert={!deep} onKeyDown={e => {
+        if (e.key === 'Escape') { pin(-1); setHover(-1); scene.current?.reset() }
+      }}>
       <div className="touchCanvas" ref={host} hidden={!ready} />
-      {!ready && <svg viewBox="0 0 400 260" className="touchFallback" aria-hidden="true">
+      {ready && deep && <>
+        <div className="touchOrbit" role="group" tabIndex={0}
+          aria-label="Girar modelo com as setas ou arrastando. Escape restaura a vista."
+          onKeyDown={e => {
+            const dx = Number(e.key === 'ArrowRight') - Number(e.key === 'ArrowLeft')
+            const dy = Number(e.key === 'ArrowDown') - Number(e.key === 'ArrowUp')
+            if (dx || dy) {
+              e.preventDefault()
+              scene.current?.rotate(dx * .22, dy * .12)
+            }
+          }}
+          onPointerDown={e => {
+            e.preventDefault()
+            if (!e.isPrimary || e.button !== 0) return
+            e.currentTarget.setPointerCapture(e.pointerId)
+            drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false }
+          }}
+          onPointerMove={e => {
+            const start = drag.current
+            if (!start) {
+              if (e.pointerType !== 'touch') setHover(scene.current?.pick(e.clientX, e.clientY) ?? -1)
+              return
+            }
+            if (start.id !== e.pointerId) return
+            const dx = e.clientX - start.x, dy = e.clientY - start.y
+            if (!start.moved && Math.hypot(dx, dy) < 5) return
+            start.moved = true
+            setHover(-1)
+            const speed = Math.PI / e.currentTarget.clientWidth
+            scene.current?.rotate(dx * speed, dy * speed)
+            start.x = e.clientX
+            start.y = e.clientY
+          }}
+          onPointerUp={e => {
+            const start = drag.current
+            if (start?.id !== e.pointerId) return
+            drag.current = null
+            const index = scene.current?.pick(e.clientX, e.clientY) ?? -1
+            if (!start.moved && e.pointerType === 'touch') toggle(index)
+            setHover(e.pointerType === 'touch' ? -1 : index)
+          }}
+          onLostPointerCapture={e => {
+            if (drag.current?.id === e.pointerId) drag.current = null
+          }}
+          onPointerLeave={() => setHover(-1)}
+        />
+        <button className="touchReset" aria-label="Restaurar vista inicial" onClick={() => {
+          scene.current?.reset()
+          pin(-1)
+          setHover(-1)
+        }}><RotateCcw size={16} /></button>
+
+      </>}
+      {!ready && <svg data-active={selected} viewBox="0 0 400 260" className="touchFallback" aria-hidden="true">
         <defs><pattern id="adipose" width="22" height="22" patternUnits="userSpaceOnUse">
           <circle cx="11" cy="11" r="10" fill="#efb76b" /></pattern></defs>
         <g className={!stopped && !lymph ? 'touchCompress' : ''}>
-          <path fill="#ac583b" d="M30 75H263V195H30Z" />
-          <path fill="url(#adipose)" d="M30 136H263V195H30Z" />
-          <path fill="#d88171" d="M30 79H263V136H30Z" />
-          <path fill="#ffcfab" d="M30 65H263V83Q240 92 213 83T163 83T113 83T63 83L30 83Z" />
-          {lymph && <path d="M40 112Q100 80 150 115T257 108" stroke="#adf1d9" fill="none" strokeWidth="5" className={stopped ? '' : 'touchFlow'} />}
+          <path data-layer="2" fill="#ac583b" d="M30 75H263V195H30Z" />
+          <path data-layer="2" fill="url(#adipose)" d="M30 136H263V195H30Z" />
+          <path data-layer="1" fill="#d88171" d="M30 79H263V136H30Z" />
+          <path data-layer="0" fill="#ffcfab" d="M30 65H263V83Q240 92 213 83T163 83T113 83T63 83L30 83Z" />
+          {lymph && <path data-layer="1" d="M40 112Q100 80 150 115T257 108" stroke="#adf1d9" fill="none" strokeWidth="5" className={stopped ? '' : 'touchFlow'} />}
         </g>
       </svg>}
       <div className="touchLabels">
-        <span>Epiderme</span><span>Derme</span><span>Hipoderme</span>
+        {['Epiderme', 'Derme', 'Hipoderme'].map((name, i) => (
+          <button key={name} aria-pressed={pinned === i} data-highlight={selected === i}
+            onPointerEnter={e => { if (e.pointerType !== 'touch') setHover(i) }}
+            onPointerLeave={() => setHover(-1)}
+            onFocus={e => { if (e.target.matches(':focus-visible')) setHover(i) }}
+            onBlur={() => setHover(-1)}
+            onClick={() => toggle(i)}>{name}</button>
+        ))}
       </div>
-      {lymph && <span className="touchKey">Vaso linfático</span>}
+      <div className="touchLegend">
+        {ready && <span>Arraste para girar</span>}
+        {lymph && <span className="touchKey">Vaso linfático</span>}
+      </div>
     </div>
   )
 }
