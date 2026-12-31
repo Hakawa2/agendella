@@ -25,6 +25,8 @@ export type Database = {
       gallery_action:{Args:{payload:Json;request_id:string};Returns:Json}
       save_brand:{Args:{payload:Json;request_id:string};Returns:Json}
       appointment_action: { Args: { payload: Json; request_id: string }; Returns: Json }
+      client_schedule: { Args: never; Returns: Json }
+      rename_fixed_client: { Args: { target: string; previous_name: string; new_name: string }; Returns: boolean }
       dashboard: { Args: { day?: string }; Returns: Json }
       issue_link: { Args: { target: string; fingerprint: string; request_id: string }; Returns: boolean }
       manage: { Args: { fingerprint: string }; Returns: Json }

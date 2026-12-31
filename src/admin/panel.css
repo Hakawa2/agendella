@@ -59,7 +59,7 @@
 }
 .deskTabs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0,1fr));
+  grid-template-columns: repeat(5, minmax(0,1fr));
   border-radius: 20px;
   background: #eee4d7;
   padding: 5px;
@@ -145,6 +145,7 @@ body:has(.guide[open]) { overflow: hidden }
 .guideBottom { border-top: 1px solid var(--border); padding-top: 16px; margin-top: 16px }
 .guideBottom button:disabled { opacity: .45 }
 @media(max-width: 800px) {
+  .deskTabs button:last-child { grid-column: 1 / -1 }
   .dailyBoard { grid-template-columns: minmax(0,1fr) }
   .utility a span { display: none }
   .utility a[aria-label="Alterar senha"] { width: 36px }

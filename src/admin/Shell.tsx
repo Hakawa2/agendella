@@ -4,17 +4,19 @@ import { Stories } from './Stories'
 import { Gallery } from './Gallery'
 import { useState } from 'react'
 import { Dashboard } from './Dashboard'
+import { Clients } from './Clients'
 import { Schedule } from './Schedule'
 import { Link, Navigate } from 'react-router'
 import { useApp } from '@/app/providers'
 import { AccountButton, useOwner } from '@/features/auth/Session'
 
-import { CalendarDays, CalendarCog, Images, Share2, ArrowUpRight, KeyRound } from 'lucide-react'
+import { Users, CalendarDays, CalendarCog, Images, Share2, ArrowUpRight, KeyRound } from 'lucide-react'
 import { Tutorial } from './Tutorial'
 import './panel.css'
 
 const sections = [
   ['agenda', 'Atendimentos', CalendarDays],
+  ['clients', 'Clientes', Users],
   ['settings', 'Configurar agenda', CalendarCog],
   ['brand', 'Marca e fotos', Images],
   ['stories', 'Stories', Share2],
@@ -61,6 +63,7 @@ export function Component() {
         </nav>
         <div id="desk-content" tabIndex={-1}>
           <div hidden={settings !== 'agenda'}><Dashboard /></div>
+          {settings === 'clients' && <Clients />}
           {settings === 'settings' && <Schedule tab={tab} setTab={setTab} />}
           {settings === 'brand' && <Gallery />}
           {settings === 'stories' && <Stories />}
