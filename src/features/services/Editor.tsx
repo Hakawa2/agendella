@@ -73,7 +73,8 @@ export function Services({
                   <strong>{s.name}</strong>
                   <small className="block">
                     {s.duration_minutes} min · pausa de {s.buffer_minutes} min{' '}
-                    {formatPrice(s.price_cents)} {!s.active && '· Inativo'}
+                    {formatPrice(s.price_cents)}
+                    {s.package_price_cents ? ' · pacote ' + formatPrice(s.package_price_cents) : ''} {!s.active && '· Inativo'}
                   </small>
                 </span>
                 <Pencil className="shrink-0" />
@@ -116,29 +117,42 @@ export function Services({
                 />
               </label>
             ))}
+            {(['price_cents', 'package_price_cents'] as const).map(key => (
+              <label key={key}>
+                {key === 'price_cents' ? 'Preço avulso (R$)' : 'Pacote (R$, opcional)'}
+                <Controller
+                  name={key}
+                  control={control}
+                  render={({ field }) => (
+                    <input
+                      type="number"
+                      min={key === 'price_cents' ? '0' : '0.01'}
+                      step="0.01"
+                      defaultValue={field.value == null ? '' : field.value / 100}
+                      onChange={e => field.onChange(
+                        e.target.value === '' ? null : Math.round(Number(e.target.value) * 100),
+                      )}
+                    />
+                  )}
+                />
+              </label>
+            ))}
             <label>
-              Preço (R$)
+              Categoria
               <Controller
-                name="price_cents"
+                name="category"
                 control={control}
                 render={({ field }) => (
-                  <input
-                    type="number"
-                    min="0"
-                    step="0.01"
-                    defaultValue={field.value === null ? '' : field.value / 100}
-                    onChange={(e) =>
-                      field.onChange(
-                        e.target.value === ''
-                          ? null
-                          : Math.round(Number(e.target.value) * 100),
-                      )
-                    }
-                  />
+                  <select value={field.value ?? ''} onChange={e => field.onChange(e.target.value || null)}>
+                    <option value="">Sem categoria</option>
+                    <option value="facial">Facial</option>
+                    <option value="corporal">Corporal</option>
+                  </select>
                 )}
               />
             </label>
           </div>
+          <small>Deixe o pacote em branco para remover a oferta. A exibição dos preços vale para o avulso e o pacote.</small>
           <label>
             Imagem (UUID opcional)
             <input

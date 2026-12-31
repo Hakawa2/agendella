@@ -1,6 +1,8 @@
 import type { Installation } from '@/app/config'
 
 export type Service = {
+  category?: 'facial' | 'corporal' | null
+  package_price?: number | null
   image?: string
   id: string
   name: string
