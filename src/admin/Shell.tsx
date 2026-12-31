@@ -1,3 +1,4 @@
+import { sitePath } from '@/app/paths'
 import { Stories } from './Stories'
 import { Gallery } from './Gallery'
 import { useState } from 'react'
@@ -20,7 +21,7 @@ export function Component() {
         aria-label="Painel"
         className="flex flex-wrap items-center justify-between gap-3"
       >
-        <a href="/" className="py-3 underline">
+        <a href={sitePath()} className="py-3 underline">
           Ver página pública
         </a>
         <AccountButton />

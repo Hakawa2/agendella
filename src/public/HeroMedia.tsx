@@ -1,3 +1,4 @@
+import { sitePath } from '@/app/paths'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import type { Site } from './api'
 import './hero-media.css'
@@ -54,7 +55,7 @@ export function HeroMedia({ portrait, hero, paused, onPlayingChange }: Props) {
 
 function Poster({ poster, portrait }: { poster?: string; portrait?: string }) {
   const [index, setIndex] = useState(0)
-  const sources = [...new Set([poster, portrait, '/capa.webp'].filter(Boolean))]
+  const sources = [...new Set([poster, portrait, sitePath('capa.webp')].filter(Boolean))]
   const src = sources[index]
   if (!src) return null
   return (

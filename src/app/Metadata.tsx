@@ -1,3 +1,4 @@
+import { sitePath } from '@/app/paths'
 import { useEffect } from 'react'
 import type { Site } from '@/public/api'
 export function Metadata({ site }: { site?: Site }) {
@@ -18,7 +19,7 @@ export function Metadata({ site }: { site?: Site }) {
     document
       .querySelector('meta[name=description]')
       ?.setAttribute('content', desc)
-    const url = location.origin + '/'
+    const url = location.origin + sitePath()
     const canonical = document.createElement('link')
     canonical.rel = 'canonical'
     canonical.href = url

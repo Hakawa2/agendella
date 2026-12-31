@@ -1,3 +1,4 @@
+import { routePath } from '@/app/paths'
 import { useApp } from '@/app/providers'
 import { useState } from 'react'
 import { whatsapp } from '@/lib/whatsapp'
@@ -74,7 +75,7 @@ export function Messages({
     ? text +
       '\n\nGerencie seu horário em ' +
       location.origin +
-      '/reserva#token=' +
+      routePath('reserva') + '#token=' +
       secret
     : text
   const url = whatsapp(item.whatsapp, full)

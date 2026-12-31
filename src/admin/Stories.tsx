@@ -1,3 +1,4 @@
+import { routePath } from '@/app/paths'
 import { useRef, useEffect, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useApp } from '@/app/providers'
@@ -64,7 +65,7 @@ function Composer({ site }: { site: Site }) {
   const [message, notify] = useState('')
   const [copy, show] = useState(false)
   const link =
-    location.origin + '/agendar?servico=' + encodeURIComponent(period.id)
+    location.origin + routePath('agendar') + '?servico=' + encodeURIComponent(period.id)
   async function prepare(action: 'preview' | 'share' | 'download', index = 0) {
     if (busy) return
     wait(true)
