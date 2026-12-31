@@ -11,6 +11,7 @@ import { call, type Site } from './api'
 import { AvailabilityBanner } from './AvailabilityBanner'
 import { Picker } from '@/features/booking/Picker'
 import { Hero } from './Hero'
+import { TouchStudy } from './TouchStudy'
 
 export function Landing() {
   const [open, toggle] = useState(false)
@@ -101,6 +102,7 @@ export function Landing() {
       )}
       <main>
         <Hero site={site} onBook={choose} />
+        <TouchStudy services={services} onBook={choose} />
         {feature && (
           <div className="wrap focus-result">
             <Results key={feature.src} item={feature} />
