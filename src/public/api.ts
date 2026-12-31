@@ -1,6 +1,8 @@
 import type { Installation } from '@/app/config'
 
 export type Service = {
+  category?: 'facial' | 'corporal'
+  packagePrice?: number
   image?: string
   id: string
   name: string
@@ -76,7 +78,12 @@ export async function call<T>(
     data.hero = config.hero
     data.portrait = media(data.portrait)
     data.logo = media(data.logo)
-    for (const s of data.services) s.image = media(s.image)
+    for (const s of data.services) {
+      const info = config.catalog?.[s.id]
+      s.image = media(s.image)
+      s.category = info?.category
+      if (s.price != null) s.packagePrice = info?.packagePrice
+    }
     for (const g of data.gallery) {
       g.src = media(g.src)
       g.after = media(g.after)

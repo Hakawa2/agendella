@@ -1,4 +1,47 @@
 {
   "supabaseUrl": "",
-  "publishableKey": ""
+  "publishableKey": "",
+  "catalog": {
+    "1dc11d82-27d9-4e3a-90bf-61e288125af6": {
+      "category": "corporal",
+      "packagePrice": 40000
+    },
+    "a4e6cd79-3ae9-4d3a-9b13-6d063f445a6e": {
+      "category": "corporal",
+      "packagePrice": 44000
+    },
+    "570df6a7-0ff0-41c7-bc6a-dfe205f98c2d": {
+      "category": "facial"
+    },
+    "8d7d7501-0f03-4053-a7d0-29067fb9a912": {
+      "category": "facial"
+    },
+    "76ae9007-8b53-44c6-b78b-63a9c95d6765": {
+      "category": "corporal"
+    },
+    "69f11ea5-ecc4-45a0-ac59-73acbc928d85": {
+      "category": "facial"
+    },
+    "9369c3fa-fb12-451e-b03e-304ceaff6851": {
+      "category": "facial"
+    },
+    "13091357-2b2a-4968-866c-bdc95752a1b2": {
+      "category": "facial"
+    },
+    "bd83fc78-fe83-49a7-ab83-c6e8a219b24a": {
+      "category": "corporal"
+    },
+    "ccc6c69a-1fac-4a22-bf5f-438fd77d8057": {
+      "category": "corporal"
+    },
+    "9ac9c7ee-281c-43f8-93e4-fa329c3cbbf4": {
+      "category": "corporal"
+    },
+    "8c025734-d897-47d7-b6bf-29dd0b3ec997": {
+      "category": "corporal"
+    },
+    "e6f53f3c-dea9-4db8-96c8-4d83a10cc7f9": {
+      "category": "corporal"
+    }
+  }
 }

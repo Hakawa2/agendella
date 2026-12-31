@@ -7,7 +7,7 @@ if (!z.string().regex(/^https:\/\/[a-z0-9-]+\.supabase\.co$/).safeParse(supabase
     !z.string().regex(/^sb_publishable_[a-zA-Z0-9_-]+$/).safeParse(publishableKey).success) {
   throw Error('Confira as variáveis públicas VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY.')
 }
-await writeFile('dist/installation.json', JSON.stringify({ hero: config.hero, supabaseUrl, publishableKey }))
+await writeFile('dist/installation.json', JSON.stringify({ hero: config.hero, catalog: config.catalog, supabaseUrl, publishableKey }))
 
 // Pages não interpreta _redirects. Cada rota precisa de um documento próprio.
 for (const route of ['agendar', 'reserva', 'login', 'admin']) {

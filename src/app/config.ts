@@ -28,6 +28,10 @@ const hero = z.object({
 
 const schema = z
   .object({
+    catalog: z.record(z.uuid(), z.object({
+      category: z.enum(['facial', 'corporal']),
+      packagePrice: z.int().positive().optional(),
+    })).optional().catch(undefined),
     hero: hero.optional().catch(undefined),
     supabaseUrl: z.string().regex(/^https:\/\/[a-z0-9-]+\.supabase\.co$/),
     publishableKey: z.string().regex(/^sb_publishable_[a-zA-Z0-9_-]+$/),
@@ -50,6 +54,7 @@ export async function loadConfig(): Promise<Installation> {
   ) {
     return schema.parse({
       hero: raw.hero,
+      catalog: raw.catalog,
       supabaseUrl: import.meta.env.VITE_SUPABASE_URL,
       publishableKey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
     })

@@ -5,7 +5,8 @@ import { useEffect, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { Metadata } from '@/app/Metadata'
-import { formatPrice, localTime } from '@/lib/format'
+import { Catalog } from './Catalog'
+import { localTime } from '@/lib/format'
 import { whatsapp } from '@/lib/whatsapp'
 import { call, type Site } from './api'
 import { AvailabilityBanner } from './AvailabilityBanner'
@@ -44,7 +45,7 @@ export function Landing() {
   useEffect(() => {
     if (!ready) return
     const anchor = location.hash.slice(1)
-    if (['agenda', 'servicos', 'resultados'].includes(anchor)) {
+    if (['agenda', 'servicos', 'resultados', 'pacotes'].includes(anchor)) {
       document.getElementById(anchor)?.scrollIntoView()
     } else if (currentPath() === '/agendar') {
       document.getElementById('agenda')?.scrollIntoView()
@@ -73,6 +74,7 @@ export function Landing() {
         >
           <a href="#inicio">Início</a>
           {services.length > 0 && <a href="#servicos">Procedimentos</a>}
+          {services.some(s => s.packagePrice) && <a href="#pacotes">Pacotes</a>}
           {!!site?.gallery.length && <a href="#resultados">Resultados</a>}
           <a href="#agenda">Agenda</a>
           {contact && <a href={contact}>Contato</a>}
@@ -109,40 +111,7 @@ export function Landing() {
           </div>
         )}
         {services.length > 0 && (
-          <section className="wrap section" id="servicos">
-            <p className="eyebrow">Cuidados</p>
-            <h2>Procedimentos</h2>
-            {services.map((s, i) => (
-              <a
-                key={s.id}
-                className="service"
-                href="#agenda"
-                onClick={() => choose(s.id)}
-              >
-                <div>
-                  {s.image && (
-                    <img
-                      className="mb-3 size-20 rounded-lg object-cover"
-                      src={s.image}
-                      onError={(e) => (e.currentTarget.hidden = true)}
-                      loading="lazy"
-                      alt=""
-                    />
-                  )}
-                  <small className="eyebrow">
-                    {String(i + 1).padStart(2, '0')}
-                  </small>
-                  <h3>{s.name}</h3>
-                  <p>{s.description}</p>
-                </div>
-                <span>
-                  {s.duration} min{' '}
-                  {s.price !== null && ' · ' + formatPrice(s.price)}
-                </span>
-                <ArrowUpRight />
-              </a>
-            ))}
-          </section>
+          <Catalog services={services} contact={site?.contact} choose={choose} />
         )}
         {!!site?.gallery.length && (
           <section className="wrap section" id="resultados">
