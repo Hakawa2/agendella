@@ -164,9 +164,20 @@ export function Landing() {
           </div>
         </section>
       </main>
-      <footer className="wrap">
+      <footer className="wrap py-5">
         {site?.name || 'Agendella'} {site?.city && ' · ' + site.city}
         <a href={routePath('login')}>Área profissional</a>
+        <span>
+          Desenvolvido por{' '}
+          <a
+            href="https://www.linkedin.com/in/hakawa-alves"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold underline underline-offset-4"
+          >
+            Hakawã Alves
+          </a>
+        </span>
       </footer>
     </div>
   )
