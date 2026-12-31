@@ -1,3 +1,4 @@
+import { Loading } from '@/app/Loading'
 import { currentPath, routePath, sitePath } from '@/app/paths'
 import { Results } from './Results'
 import { style } from '@/lib/theme'
@@ -123,7 +124,7 @@ export function Landing() {
             </div>
           </section>
         )}
-        {q.isPending && <div className="h-48" aria-hidden="true" />}
+        {q.isPending && <div className="wrap"><Loading label="Carregando procedimentos" variant="panel" /></div>}
         <section id="agenda" tabIndex={-1}>
           <div className="wrap section">
             <div className="booking-title">
@@ -146,7 +147,7 @@ export function Landing() {
                   Falha ao carregar. Tentar novamente
                 </button>
               ) : !site ? (
-                <p role="status">Consultando a agenda…</p>
+                <Loading label="Consultando a agenda" variant="panel" />
               ) : !services.length ? (
                 <p>A agenda ainda não está aberta para reservas online.</p>
               ) : (

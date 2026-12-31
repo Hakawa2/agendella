@@ -1,3 +1,4 @@
+import { Loading } from '@/app/Loading'
 import { currentPath, routePath, sitePath } from '@/app/paths'
 import { createBrowserRouter, Outlet } from 'react-router'
 
@@ -21,7 +22,7 @@ export const router = createBrowserRouter([{
   path: '/',
   Component: Outlet,
   ErrorBoundary: Failure,
-  HydrateFallback: () => <p role="status">Carregando…</p>,
+  HydrateFallback: () => <Loading label="Carregando" variant="page" />,
   children: [
     { index: true, Component: () => <a href={sitePath()}>Agendella</a> },
     { path: 'login', lazy: () => import('@/features/auth/Session') },

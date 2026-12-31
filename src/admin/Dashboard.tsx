@@ -1,3 +1,6 @@
+import { Loading } from '@/app/Loading'
+import { Clock3, ChevronLeft, ChevronRight, Plus, CheckCircle2 } from 'lucide-react'
+import { sitePath } from '@/app/paths'
 import { useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useApp } from '@/app/providers'
@@ -56,13 +59,15 @@ export function Dashboard() {
   const board = query.data
   if (!board)
     return query.isPending ? (
-      <p role="status">Consultando agenda…</p>
+      <Loading label="Consultando agenda" variant="panel" />
     ) : (
       <button onClick={() => query.refetch()}>
         Falha ao consultar. Tentar novamente
       </button>
     )
   const { day, timezone: zone, now, next, pending, daily, services } = board
+  const confirmedCount = daily.filter((a) => a.status === 'confirmed').length
+  const pendingCount = daily.filter((a) => a.status === 'pending').length
   const saved: Saved = (item, action) => {
     setMoved(action === 'move' || action === 'approve_change')
     if (action === 'create') create(false)
@@ -84,7 +89,7 @@ export function Dashboard() {
         className="grid min-w-0 gap-2 border-t pt-4 [overflow-wrap:anywhere]"
       >
         <strong>
-          {when(item.starts_at, zone)} · {labels[item.status]}
+          {when(item.starts_at, zone)} <span className="statusTag" data-state={item.status}>{labels[item.status]}</span>
         </strong>
         <h3>
           {item.patient_name} · {item.service_name}
@@ -108,8 +113,8 @@ export function Dashboard() {
     )
   }
   return (
-    <div className="schedule grid min-w-0 gap-4">
-      <div tabIndex={-1} ref={feedback}>
+    <div className="schedule dailyBoard">
+      <div className="deskFeedback" hidden={!notice && !message} tabIndex={-1} ref={feedback}>
         <p role="status">{notice}</p>
         {message && (
           <Messages
@@ -122,26 +127,29 @@ export function Dashboard() {
         )}
       </div>
       {query.isError && (
-        <button onClick={() => query.refetch()}>
+        <button className="deskFeedback" onClick={() => query.refetch()}>
           Dados desatualizados. Tentar novamente
         </button>
       )}
-      <section className="rounded-xl bg-primary p-5 text-primary-foreground [overflow-wrap:anywhere]">
-        <p className="text-sm">Próximo confirmado</p>
-        <h2>
-          {next ? when(next.starts_at, zone) : 'Nenhum horário confirmado'}
-        </h2>
-        {next && (
-          <p>
-            {next.patient_name} · {next.service_name}
-          </p>
-        )}
-      </section>
-      <section className="panel">
-        <h2>Pendências · {pending.length}</h2>
-        {pending.length ? pending.map(row) : <small>Tudo em dia.</small>}
-      </section>
-      <section className="panel">
+      <div className="dayOverview">
+        <section className="nextBooking">
+          <img src={sitePath('flor.svg')} alt="" />
+          <p className="deskLabel"><Clock3 size={16} /> Próximo confirmado</p>
+          <h2>
+            {next ? when(next.starts_at, zone) : 'Nenhum horário confirmado'}
+          </h2>
+          {next && (
+            <p>
+              {next.patient_name} · {next.service_name}
+            </p>
+          )}
+        </section>
+        <section className="panel">
+          <h2>Pendências <span className="countTag">{pending.length}</span></h2>
+          {pending.length ? pending.map(row) : <small className="flex items-center gap-2"><CheckCircle2 /> Tudo em dia.</small>}
+        </section>
+      </div>
+      <section className="panel dayPlan">
         <h2>Agenda do dia</h2>
         <label>
           Data · {zone.replaceAll('_', ' ')}
@@ -151,18 +159,18 @@ export function Dashboard() {
             onChange={(e) => select(e.target.value)}
           />
         </label>
-        <div className="flex justify-between">
-          <button onClick={() => select(offset(day, -1))}>← Anterior</button>
+        <div className="dayNav">
+          <button onClick={() => select(offset(day, -1))}><ChevronLeft /> Anterior</button>
           <button onClick={() => select('')}>Hoje</button>
-          <button onClick={() => select(offset(day, 1))}>Próximo →</button>
+          <button onClick={() => select(offset(day, 1))}>Próximo <ChevronRight /></button>
         </div>
         <p>
-          {daily.filter((a) => a.status === 'confirmed').length} confirmados ·{' '}
-          {daily.filter((a) => a.status === 'pending').length} pendentes
+          {confirmedCount} confirmado{confirmedCount === 1 ? '' : 's'} ·{' '}
+          {pendingCount} pendente{pendingCount === 1 ? '' : 's'}
         </p>
         {services.length ? (
           <button className="primary" onClick={() => create(!creating)}>
-            {creating ? 'Fechar cadastro' : '+ Novo atendimento'}
+            {creating ? 'Fechar cadastro' : <> <Plus /> Novo atendimento</>}
           </button>
         ) : (
           <small>Cadastre um serviço em Configurar agenda.</small>

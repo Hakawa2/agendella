@@ -1,3 +1,4 @@
+import { Loading } from '@/app/Loading'
 import { sitePath } from '@/app/paths'
 import { Stories } from './Stories'
 import { Gallery } from './Gallery'
@@ -8,65 +9,63 @@ import { Link, Navigate } from 'react-router'
 import { useApp } from '@/app/providers'
 import { AccountButton, useOwner } from '@/features/auth/Session'
 
+import { CalendarDays, CalendarCog, Images, Share2, ArrowUpRight, KeyRound } from 'lucide-react'
+import { Tutorial } from './Tutorial'
+import './panel.css'
+
+const sections = [
+  ['agenda', 'Atendimentos', CalendarDays],
+  ['settings', 'Configurar agenda', CalendarCog],
+  ['brand', 'Marca e fotos', Images],
+  ['stories', 'Stories', Share2],
+] as const
+
 export function Component() {
   const [settings, toggle] = useState('agenda')
+  const [tab, setTab] = useState(0)
   const { session } = useApp()
   const owner = useOwner()
   if (!session) return <Navigate replace to="/login" />
-  if (owner.isPending) return <p role="status">Verificando acesso…</p>
+  if (owner.isPending) return <Loading label="Verificando acesso" variant="page" />
   if (owner.isError || !owner.data) return <Navigate replace to="/login" />
   return (
-    <main className="mx-auto max-w-2xl p-page">
-      <nav
-        aria-label="Painel"
-        className="flex flex-wrap items-center justify-between gap-3"
-      >
-        <a href={sitePath()} className="py-3 underline">
-          Ver página pública
-        </a>
-        <AccountButton />
-      </nav>
-      <header className="my-6 flex flex-wrap items-end justify-between gap-2">
-        <div>
-          <p className="text-sm text-primary">Super admin</p>
-          <h1 className="font-display text-4xl">Minha agenda</h1>
+    <main className="workspace">
+      <div className="desk">
+        <nav className="utility" aria-label="Conta">
+          <a href={sitePath()} className="signature" aria-label="Agendella">
+            <img src={sitePath('flor.svg')} alt="" width="34" height="34" /> Agendella
+          </a>
+          <a href={sitePath()}>Ver site <ArrowUpRight size={15} /></a>
+          <Link to="/login?reset=1" aria-label="Alterar senha">
+            <KeyRound size={16} /><span>Alterar senha</span>
+          </Link>
+          <AccountButton />
+        </nav>
+        <header className="deskTitle">
+          <div>
+            <p className="deskLabel">Área profissional</p>
+            <h1>Minha agenda</h1>
+          </div>
+          <Tutorial open={(section, target) => {
+            setTab(target)
+            toggle(section)
+            requestAnimationFrame(() => document.getElementById('desk-content')?.focus())
+          }} />
+        </header>
+        <nav className="deskTabs" aria-label="Painel">
+          {sections.map(([key, label, Icon]) => (
+            <button key={key} aria-pressed={settings === key} onClick={() => toggle(key)}>
+              <Icon size={19} />{label}
+            </button>
+          ))}
+        </nav>
+        <div id="desk-content" tabIndex={-1}>
+          <div hidden={settings !== 'agenda'}><Dashboard /></div>
+          {settings === 'settings' && <Schedule tab={tab} setTab={setTab} />}
+          {settings === 'brand' && <Gallery />}
+          {settings === 'stories' && <Stories />}
         </div>
-        <Link className="py-3 text-sm underline" to="/login?reset=1">
-          Alterar senha
-        </Link>
-      </header>
-      <div className="schedule mb-4 grid grid-cols-2 gap-2 rounded-xl bg-secondary p-1">
-        <button
-          aria-pressed={settings === 'agenda'}
-          onClick={() => toggle('agenda')}
-        >
-          Atendimentos
-        </button>
-        <button
-          aria-pressed={settings === 'settings'}
-          onClick={() => toggle('settings')}
-        >
-          Configurar agenda
-        </button>
-        <button
-          aria-pressed={settings === 'brand'}
-          onClick={() => toggle('brand')}
-        >
-          Marca e fotos
-        </button>
-        <button
-          aria-pressed={settings === 'stories'}
-          onClick={() => toggle('stories')}
-        >
-          Stories
-        </button>
       </div>
-      <div hidden={settings !== 'agenda'}>
-        <Dashboard />
-      </div>
-      {settings === 'settings' && <Schedule />}
-      {settings === 'brand' && <Gallery />}
-      {settings === 'stories' && <Stories />}
     </main>
   )
 }

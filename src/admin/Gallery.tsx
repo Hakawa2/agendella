@@ -1,3 +1,4 @@
+import { Loading } from '@/app/Loading'
 import { useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useApp } from '@/app/providers'
@@ -46,7 +47,7 @@ export function Gallery({ service }: { service?: string }) {
   const studio = q.data
   if (!studio)
     return q.isPending ? (
-      <p>Carregando marca…</p>
+      <Loading label="Carregando marca" variant="panel" />
     ) : (
       <button onClick={() => q.refetch()}>
         Falha ao consultar. Tentar novamente
@@ -58,7 +59,7 @@ export function Gallery({ service }: { service?: string }) {
   async function run(fn: () => Promise<void>) {
     if (busy) return
     wait(true)
-    notify('Salvando…')
+    notify('')
     try {
       await fn()
       notify('Alterações salvas.')
@@ -85,6 +86,7 @@ export function Gallery({ service }: { service?: string }) {
   )
   return (
     <div className="schedule grid min-w-0 gap-4">
+      {busy && <Loading label="Salvando alterações" />}
       {notice && <p role="status">{notice}</p>}
       {!service && (
         <Theme

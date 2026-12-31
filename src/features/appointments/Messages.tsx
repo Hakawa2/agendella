@@ -1,3 +1,4 @@
+import { Loading } from '@/app/Loading'
 import { routePath } from '@/app/paths'
 import { useApp } from '@/app/providers'
 import { useState } from 'react'
@@ -122,7 +123,7 @@ export function Messages({
             Gerar um link de gestão invalida o anterior desta reserva.
           </small>
           <button disabled={busy} className="primary" onClick={issue}>
-            {busy ? 'Gerando…' : 'Incluir link individual'}
+            {busy ? <Loading label="Gerando" /> : 'Incluir link individual'}
           </button>
         </>
       )}

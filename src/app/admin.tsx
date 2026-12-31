@@ -1,3 +1,4 @@
+import { Loading } from '@/app/Loading'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { loadConfig } from '@/app/config'
@@ -6,7 +7,7 @@ import { router } from '@/app/router'
 import { RouterProvider } from 'react-router'
 
 const root = createRoot(document.getElementById('root')!)
-root.render(<p role="status">Carregando Agendella…</p>)
+root.render(<Loading label="Carregando Agendella" variant="page" />)
 loadConfig().then(async config => {
   const { connect } = await import('@/lib/supabase')
   const db = connect(config)

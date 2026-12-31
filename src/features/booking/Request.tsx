@@ -1,3 +1,4 @@
+import { Loading } from '@/app/Loading'
 import { useEffect, useRef, useState } from 'react'
 import { X } from 'lucide-react'
 import { call, type Site, type Service, type Confirmation } from '@/public/api'
@@ -148,7 +149,7 @@ export function Request({
           </small>
           {error && <p role="alert">{error}</p>}
           <button className="cta" disabled={busy}>
-            {busy ? 'Enviando…' : 'Solicitar agendamento'}
+            {busy ? <Loading label="Enviando" /> : 'Solicitar agendamento'}
           </button>
         </form>
       )}

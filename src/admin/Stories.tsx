@@ -1,3 +1,4 @@
+import { Loading } from '@/app/Loading'
 import { routePath } from '@/app/paths'
 import { useRef, useEffect, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
@@ -38,7 +39,7 @@ export function Stories() {
       <div className="panel">
         <h2>Agenda para Stories</h2>
         {q.isPending ? (
-          <p>Consultando serviços…</p>
+          <Loading label="Consultando serviços" variant="panel" />
         ) : q.isError ? (
           <button onClick={() => q.refetch()}>
             Falha ao consultar. Tentar novamente
@@ -69,7 +70,7 @@ function Composer({ site }: { site: Site }) {
   async function prepare(action: 'preview' | 'share' | 'download', index = 0) {
     if (busy) return
     wait(true)
-    notify('Consultando a agenda…')
+    notify('')
     try {
       const { start: from, id: service_id, count } = period
       const to = new Date(Date.parse(from) + 86400000 * (count - 1))
@@ -158,6 +159,7 @@ function Composer({ site }: { site: Site }) {
       >
         Gerar prévia
       </button>
+      {busy && <Loading label="Preparando arte" />}
       <p role="status">{message}</p>
       {files.length > 0 && (
         <>
