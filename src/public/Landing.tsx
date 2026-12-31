@@ -74,7 +74,7 @@ export function Landing() {
         >
           <a href="#inicio">Início</a>
           {services.length > 0 && <a href="#servicos">Procedimentos</a>}
-          {services.some(s => s.packagePrice) && <a href="#pacotes">Pacotes</a>}
+          {services.some(s => s.package_price) && <a href="#pacotes">Pacotes</a>}
           {!!site?.gallery.length && <a href="#resultados">Resultados</a>}
           <a href="#agenda">Agenda</a>
           {contact && <a href={contact}>Contato</a>}

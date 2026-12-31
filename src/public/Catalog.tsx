@@ -20,7 +20,7 @@ const filters = [
 export function Catalog({ services, contact, choose }: Props) {
   const [filter, setFilter] = useState<string>('all')
   const packages = services.flatMap(s =>
-    s.packagePrice && s.price != null ? [{ ...s, total: s.packagePrice }] : [],
+    s.package_price && s.price != null ? [{ ...s, total: s.package_price }] : [],
   )
   const available = filters.filter(([key]) =>
     key === 'all' || services.some(s => s.category === key),
