@@ -51,10 +51,10 @@
   height: 100%;
   object-fit: cover;
 }
-.touchFrame button, .touchRange button {
+.touchFrame :is(.touchPause, .touchReset, .touchLens), .touchRange button {
   width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
 }
-.touchFrame button {
+.touchFrame :is(.touchPause, .touchReset, .touchLens) {
   position: absolute;
   background: #351e15a6;
   border: 1px solid #ffefd1;
@@ -65,7 +65,7 @@
   box-shadow: 0 0 0 9px #fff4e12e, 0 0 0 10px #fff4e1a1;
 }
 .touchPause { right: 12px; bottom: 12px }
-.touchCaption, .touchKey {
+.touchCaption {
   position: absolute;
   bottom: 10px; left: 12px;
   font-size: 11px;
@@ -73,7 +73,11 @@
   border-radius: 20px;
   background: #261710c9;
 }
-.touchKey { top: 12%; bottom: auto; left: 50%; transform: translateX(-50%); background: transparent }
+.touchLegend {
+  position: absolute; top: 9%; width: 100%; display: flex;
+  justify-content: center; align-items: center; gap: 22px;
+  font-size: 12px; color: #fae2c4; pointer-events: none;
+}
 .touchKey:before {
   display: inline-block;
   content: '';
@@ -83,12 +87,12 @@
   margin-right: 7px;
 }
 .touchLabels {
-  position: absolute; top: 31%; bottom: 31%; right: 3%;
+  position: absolute; top: 27%; bottom: 27%; right: 3%;
   display: flex; flex-direction: column; justify-content: space-between;
   font-size: clamp(11px, 1vw, 15px);
 }
-.touchLabels span { display: flex; align-items: center; gap: 6px }
-.touchLabels span:before { content: ''; width: clamp(15px,5vw,80px); height: 1px; background: var(--gold) }
+.touchLabels button { display: flex; align-items: center; gap: 6px }
+.touchLabels button:before { content: ''; width: clamp(15px,5vw,80px); height: 1px; background: var(--gold) }
 .touchRange { margin: 12px -8px 0; display: flex; align-items: center; gap: 8px }
 .studio .touchStudy .touchRange input[type="range"] { flex: 1; min-width: 0; height: 44px; cursor: ew-resize; accent-color: var(--gold) }
 .touchRange button:hover { background: #fff2 }
@@ -107,9 +111,9 @@
   .touchStudy .touchBook { width: 100% }
 }
 @media (max-width: 480px) {
-  .touchKey { top: 6%; font-size: 10px }
+
   .touchLabels { font-size: 10px; right: 2% }
-  .touchLabels span:before { width: 12px }
+  .touchLabels button:before { width: 12px }
   .touchCaption { font-size: 10px; bottom: 6px; left: 6px }
   .touchPause { right: 5px; bottom: 4px }
 }
@@ -128,4 +132,30 @@
 }
 @media (forced-colors: active) {
   .touchRange input { appearance: auto }
+}
+.touchOrbit {
+  position: absolute;
+  inset: 16% 30% 13% 4%;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+.touchOrbit:active { cursor: grabbing }
+.touchFrame .touchReset { right: 64px; bottom: 12px }
+.touchCaption { pointer-events: none }
+.touchLabels { pointer-events: none }
+.touchLabels button { flex: 1; pointer-events: auto; text-align: left }
+.touchLabels button[data-highlight=true] { color: var(--gold); font-weight: 800 }
+.touchLabels button[data-highlight=true]::before { height: 3px; box-shadow: 0 0 10px var(--gold) }
+.touchFallback[data-active="0"] [data-layer]:not([data-layer="0"]),
+.touchFallback[data-active="1"] [data-layer]:not([data-layer="1"]),
+.touchFallback[data-active="2"] [data-layer]:not([data-layer="2"]) { opacity: .32 }
+@media (max-width: 650px) {
+  .touchLegend { font-size: 10px; gap: 12px }
+  .touchFrame .touchReset { right: 53px; bottom: 4px }
+}
+.touchStudy .touchOrbit:focus-visible {
+  outline: 1px dashed var(--gold);
+  outline-offset: -3px;
+  border-radius: 12px;
 }
