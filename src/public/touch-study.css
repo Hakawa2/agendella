@@ -1,0 +1,131 @@
+.touchStudy {
+  --gold: #efca98;
+  --ivory: #fff7e9;
+  background: radial-gradient(ellipse at 72% 50%, #61402d, transparent 64%), #2c1d17;
+  color: var(--ivory);
+  padding-block: clamp(48px, 6vw, 96px);
+}
+.touchGrid {
+  display: grid;
+  grid-template-columns: 41% 53%;
+  justify-content: space-between;
+  grid-template-rows: auto auto; align-content: center;
+  align-items: end;
+}
+.touchStudy .touchIntro .eyebrow, .touchStudy .touchIntro em { color: var(--gold) }
+.studio .touchStudy h2 { margin: 24px 0 32px; text-wrap: balance }
+.touchStudy h2 em { white-space: nowrap }
+.touchOptions { display: flex; gap: 1.4rem; border-bottom: 1px solid #ffefcf40 }
+.touchOptions button {
+  color: #e2cdbc;
+  font-size: clamp(13px, 1.05vw, 16px);
+  padding-block: 14px;
+  line-height: 1.4;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.touchOptions [aria-pressed=true] { border-color: var(--gold); color: var(--ivory); font-weight: 700 }
+.touchCopy { margin-top: 22px; line-height: 1.75; color: #f1e1d4; min-height: 5.25em; max-width: 44ch }
+.studio .touchStudy .touchBook {
+  align-self: start;
+  justify-self: start;
+  margin-top: 24px;
+  background: var(--gold);
+  color: #312218;
+}
+.studio .touchStudy .touchBook:hover { background: var(--ivory) }
+.touchViewer { grid-area: 1 / 2 / 3 / 3; align-self: center; min-width: 0 }
+.touchFrame {
+  overflow: hidden;
+  isolation: isolate;
+  position: relative;
+  aspect-ratio: 400/260;
+  background: radial-gradient(ellipse at 40% 55%, #805036, #321e17 76%);
+  border-radius: 50% 50% 12px 12px / 20% 20% 12px 12px;
+  box-shadow: 0 0 0 1px #f8d89d52;
+}
+.touchFrame img, .touchModel, .touchCanvas, .touchCanvas canvas, .touchFallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.touchFrame button, .touchRange button {
+  width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
+}
+.touchFrame button {
+  position: absolute;
+  background: #351e15a6;
+  border: 1px solid #ffefd1;
+}
+.touchFrame .touchLens {
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 9px #fff4e12e, 0 0 0 10px #fff4e1a1;
+}
+.touchPause { right: 12px; bottom: 12px }
+.touchCaption, .touchKey {
+  position: absolute;
+  bottom: 10px; left: 12px;
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: #261710c9;
+}
+.touchKey { top: 12%; bottom: auto; left: 50%; transform: translateX(-50%); background: transparent }
+.touchKey:before {
+  display: inline-block;
+  content: '';
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #91efd5;
+  margin-right: 7px;
+}
+.touchLabels {
+  position: absolute; top: 31%; bottom: 31%; right: 3%;
+  display: flex; flex-direction: column; justify-content: space-between;
+  font-size: clamp(11px, 1vw, 15px);
+}
+.touchLabels span { display: flex; align-items: center; gap: 6px }
+.touchLabels span:before { content: ''; width: clamp(15px,5vw,80px); height: 1px; background: var(--gold) }
+.touchRange { margin: 12px -8px 0; display: flex; align-items: center; gap: 8px }
+.studio .touchStudy .touchRange input[type="range"] { flex: 1; min-width: 0; height: 44px; cursor: ew-resize; accent-color: var(--gold) }
+.touchRange button:hover { background: #fff2 }
+.touchEnds { display: flex; justify-content: space-between; font-size: 12px; color: #f2ddc6 }
+.touchStudy :focus-visible { outline: 2px solid var(--ivory); outline-offset: 3px }
+.touchFlow { stroke-dasharray: 14 5; animation: lymph-flow 1.5s infinite linear }
+.touchCompress { transform-origin: bottom; transform-box: fill-box; animation: compress 2s ease infinite alternate }
+@keyframes lymph-flow { to { stroke-dashoffset: -38 } }
+@keyframes compress { to { transform: scaleY(.86) } }
+@media (max-width: 900px) {
+  .touchGrid { display: flex; flex-direction: column; align-items: stretch }
+  .touchViewer { width: 100%; margin-top: 20px }
+  .touchCopy { min-height: 0; max-width: none; font-size: 15px }
+  .touchOptions { gap: 1rem }
+  .studio .touchStudy h2 { margin: 14px 0 12px }
+  .touchStudy .touchBook { width: 100% }
+}
+@media (max-width: 480px) {
+  .touchKey { top: 6%; font-size: 10px }
+  .touchLabels { font-size: 10px; right: 2% }
+  .touchLabels span:before { width: 12px }
+  .touchCaption { font-size: 10px; bottom: 6px; left: 6px }
+  .touchPause { right: 5px; bottom: 4px }
+}
+.studio .touchStudy .touchRange input[type="range"] {
+  appearance: none; border: 0; padding: 0; border-radius: 0; min-height: 44px;
+  background: linear-gradient(var(--gold), var(--gold)) left center no-repeat,
+    linear-gradient(#ffffff57, #ffffff57) left center no-repeat;
+}
+.touchRange input::-webkit-slider-thumb {
+  appearance: none; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--gold); border: 3px solid #503521; box-shadow: 0 0 0 1px var(--gold);
+}
+.touchRange input::-moz-range-thumb {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--gold); border: 3px solid #503521; box-shadow: 0 0 0 1px var(--gold);
+}
+@media (forced-colors: active) {
+  .touchRange input { appearance: auto }
+}
