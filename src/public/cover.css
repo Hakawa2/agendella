@@ -130,9 +130,6 @@
     background: #210f0699;
     backdrop-filter: blur(6px);
   }
-  & .treatment button {
-    margin: -10px -10px 0 auto;
-  }
   & .treatment h2 {
     font-size: clamp(2rem, 5vw, 2.8rem);
     margin: 0;

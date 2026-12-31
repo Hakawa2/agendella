@@ -26,7 +26,7 @@ export function Receipt({
   const url = whatsapp(result.contact, message)
   return (
     <div className="receipt" role="status">
-      <h3>Solicitação recebida</h3>
+      <span className="sr-only">Solicitação recebida</span>
       <p>
         {result.name} · {result.duration} min
         <br />

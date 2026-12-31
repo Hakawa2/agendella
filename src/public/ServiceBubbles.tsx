@@ -192,16 +192,18 @@ function Details({
       aria-labelledby="treatment-name"
       onClose={close}
     >
-      <button
-        type="button"
-        aria-label="Fechar detalhes"
-        onClick={() => dialog.current?.close()}
-      >
-        <X />
-      </button>
-      <h2 id="treatment-name">
-        {service?.name || 'Procedimento indisponível'}
-      </h2>
+      <div className="modalHeading">
+        <h2 id="treatment-name">
+          {service?.name || 'Procedimento indisponível'}
+        </h2>
+        <button
+          type="button"
+          aria-label="Fechar detalhes"
+          onClick={() => dialog.current?.close()}
+        >
+          <X />
+        </button>
+      </div>
       {service ? (
         <>
           <p>{service.description}</p>

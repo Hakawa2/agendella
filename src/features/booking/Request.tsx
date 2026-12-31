@@ -40,7 +40,7 @@ export function Request({
   return (
     <dialog
       ref={dialog}
-      aria-label="Solicitar horário"
+      aria-labelledby="booking-title"
       onCancel={(e) => {
         if (busy) e.preventDefault()
       }}
@@ -49,15 +49,17 @@ export function Request({
         close()
       }}
     >
-      <button
-        className="float-right p-2"
-        type="button"
-        aria-label="Fechar"
-        disabled={busy}
-        onClick={() => dialog.current?.close()}
-      >
-        <X />
-      </button>
+      <div className="modalHeading">
+        <h3 id="booking-title">{result ? 'Solicitação recebida' : service.name}</h3>
+        <button
+          type="button"
+          aria-label="Fechar"
+          disabled={busy}
+          onClick={() => dialog.current?.close()}
+        >
+          <X />
+        </button>
+      </div>
       {result ? (
         <Receipt result={result} zone={zone} />
       ) : (
@@ -106,7 +108,6 @@ export function Request({
             }
           }}
         >
-          <h3>{service.name}</h3>
           {slot && (
             <>
               <p>
