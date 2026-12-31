@@ -1,3 +1,4 @@
+import { Loading } from '@/app/Loading'
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { useRequestKey } from '@/features/availability/useRequestKey'
@@ -122,7 +123,7 @@ function Manage({ token }: { token: string | null }) {
         {!token ? (
           <p>Reabra o link original da mensagem.</p>
         ) : !b ? (
-          !error && <p role="status">Consultando…</p>
+          !error && <Loading label="Consultando" variant="panel" />
         ) : b.status === 'cancelled' ? (
           <p role="status">Reserva cancelada.</p>
         ) : (
@@ -183,7 +184,7 @@ function Manage({ token }: { token: string | null }) {
                         }}
                       />
                     </label>
-                    {day && !slots && !error && <p>Consultando…</p>}
+                    {day && !slots && !error && <Loading label="Consultando" variant="panel" />}
                     {slots &&
                       (!slots.length ? (
                         <p>Sem horários nesta data.</p>
@@ -218,7 +219,7 @@ function Manage({ token }: { token: string | null }) {
                   onClick={submit}
                 >
                   {busy
-                    ? 'Salvando…'
+                    ? <Loading label="Salvando" />
                     : mode === 'cancel'
                       ? 'Confirmar cancelamento'
                       : mode === 'withdraw_change'

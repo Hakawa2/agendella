@@ -1,3 +1,4 @@
+import { Loading } from '@/app/Loading'
 import { Gallery } from '@/admin/Gallery'
 import { useRequestKey } from '@/features/availability/useRequestKey'
 import { useState } from 'react'
@@ -173,7 +174,7 @@ export function Services({
             </p>
           )}
           <button disabled={isSubmitting} className="primary">
-            Salvar serviço
+            {isSubmitting ? <Loading label="Salvando serviço" /> : 'Salvar serviço'}
           </button>
           <button
             type="button"

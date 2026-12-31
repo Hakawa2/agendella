@@ -1,3 +1,4 @@
+import { Loading } from '@/app/Loading'
 import { useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useApp } from '@/app/providers'
@@ -123,7 +124,7 @@ export function Actions({
                 action === 'confirm' ? void run(action) : choose(action)
               }
             >
-              {labels[action]}
+              {busy && action === 'confirm' ? <Loading label="Confirmando" /> : labels[action]}
             </button>
           ))}
           {['confirmed', 'cancelled', 'refused', 'expired'].includes(
@@ -183,7 +184,7 @@ export function Actions({
             <p>Deseja realmente {labels[operation]?.toLowerCase()}?</p>
           )}
           <button className="primary" disabled={busy}>
-            {busy ? 'Salvando…' : labels[operation]}
+            {busy ? <Loading label="Salvando" /> : labels[operation]}
           </button>
           {item && (
             <button

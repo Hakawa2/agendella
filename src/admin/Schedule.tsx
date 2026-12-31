@@ -1,3 +1,4 @@
+import { Loading } from '@/app/Loading'
 import { useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { CalendarDays, Clock3, Layers3 } from 'lucide-react'
@@ -64,7 +65,7 @@ function Preview({ snapshot }: { snapshot: Snapshot }) {
                 Falha ao consultar. Tentar novamente
               </button>
             ) : slots.isPending ? (
-              'Consultando…'
+              <Loading label="Consultando" />
             ) : slots.data.length ? (
               <ul className="grid grid-cols-3 gap-2 sm:grid-cols-5">
                 {slots.data.map((t) => (
@@ -94,10 +95,9 @@ const tabs = [
   ['Serviços', Layers3],
   ['Prévia', Clock3],
 ] as const
-export function Schedule() {
+export function Schedule({ tab, setTab }: { tab: number; setTab: (tab: number) => void }) {
   const { db } = useApp()
   const cache = useQueryClient()
-  const [tab, setTab] = useState(0)
   const [notice, show] = useState('')
   const snapshot = useQuery({
     queryKey: ['schedule'],
@@ -118,7 +118,7 @@ export function Schedule() {
     )
     show('Agenda salva. A prévia já considera as alterações.')
   }
-  if (snapshot.isPending) return <p role="status">Carregando sua agenda…</p>
+  if (snapshot.isPending) return <Loading label="Carregando sua agenda" variant="panel" />
   if (!snapshot.data)
     return (
       <button onClick={() => snapshot.refetch()}>

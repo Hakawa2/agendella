@@ -1,3 +1,4 @@
+import { Loading } from '@/app/Loading'
 import type { Database } from '@/lib/database.types'
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
@@ -28,7 +29,7 @@ export function Providers({ db, children }: { db: SupabaseClient<Database>; chil
     })
     return () => data.subscription.unsubscribe()
   }, [db])
-  if (!auth) return <p role="status">Carregando sessão…</p>
+  if (!auth) return <Loading label="Carregando sessão" variant="page" />
   return <Context.Provider value={{ db, session: auth.session }}>
     <Cache key={auth.epoch}>{children}</Cache>
   </Context.Provider>

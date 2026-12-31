@@ -1,3 +1,4 @@
+import { Loading } from '@/app/Loading'
 import { useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
@@ -105,9 +106,7 @@ export function Picker({
               Falha na consulta. Tentar novamente
             </button>
           ) : q.isPending ? (
-            <p className="min-h-96" role="status">
-              Consultando horários…
-            </p>
+            <Loading label="Consultando horários" variant="calendar" />
           ) : !selected ? (
             <p>
               Sem horários disponíveis neste mês. Consulte o próximo mês ou

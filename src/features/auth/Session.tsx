@@ -1,3 +1,4 @@
+import { Loading } from '@/app/Loading'
 import { routePath, sitePath } from '@/app/paths'
 import { useState, type FormEvent } from 'react'
 import { useQuery } from '@tanstack/react-query'
@@ -23,12 +24,15 @@ const input = 'mt-1 block min-h-12 w-full rounded-lg border border-input bg-card
 
 export function AccountButton() {
   const { db } = useApp()
+  const [leaving, setLeaving] = useState(false)
   const [failed, setFailed] = useState(false)
   return <>
-    <button className={button} onClick={async () => {
+    <button className={button} disabled={leaving} onClick={async () => {
+      setLeaving(true)
       const { error } = await db.auth.signOut({ scope: 'local' })
+      setLeaving(false)
       setFailed(!!error)
-    }}>Sair</button>
+    }}>{leaving ? <Loading label="Saindo" /> : 'Sair'}</button>
     {failed && <p role="alert">Não foi possível sair. Tente novamente.</p>}
   </>
 }
@@ -88,7 +92,7 @@ function Credentials({ mode }: { mode: Mode }) {
             autoComplete={update ? 'new-password' : 'current-password'} /></label>}
         {update && <label>Repita a nova senha<input className={input} required type="password" name="repeat" autoComplete="new-password" /></label>}
         {error && <p role="alert">{error}</p>}
-        <button className={button} disabled={busy}>{busy ? 'Aguarde…' : request ? 'Enviar link por e-mail' : update ? 'Salvar nova senha' : 'Entrar'}</button>
+        <button className={button} disabled={busy}>{busy ? <Loading label="Aguarde" /> : request ? 'Enviar link por e-mail' : update ? 'Salvar nova senha' : 'Entrar'}</button>
       </form>}
     <Link className="py-2 underline" to={mode === 'login' ? '/login?recuperar=1' : '/login'}>
       {mode === 'login' ? 'Primeiro acesso ou esqueci a senha' : 'Voltar ao acesso'}
@@ -107,7 +111,7 @@ export function Component() {
     <a href={sitePath()} className="font-display text-2xl text-primary">Agendella</a>
     <h1 className="text-2xl font-semibold">{reset && session ? 'Defina sua senha' : mode === 'request' ? 'Acesso por e-mail' : 'Área profissional'}</h1>
     {session ? <>
-      {owner.isPending ? <p role="status">Verificando acesso…</p>
+      {owner.isPending ? <Loading label="Verificando acesso" variant="panel" />
         : owner.isError ? <button onClick={() => owner.refetch()}>Falha ao verificar. Tentar novamente</button>
         : owner.data ? <Credentials mode="update" />
         : <p role="alert">Esta conta não tem acesso ao painel.</p>}

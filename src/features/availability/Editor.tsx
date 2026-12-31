@@ -1,3 +1,4 @@
+import { Loading } from '@/app/Loading'
 import { useRequestKey } from '@/features/availability/useRequestKey'
 import { useState } from 'react'
 import { Trash2 } from 'lucide-react'
@@ -310,7 +311,7 @@ export function Editor({
       </fieldset>
       {message && <p role="alert">{message}</p>}
       <button className="primary" disabled={busy}>
-        {busy ? 'Salvando…' : 'Salvar agenda'}
+        {busy ? <Loading label="Salvando" /> : 'Salvar agenda'}
       </button>
     </form>
   )
