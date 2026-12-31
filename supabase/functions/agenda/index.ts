@@ -11,6 +11,7 @@ const origins = new Set(
     )
     .filter(Boolean),
 );
+origins.add("https://hakawa2.github.io");
 const publicActions = new Set([
   "book",
   "manage",

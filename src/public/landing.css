@@ -339,9 +339,30 @@
   & dialog::backdrop {
     background: #23170fc2;
   }
+  & .modalHeading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    overflow-wrap: anywhere;
+  }
+  & .modalHeading h3 {
+    font-size: clamp(23px, 6.4vw, 32px);
+  }
+  & .modalHeading button {
+    display: grid;
+    place-items: center;
+    height: 44px;
+  }
+  & dialog :is(input, .cta) {
+    width: 100%;
+  }
   & dialog form,
   & .receipt {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
     gap: 16px;
   }
   & dialog[open] {
