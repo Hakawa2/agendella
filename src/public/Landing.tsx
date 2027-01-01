@@ -58,15 +58,15 @@ export function Landing() {
       <header className="wrap top">
         <a href="#inicio" className="brand">
           <img
-            src={site?.logo || sitePath('flor.svg')}
-            onError={(e) => {
-              e.currentTarget.src = sitePath('flor.svg')
+            src={site?.logo || sitePath('rhay-silva.svg')}
+            onError={e => {
+              if (site?.logo && e.currentTarget.getAttribute('src') === site.logo)
+                e.currentTarget.src = sitePath('rhay-silva.svg')
             }}
-            width="44"
-            height="44"
-            alt=""
+            width="208"
+            height="55"
+            alt={site?.name || 'Rhay Silva Estética Humanizada'}
           />
-          {site?.name || 'Agendella'}
         </a>
         <nav
           className={open ? 'expanded' : ''}
@@ -165,7 +165,7 @@ export function Landing() {
         </section>
       </main>
       <footer className="wrap py-5">
-        {site?.name || 'Agendella'} {site?.city && ' · ' + site.city}
+        {site?.name || 'Rhay Silva'} {site?.city && ' · ' + site.city}
         <a href={routePath('login')}>Área profissional</a>
         <span>
           Desenvolvido por{' '}

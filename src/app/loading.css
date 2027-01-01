@@ -7,7 +7,7 @@
   border-right-color: transparent;
   animation: loading-spin .75s linear infinite;
 }
-.loading-page { display: grid; min-height: 70dvh; font-size: 28px; color: #905537 }
+.loading-page { display: grid; min-height: 70dvh; font-size: 28px; color: var(--primary) }
 .loading-panel, .loading-calendar { display: grid; width: 100%; padding-block: 12px }
 .loading-bars { display: grid; width: 100%; gap: 12px; overflow: hidden; position: relative }
 .loading-bars i { height: 18px; border-radius: 7px; background: currentColor; opacity: .11 }

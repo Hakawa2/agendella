@@ -133,7 +133,7 @@ export function Dashboard() {
       )}
       <div className="dayOverview">
         <section className="nextBooking">
-          <img src={sitePath('flor.svg')} alt="" />
+          <img src={sitePath('rhay-branco.svg')} alt="" />
           <p className="deskLabel"><Clock3 size={16} /> Próximo confirmado</p>
           <h2>
             {next ? when(next.starts_at, zone) : 'Nenhum horário confirmado'}

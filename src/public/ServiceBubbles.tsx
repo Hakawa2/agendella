@@ -5,7 +5,7 @@ import {
   Droplet,
   Orbit,
   Sprout,
-  Flower2,
+  Sparkles,
   ChevronLeft,
   ChevronRight,
   X,
@@ -21,7 +21,7 @@ const icons = {
   drop: Droplet,
   sphere: Orbit,
   branch: Sprout,
-  neutral: Flower2,
+  neutral: Sparkles,
 }
 type Props = {
   items: ReturnType<typeof heroHighlights>

@@ -8,16 +8,17 @@
     min-height: clamp(600px, 48vw, 850px);
     padding: 3rem 5%;
     background: var(--paper);
+    overflow: clip;
     overflow-wrap: anywhere;
   }
   & .cover .heroMedia {
     position: absolute;
-    inset: 0 0 0 auto;
-    width: 67%;
-    height: 100%;
+    inset: 6% 16% 6% auto;
+    width: 43%;
+    height: 88%;
     aspect-ratio: auto;
     z-index: -1;
-    mask-image: linear-gradient(90deg, transparent, #000 24%);
+    border-radius: 49% 51% 42% 58% / 56% 41% 59% 44%;
   }
   & .heroMedia > button {
     left: 32%;
@@ -27,9 +28,9 @@
     padding: 0;
   }
   & .cover h1 {
-    font-size: clamp(3rem, 5.8vw, 8rem);
+    font-size: clamp(3rem, 5.05vw, 8rem);
     letter-spacing: -0.055em;
-    line-height: 1;
+    line-height: 1.12;
     margin: 1.4rem 0;
   }
   & .cover .intro {
@@ -72,15 +73,15 @@
     backdrop-filter: blur(14px);
     box-shadow:
       inset 0 2px 3px #fffe,
-      inset 0 -3px 6px #9f642751,
+      inset 0 -3px 6px #80549351,
       inset 0 0 0 3px #fff6,
-      0 9px 24px #33150025;
+      0 9px 24px #37214025;
   }
   & .capsule svg {
     width: 2em;
     height: 2em;
     flex: none;
-    color: var(--bronze);
+    color: var(--plum);
     filter: drop-shadow(0 1px 0 #fffd);
   }
   & .capsule:is(:hover, :focus-visible) {
@@ -164,22 +165,19 @@
       align-items: flex-start;
     }
     & .cover .heroMedia {
-      width: 56%;
-      mask-image:
-        linear-gradient(90deg, transparent, #000 21%),
-        linear-gradient(0deg, transparent, #000 20%);
-      mask-composite: intersect;
-      bottom: auto;
-      height: 100%;
+      width: 47%;
+      right: 2%;
+      top: 3%;
+      height: 90%;
     }
     & .cover:has(.capsules) .heroMedia {
-      height: calc(100% - 60px);
+      height: calc(100% - 120px);
     }
     & .heroMedia > button {
       bottom: 5rem;
     }
     & .cover h1 {
-      font-size: 7vw;
+      font-size: 6.2vw;
     }
     & .highlights {
       grid-column: 1/-1;
@@ -213,9 +211,10 @@
     & .cover .heroMedia,
     & .cover:has(.capsules) .heroMedia {
       position: relative;
-      width: 100%;
-      height: clamp(240px, min(88vw, 41svh), 420px);
-      mask-image: linear-gradient(0deg, transparent, #000 23%);
+      inset: auto;
+      margin-top: 22px;
+      width: min(87%, 460px);
+      height: clamp(235px, min(78vw, 36svh), 390px);
     }
     & .heroMedia > button {
       left: 16px;
@@ -229,10 +228,10 @@
       width: 100%;
     }
     & .highlights {
-      margin-top: -42px;
+      margin-top: -27px;
     }
     & .cover h1 {
-      font-size: clamp(2.4rem, 13.5vw, 4.6rem);
+      font-size: clamp(2.4rem, 11.9vw, 4.6rem);
       margin: 12px 0;
     }
     & .cover .intro {
@@ -270,4 +269,35 @@
     order: -1;
     padding-top: 28px;
   }
+}
+
+.studio .cover .heroMedia {
+  background: var(--lavender);
+  box-shadow: -1.4vw 1vw 0 var(--lavender);
+}
+.studio .cover .heroMedia > :is(img,video) { border-radius: inherit }
+.studio .cover .heroMedia::before {
+  content: '';
+  position: absolute;
+  inset: -1.5% -2% 0;
+  border: 1px solid var(--star);
+  border-radius: inherit;
+  transform: rotate(-10deg);
+}
+.studio .cover .heroMedia::after {
+  content: '';
+  position: absolute;
+  width: 19%;
+  aspect-ratio: 1;
+  top: 2%;
+  left: 2%;
+  background: url('./stars.svg') center / contain no-repeat;
+}
+@media (min-width: 72em) {
+  .studio .cover .copy { padding-right: 0 }
+}
+.studio .cover .capsule { overflow-wrap: normal; font-size: clamp(14px,1.06vw,19px) }
+@media (max-width: 46.25em) {
+  .studio .cover .capsule { font-size: 12px; overflow-wrap: anywhere }
+  .studio .cover .heroMedia { box-shadow: -10px 6px 0 var(--lavender) }
 }

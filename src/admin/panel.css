@@ -1,22 +1,15 @@
-@import '@fontsource/cormorant-garamond/latin-500.css';
-@font-face {
-  font-family: Manrope;
-  src: url('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2');
-  font-weight: 200 800;
-  font-display: swap;
-}
 .workspace {
-  --primary: #65391f;
-  --secondary: #f2e3ce;
-  --muted: #f4ede4;
-  --muted-foreground: #705e51;
-  --input: #cebdac;
-  --border: #e7dbcd;
-  --ring: #ad632f;
-  --font-heading: 'Cormorant Garamond', Georgia, serif;
-  color: #352319;
-  background: radial-gradient(ellipse at top right, #f4e6d5, transparent 48%), #faf7f1;
-  font: 500 15px/1.55 Manrope, sans-serif;
+  --primary: #513461;
+  --secondary: #e3d3ec;
+  --muted: #efe6f5;
+  --muted-foreground: #665471;
+  --input: #bcabc8;
+  --border: #e3d3ec;
+  --ring: #79528b;
+  --font-heading: 'Playfair Display', Georgia, serif;
+  color: #39273f;
+  background: radial-gradient(ellipse at top right, #e3d3ec, transparent 48%), #f7efff;
+  font: 500 15px/1.55 Montserrat, sans-serif;
   min-height: 100dvh;
   padding: 0 clamp(14px, 4vw, 52px) 64px;
 }
@@ -38,7 +31,7 @@
 .utility a, .workspace .guideLaunch, .guide button { min-height: 44px }
 .utility .signature { font: 500 32px/1 var(--font-heading); letter-spacing: -.045em; margin-right: auto }
 .utility button, .guideLaunch, .guideBottom button:last-child {
-  border: 1px solid #ceb699;
+  border: 1px solid #bfa9ce;
   border-radius: 40px;
   color: var(--primary);
   padding: 0 18px;
@@ -51,7 +44,7 @@
 .deskTitle { margin: clamp(24px, 4vw, 48px) 0 24px }
 .deskLabel, .guideTop {
   font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
-  color: #895332;
+  color: #704684;
 }
 .deskTitle h1 {
   font: 500 clamp(38px, 6vw, 68px)/1.08 var(--font-heading);
@@ -61,21 +54,21 @@
   display: grid;
   grid-template-columns: repeat(5, minmax(0,1fr));
   border-radius: 20px;
-  background: #eee4d7;
+  background: #e3d3ec;
   padding: 5px;
   margin-bottom: 22px;
 }
 .deskTabs button {
-  color: #664633;
+  color: #513461;
   font-size: 14px; font-weight: 700;
   border-radius: 15px;
   padding: 12px 6px;
   min-height: 50px;
 }
-.deskTabs button:hover, .guideLaunch:hover, .dayNav button:hover { background: #fff9f0 }
+.deskTabs button:hover, .guideLaunch:hover, .dayNav button:hover { background: #f7efff }
 .deskTabs button[aria-pressed=true] {
-  background: #fffdfa; color: #462511;
-  box-shadow: 0 3px 12px #6c441421;
+  background: #ffffff; color: #39273f;
+  box-shadow: 0 3px 12px #51346121;
 }
 #desk-content { scroll-margin-top: 18px }
 #desk-content:focus { outline: none }
@@ -85,7 +78,7 @@
 .workspace .panel, .nextBooking {
   padding: clamp(18px, 2.3vw, 32px);
   border-radius: 22px;
-  box-shadow: 0 12px 36px -26px #54301040;
+  box-shadow: 0 12px 36px -26px #51346140;
   overflow-wrap: anywhere;
 }
 .workspace .panel { border-color: var(--border) }
@@ -95,8 +88,8 @@
 }
 .nextBooking {
   position: relative; isolation: isolate; overflow: hidden;
-  background: radial-gradient(ellipse at right top,#925931,transparent 75%), #392419;
-  color: #fff7ed;
+  background: radial-gradient(ellipse at right top,#9266a7,transparent 75%), #39273f;
+  color: #f7efff;
 }
 .nextBooking img {
   position: absolute; z-index: -1;
@@ -109,15 +102,15 @@
   display: inline-block; vertical-align: middle;
   background: #f8e8ce; color: #7c420c;
   padding: 4px 10px; border-radius: 20px;
-  font: 700 12px/1.5 Manrope, sans-serif; letter-spacing: normal;
+  font: 700 12px/1.5 Montserrat, sans-serif; letter-spacing: normal;
 }
 .statusTag[data-state=confirmed], .statusTag[data-state=completed] { background: #e4efe7; color: #315737 }
 .workspace article strong { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 6px }
 .workspace .schedule button.primary, .guideBottom button:last-child {
-  background: #442b1d; color: #fffaf3;
+  background: #513461; color: #ffffff;
   border: 0; border-radius: 30px; padding: 10px 18px;
 }
-.workspace .schedule button.primary:hover, .guideBottom button:last-child:hover { background: #704329 }
+.workspace .schedule button.primary:hover, .guideBottom button:last-child:hover { background: #664077 }
 .workspace .schedule button.row { padding-block: 12px }
 .dayNav { background: var(--muted); border-radius: 14px; padding: 3px; gap: 0 }
 .dayNav button { flex: 1 }
@@ -128,29 +121,29 @@
   max-height: 90dvh;
   padding: clamp(20px, 4vw, 32px);
   border-radius: 24px;
-  background: #fffaf2;
-  color: #382317;
-  box-shadow: 0 24px 100px #2413054d;
+  background: #fcf8ff;
+  color: #39273f;
+  box-shadow: 0 24px 100px #39273f4d;
 }
-.guide::backdrop { background: #23140999; backdrop-filter: blur(5px) }
+.guide::backdrop { background: #24132e99; backdrop-filter: blur(5px) }
 body:has(.guide[open]) { overflow: hidden }
 .guideTop button { width: 44px }
-.guide progress { appearance: none; width: 100%; height: 5px; display: block; border: 0; background: #ecdfce; border-radius: 5px; overflow: hidden }
-.guide progress::-webkit-progress-bar { background: #ecdfce }
-.guide progress::-webkit-progress-value { background: #995b33 }
-.guide progress::-moz-progress-bar { background: #995b33 }
-.guideIcon { margin: 26px 0 14px; color: #935231 }
+.guide progress { appearance: none; width: 100%; height: 5px; display: block; border: 0; background: #e3d3ec; border-radius: 5px; overflow: hidden }
+.guide progress::-webkit-progress-bar { background: #e3d3ec }
+.guide progress::-webkit-progress-value { background: #513461 }
+.guide progress::-moz-progress-bar { background: #513461 }
+.guideIcon { margin: 26px 0 14px; color: #513461 }
 .guide p { margin: 14px 0; line-height: 1.7 }
 .guideGo { text-align: left; font-weight: 800; color: var(--primary); font-size: 14px }
 .guideBottom { border-top: 1px solid var(--border); padding-top: 16px; margin-top: 16px }
 .guideBottom button:disabled { opacity: .45 }
-@media(max-width: 800px) {
+@media(max-width: 960px) {
   .deskTabs button:last-child { grid-column: 1 / -1 }
   .dailyBoard { grid-template-columns: minmax(0,1fr) }
   .utility a span { display: none }
   .utility a[aria-label="Alterar senha"] { width: 36px }
   .utility .signature { font-size: 25px; gap: 4px }
-  .signature img { width: 26px }
+  .utility .signature img { width: clamp(95px, 34vw, 160px); height: auto }
   .utility { min-height: 65px; font-size: 12px; gap: 5px }
   .utility button, .workspace .guideLaunch { padding: 0 12px; font-size: 13px }
   .deskTabs { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2px; margin-bottom: 16px }

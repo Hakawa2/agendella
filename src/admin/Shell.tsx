@@ -34,8 +34,8 @@ export function Component() {
     <main className="workspace">
       <div className="desk">
         <nav className="utility" aria-label="Conta">
-          <a href={sitePath()} className="signature" aria-label="Agendella">
-            <img src={sitePath('flor.svg')} alt="" width="34" height="34" /> Agendella
+          <a href={sitePath()} className="signature" aria-label="Site da Rhay Silva">
+            <img src={sitePath('rhay-silva.svg')} alt="" width="170" height="45" />
           </a>
           <a href={sitePath()}>Ver site <ArrowUpRight size={15} /></a>
           <Link to="/login?reset=1" aria-label="Alterar senha">

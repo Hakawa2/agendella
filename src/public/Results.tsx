@@ -48,7 +48,7 @@ export function Results({ item }: { item: Site['gallery'][number] }) {
           aria-label={'Comparar antes e depois · ' + item.alt}
           aria-valuetext={split + '% da imagem anterior'}
           onChange={(e) => set(Number(e.target.value))}
-          style={{ width: '100%', height: 44, accentColor: 'var(--bronze)' }}
+          style={{ width: '100%', height: 44, accentColor: 'var(--plum)' }}
         />
       )}
       <figcaption>{item.alt}</figcaption>

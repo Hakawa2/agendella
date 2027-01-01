@@ -73,8 +73,8 @@ export function Theme({
               change({ ...tokens, font: e.target.value as Tokens['font'] })
             }
           >
-            <option value="classic">Clássica</option>
-            <option value="modern">Moderna</option>
+            <option value="classic">Clássica · Playfair Display</option>
+            <option value="modern">Moderna · Montserrat</option>
           </select>
         </label>
         <div className="grid grid-cols-3 gap-2">
@@ -95,7 +95,7 @@ export function Theme({
             background: tokens.paper,
             color: tokens.ink,
             fontFamily:
-              tokens.font === 'classic' ? 'Georgia,serif' : 'sans-serif',
+              tokens.font === 'classic' ? '"Playfair Display", Georgia, serif' : 'Montserrat, sans-serif',
           }}
         >
           {name}
