@@ -108,7 +108,9 @@ export function Component() {
   const mode = params.has('recuperar') || reset ? 'request' : 'login'
   if (session && !owner.isError && owner.data && !reset) return <Navigate replace to="/admin" />
   return <main className="mx-auto grid min-h-dvh max-w-md content-center gap-5 p-page">
-    <a href={sitePath()} className="font-display text-2xl text-primary">Agendella</a>
+    <a href={sitePath()} className="font-display text-2xl text-primary">
+      <img src={sitePath('rhay-silva.svg')} alt="Rhay Silva Estética Humanizada" width="220" height="58" />
+    </a>
     <h1 className="text-2xl font-semibold">{reset && session ? 'Defina sua senha' : mode === 'request' ? 'Acesso por e-mail' : 'Área profissional'}</h1>
     {session ? <>
       {owner.isPending ? <Loading label="Verificando acesso" variant="panel" />

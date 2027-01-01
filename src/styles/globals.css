@@ -1,28 +1,50 @@
 @import "tailwindcss" source("../");
 @import "tw-animate-css";
 
+@font-face {
+  font-family: Montserrat;
+  src: url('@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Playfair Display";
+  src: url('@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Playfair Display";
+  src: url('@fontsource-variable/playfair-display/files/playfair-display-latin-wght-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
+}
+
 :root {
-  --font-body: system-ui, sans-serif;
-  --font-heading: Georgia, serif;
+  --lavender: #e3d3ec;
+  --star: #dda820;
+  --font-body: Montserrat, system-ui, sans-serif;
+  --font-heading: "Playfair Display", Georgia, serif;
   --radius: 0.75rem;
   --space-page: clamp(1rem, 4vw, 3rem);
-  --background: #faf8f6;
-  --foreground: #292321;
+  --background: #f7efff;
+  --foreground: #39273f;
   --card: #ffffff;
   --popover: #ffffff;
-  --primary: #783e50;
-  --secondary: #efe2e5;
-  --muted: #f1ece9;
-  --accent: #f6e5eb;
+  --primary: #513461;
+  --secondary: #e3d3ec;
+  --muted: #f2ecf6;
+  --accent: #ede0f5;
   --destructive: #ab2034;
-  --border: #d9cfcc;
-  --input: #887876;
-  --ring: #783e50;
+  --border: #ddcfe6;
+  --input: #87768e;
+  --ring: #513461;
   --card-foreground: var(--foreground);
   --popover-foreground: var(--foreground);
   --primary-foreground: var(--card);
   --secondary-foreground: var(--foreground);
-  --muted-foreground: #655958;
+  --muted-foreground: #665471;
   --accent-foreground: var(--foreground);
   --destructive-foreground: var(--card);
 }

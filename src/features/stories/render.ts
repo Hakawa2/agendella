@@ -35,7 +35,12 @@ export async function render(
   const c = canvas.getContext('2d')
   if (!c) throw Error('CANVAS')
   const theme = colors(site.tokens)
-  const display = theme.font === 'modern' ? 'Arial' : 'Georgia'
+  const display = theme.font === 'modern' ? 'Montserrat' : '"Playfair Display"'
+  await Promise.allSettled([
+    document.fonts.load('400 68px ' + display),
+    document.fonts.load('400 38px Montserrat'),
+    document.fonts.load('700 32px Montserrat'),
+  ])
   const results: File[] = []
   const range = [days[0]!, days[days.length - 1]!].map((d) =>
     dateLabel(d.day, { day: '2-digit', month: 'long' }),
@@ -44,7 +49,7 @@ export async function render(
     text: string,
     y: number,
     size: number,
-    font = 'Arial',
+    font = 'Montserrat',
     color = theme.ink,
   ) {
     c!.font = size + 'px ' + font
@@ -88,7 +93,7 @@ export async function render(
       'A G E N D A    •    ' + (page + 1) + ' / ' + total,
       360,
       30,
-      'Arial',
+      'Montserrat',
       theme.accent,
     )
     wrap(service.name, 465, 68)
@@ -98,10 +103,10 @@ export async function render(
     rows.slice(page * 9, page * 9 + 9).forEach((line, i) => {
       const y = 770 + i * 86
       c.textAlign = 'left'
-      c.font = 'bold 32px Arial'
+      c.font = 'bold 32px Montserrat'
       c.fillStyle = theme.accent
       c.fillText(line.date, 100, y, 236)
-      c.font = '38px Arial'
+      c.font = '38px Montserrat'
       c.fillStyle = theme.ink
       c.fillText(line.hours, 362, y, 610)
       c.globalAlpha = 0.24

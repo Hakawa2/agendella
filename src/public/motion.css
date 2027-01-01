@@ -7,11 +7,11 @@
   --ease: cubic-bezier(0.2, 0.74, 0.16, 1);
   --glass: color-mix(in srgb, var(--paper) 78%, transparent);
   --rule: color-mix(in srgb, var(--ink) 20%, var(--paper));
-  --rim: color-mix(in srgb, var(--bronze) 58%, var(--paper));
+  --rim: color-mix(in srgb, var(--plum) 58%, var(--paper));
   background:
     radial-gradient(
       ellipse 56vw 50rem at 77% 22rem,
-      color-mix(in srgb, var(--bronze) 20%, var(--paper)),
+      color-mix(in srgb, var(--plum) 20%, var(--paper)),
       transparent
     ),
     var(--paper);
@@ -20,7 +20,7 @@
   }
   & .brand img {
     object-fit: contain;
-    aspect-ratio: 1;
+    height: auto;
   }
   & .hero {
     padding-block: clamp(80px, 7vw, 118px) clamp(84px, 8vw, 140px);
@@ -98,7 +98,7 @@
     height: 100%;
     overflow: visible;
     pointer-events: none;
-    color: var(--bronze);
+    color: var(--plum);
   }
   & .orbit {
     inset: -2.4%;
@@ -106,7 +106,7 @@
     border: 1px solid var(--rim);
   }
   & .orbit span {
-    color: var(--bronze);
+    color: var(--plum);
   }
   & .seal {
     left: -4%;
@@ -115,7 +115,7 @@
     background: var(--glass);
     backdrop-filter: blur(10px);
     outline-color: var(--rim);
-    color: var(--bronze);
+    color: var(--plum);
   }
   & .focus-result {
     max-width: 620px;
@@ -135,7 +135,7 @@
     padding: 12px;
   }
   & #agenda {
-    background: var(--ink);
+    background: linear-gradient(115deg, var(--ink), var(--plum));
     color: var(--paper);
   }
   & #agenda .section {
@@ -373,4 +373,31 @@
     left: auto;
     right: 1rem;
   }
+}
+
+.studio .top .brand img { width: clamp(155px, 17vw, 220px); height: auto }
+.studio .top nav { gap: clamp(12px, 1.9vw, 32px) }
+.studio .top .outlineBtn, .studio .copy .cta, .studio .notice {
+  background: var(--plum);
+  color: var(--paper);
+}
+.studio .notice { margin-bottom: 0 }
+.studio .notice::before { background: var(--star) }
+.studio .eyebrow::before, .studio .copy .eyebrow::after {
+  background: url('./stars.svg') center / contain no-repeat;
+  width: 27px;
+  height: 27px;
+}
+.studio :is(.service, .packageSection, .section) :is(h2,h3) {
+  line-height: 1.12;
+  letter-spacing: -.036em;
+}
+.studio .section, .studio .packageSection { overflow-wrap: anywhere }
+.studio .service span { white-space: normal }
+.studio footer { font-size: 13px }
+@media (max-width: 860px) {
+  .studio .top .brand img { width: 172px }
+  .studio .section h2, .studio .packageSection h2 { font-size: clamp(32px,8.4vw,56px) }
+  .studio .top nav:not(.expanded) { display: none }
+  .studio .service h3 { font-size: clamp(24px,6.6vw,36px) }
 }

@@ -1,24 +1,15 @@
 @import './cover.css';
-@import '@fontsource/cormorant-garamond/latin-500.css';
-@import '@fontsource/cormorant-garamond/latin-500-italic.css';
-@font-face {
-  font-family: Manrope;
-  src: url('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2')
-    format('woff2');
-  font-display: swap;
-  font-weight: 200 800;
-}
 .studio {
-  --paper: #faf7f0;
-  --ink: #38271e;
-  --bronze: #945938;
-  --rule: #ddcdbb;
-  --display: 'Cormorant Garamond', Georgia, serif;
+  --paper: #f7efff;
+  --ink: #39273f;
+  --plum: #513461;
+  --rule: #e3d3ec;
+  --display: 'Playfair Display', Georgia, serif;
   background:
-    radial-gradient(ellipse at 87% 22%, #efe1cf, transparent 45%), var(--paper);
+    radial-gradient(ellipse at 87% 22%, #e3d3ec, transparent 45%), var(--paper);
   color: var(--ink);
   font:
-    500 16px/1.6 Manrope,
+    500 16px/1.6 Montserrat,
     Arial,
     sans-serif;
   overflow: clip;
@@ -84,7 +75,7 @@
   & .cta {
     border-radius: 60px;
     padding: 10px 24px;
-    border: 1px solid var(--bronze);
+    border: 1px solid var(--plum);
     color: var(--ink);
   }
   & .cta {
@@ -100,7 +91,7 @@
   & .cta:hover,
   & .outlineBtn:hover {
     color: white;
-    background: var(--bronze);
+    background: var(--plum);
   }
   & .menu {
     display: none;
@@ -141,7 +132,7 @@
     letter-spacing: 0.21em;
     font-weight: 700;
     text-transform: uppercase;
-    color: var(--bronze);
+    color: var(--plum);
   }
   & .eyebrow:before {
     content: '';
@@ -159,13 +150,13 @@
     margin: 30px 0 24px;
   }
   & em {
-    color: var(--bronze);
+    color: var(--plum);
   }
   & .intro {
     max-width: min(90%, 425px);
     font-size: clamp(15px, 1.2vw, 18px);
     line-height: 1.8;
-    color: #66564a;
+    color: #594461;
     margin-bottom: 32px;
   }
   & .explore {
@@ -220,7 +211,7 @@
     display: grid;
     place-items: center;
     background: var(--paper);
-    color: var(--bronze);
+    color: var(--plum);
     outline: 1px solid #c9ad87;
     outline-offset: -5px;
   }
@@ -266,10 +257,10 @@
     flex-shrink: 0;
   }
   & .service:hover {
-    color: var(--bronze);
+    color: var(--plum);
   }
   & #agenda {
-    background: #f0e6da;
+    background: #e3d3ec;
   }
   & footer {
     min-height: 100px;
@@ -291,7 +282,7 @@
     padding: 10px 14px;
     background: var(--paper);
     border-radius: 10px;
-    border: 1px solid #ac917e;
+    border: 1px solid #947fa0;
     font-size: 16px;
   }
   & .month {
@@ -337,7 +328,7 @@
     max-height: 90dvh;
   }
   & dialog::backdrop {
-    background: #23170fc2;
+    background: #251531c2;
   }
   & .modalHeading {
     display: grid;
@@ -372,7 +363,7 @@
     color: #8b2222;
   }
   & :focus-visible {
-    outline: 3px solid #a75b32;
+    outline: 3px solid #513461;
     outline-offset: 4px;
   }
 }
@@ -413,7 +404,7 @@
       left: 0;
       right: 0;
       padding: 22px;
-      box-shadow: 0 8px 20px #4b291519;
+      box-shadow: 0 8px 20px #412a5019;
       border-radius: 12px;
     }
     & .hero {

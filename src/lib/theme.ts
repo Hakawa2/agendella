@@ -6,9 +6,9 @@ export type Tokens = {
   font: 'classic' | 'modern'
 }
 export const base: Tokens = {
-  paper: '#faf7f0',
-  ink: '#38271e',
-  accent: '#945938',
+  paper: '#f7efff',
+  ink: '#39273f',
+  accent: '#513461',
   font: 'classic',
 }
 export function contrast(a: string, b: string) {
@@ -30,10 +30,10 @@ export function style(tokens?: Partial<Tokens>) {
   return {
     '--paper': t.paper,
     '--ink': t.ink,
-    '--bronze': t.accent,
+    '--plum': t.accent,
     '--display':
       t.font === 'modern'
-        ? 'Manrope, sans-serif'
-        : '"Cormorant Garamond", Georgia, serif',
+        ? 'Montserrat, sans-serif'
+        : '"Playfair Display", Georgia, serif',
   } as CSSProperties
 }

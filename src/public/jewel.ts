@@ -136,17 +136,14 @@ function charm(icon: string, gold: MeshMatcapMaterial) {
       }
       break
     default:
-      for (const angle of [-0.9, 0, 0.9])
-        stroke(
-          [
-            [0, -0.7],
-            [Math.sin(angle - 0.38), Math.cos(angle - 0.38) - 0.5],
-            [1.45 * Math.sin(angle), 1.45 * Math.cos(angle) - 0.5],
-            [Math.sin(angle + 0.38), Math.cos(angle + 0.38) - 0.5],
-          ],
-          true,
-          0.065,
-        )
+      stroke(
+        [[0, 1], [0.23, 0.24], [0.98, 0], [0.23, -0.24],
+          [0, -1], [-0.23, -0.24], [-0.98, 0], [-0.23, 0.24]],
+        true,
+        0.085,
+      )
+      dot(-0.71, 0.74, 0, 0.14)
+      dot(0.77, -0.58, 0, 0.1)
   }
   return group
 }

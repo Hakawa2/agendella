@@ -1,0 +1,5 @@
+<svg viewBox="0 0 108 110" xmlns="http://www.w3.org/2000/svg" fill="#DDA820">
+  <path id="star" d="M57 11C59 51 62 54 102 56C62 58 59 61 57 101C55 61 52 58 12 56C52 54 55 51 57 11Z"/>
+  <use href="#star" transform="translate(-4 -2) scale(.39)"/>
+  <use href="#star" transform="translate(80 69) scale(.25)"/>
+</svg>
